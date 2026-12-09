@@ -12,21 +12,14 @@ export function Footer({ content }: { content: SiteContent }) {
           {/* Brand Column */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#0f4c81] to-sky-600 text-white dark:from-sky-500 dark:to-blue-600">
-                <svg viewBox="0 0 32 32" fill="none" className="h-6 w-6" aria-hidden="true">
-                  <path
-                    d="M16 4L28 10.5V21.5L16 28L4 21.5V10.5L16 4Z"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M16 4V16M16 16L27 10.5M16 16L5 10.5M16 16V28"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
+              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-xs ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
+                <img
+                  src="/assets/asgc-mark.png"
+                  alt={content.brand.shortName}
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-contain"
+                />
               </div>
               <div>
                 <p className="text-lg font-bold text-slate-900 dark:text-white">

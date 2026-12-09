@@ -89,6 +89,24 @@ export function AboutPageView({ locale }: { locale: Locale }) {
         subtitle={about.description}
       />
 
+      <section className="border-b border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-950">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 shadow-lg dark:border-slate-800">
+            <video
+              autoPlay
+              muted
+              loop
+              playsInline
+              controls
+              poster="/assets/site-aerial.jpg"
+              className="aspect-video max-h-[480px] w-full object-cover"
+            >
+              <source src="/assets/about-hero.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
       {about.extendedStory && (
         <section className="bg-white py-16 sm:py-20 dark:bg-slate-950">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -206,6 +224,16 @@ export function ServiceDetailPageView({
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             {service.fullDescription}
           </p>
+
+          {service.image && (
+            <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 shadow-md dark:border-slate-800">
+              <img
+                src={service.image}
+                alt={service.title}
+                className="h-64 w-full object-cover sm:h-80"
+              />
+            </div>
+          )}
         </div>
       </section>
 
@@ -353,6 +381,16 @@ export function ProjectDetailPageView({
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             {project.summary}
           </p>
+
+          {project.image && (
+            <div className="mt-8 overflow-hidden rounded-2xl border border-slate-200 shadow-md dark:border-slate-800">
+              <img
+                src={project.image}
+                alt={project.title}
+                className="h-64 w-full object-cover sm:h-96"
+              />
+            </div>
+          )}
         </div>
       </section>
 
@@ -500,6 +538,15 @@ export function InsightDetailPageView({
 
       <article className="bg-white py-16 dark:bg-slate-950">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          {article.image && (
+            <div className="mb-10 overflow-hidden rounded-2xl border border-slate-200 shadow-md dark:border-slate-800">
+              <img
+                src={article.image}
+                alt={article.title}
+                className="h-64 w-full object-cover sm:h-80"
+              />
+            </div>
+          )}
           <div className="space-y-6 text-base leading-loose text-slate-700 sm:text-lg dark:text-slate-300">
             {article.content.map((paragraph, i) => (
               <p key={i}>{paragraph}</p>

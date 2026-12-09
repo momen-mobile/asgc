@@ -60,6 +60,7 @@ export const enContent: SiteContent = {
         description:
           "Certified electrical, automation, and marine engineers with extensive hands-on field experience in high-demand environments.",
         icon: "users",
+        image: "/assets/engine-team.jpg",
       },
       {
         number: "02",
@@ -67,6 +68,7 @@ export const enContent: SiteContent = {
         description:
           "Every maintenance and upgrade plan is engineered around your load profile, operating conditions, and uptime targets.",
         icon: "sliders",
+        image: "/assets/comap-controller.jpg",
       },
       {
         number: "03",
@@ -74,6 +76,7 @@ export const enContent: SiteContent = {
         description:
           "Full adherence to IEC, IEEE, and NFPA standards across every inspection, test procedure, and commissioning milestone.",
         icon: "shield",
+        image: "/assets/coating-qc.jpg",
       },
       {
         number: "04",
@@ -81,6 +84,7 @@ export const enContent: SiteContent = {
         description:
           "Documented pre- and post-execution technical reports showing energy efficiency gains, voltage stability, and fault reduction.",
         icon: "chart",
+        image: "/assets/solar-carport-blue.jpg",
       },
     ],
     extendedStory: {
@@ -172,6 +176,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "Comprehensive MV/LV electrical services including infrared thermography, insulation resistance testing, protection relay calibration, and power quality audits to prevent unplanned outages.",
         icon: "zap",
+        image: "/assets/panel-wiring.jpg",
         features: [
           "Insulation & Earth Resistance Testing (Megger)",
           "Infrared Thermography for Switchgear & Panels",
@@ -193,6 +198,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "Specialized in building and retrofitting Automatic Transfer Switches (ATS), generator-to-grid synchronization systems, and Deep Sea / ComAp / PLC programming for uninterrupted backup power.",
         icon: "cpu",
+        image: "/assets/comap-controller.jpg",
         features: [
           "Generator Controller Upgrades & Programming",
           "ATS Panels & Multi-Set Load Synchronization",
@@ -214,6 +220,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "Helping facilities cut energy costs with engineered On-Grid solar plants and intelligent PV-Diesel hybrid integrations with real-time performance monitoring.",
         icon: "sun",
+        image: "/assets/solar-carport-blue.jpg",
         features: [
           "Feasibility Studies, Load Profiling & Yield Simulation",
           "PV-Diesel Hybrid Systems with Reverse Power Protection",
@@ -235,6 +242,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "Dedicated technical support for marine fleets and tugboats covering marine generators, main switchboards, Alarm & Monitoring Systems (AMS), and classification-ready safety testing.",
         icon: "anchor",
+        image: "/assets/wheelhouse-day.jpg",
         features: [
           "Marine Main Switchboard & Generator Maintenance",
           "Alarm & Monitoring System (AMS) Calibration",
@@ -256,6 +264,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "Supporting heavy industrial machinery and production lines through root-cause fault diagnostics, Variable Frequency Drive (VFD) and Soft Starter commissioning, and control panel retrofitting.",
         icon: "cog",
+        image: "/assets/automation-rack-1.jpg",
         features: [
           "VFD & Soft Starter Commissioning & Replacement",
           "Legacy Control Panel Retrofitting & Modernization",
@@ -277,6 +286,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "Ensuring new and existing installations meet strict performance criteria through comprehensive Site Acceptance Testing (SAT), harmonic distortion studies, and rapid-response emergency teams.",
         icon: "activity",
+        image: "/assets/engine-monitoring.jpg",
         features: [
           "Power Quality & Harmonic Distortion Audits",
           "Site Acceptance Testing (SAT) & Commissioning",
@@ -325,6 +335,7 @@ export const enContent: SiteContent = {
         ],
         accentColor: "from-sky-500/20 to-blue-600/10",
         icon: "zap",
+        image: "/assets/pump-panels-3.jpg",
       },
       {
         slug: "tugboat-electrical-overhaul",
@@ -352,6 +363,7 @@ export const enContent: SiteContent = {
         ],
         accentColor: "from-cyan-500/20 to-teal-600/10",
         icon: "anchor",
+        image: "/assets/wheelhouse-day.jpg",
       },
       {
         slug: "hybrid-solar-diesel-plant",
@@ -379,6 +391,7 @@ export const enContent: SiteContent = {
         ],
         accentColor: "from-amber-500/20 to-orange-600/10",
         icon: "sun",
+        image: "/assets/solar-aerial-1.jpg",
       },
       {
         slug: "generator-sync-ats-automation",
@@ -406,6 +419,7 @@ export const enContent: SiteContent = {
         ],
         accentColor: "from-indigo-500/20 to-sky-600/10",
         icon: "cpu",
+        image: "/assets/comap-controller.jpg",
       },
       {
         slug: "production-line-vfd-retrofit",
@@ -433,6 +447,7 @@ export const enContent: SiteContent = {
         ],
         accentColor: "from-emerald-500/20 to-teal-600/10",
         icon: "cog",
+        image: "/assets/engine-hoist.jpg",
       },
       {
         slug: "power-quality-harmonic-audit",
@@ -460,6 +475,7 @@ export const enContent: SiteContent = {
         ],
         accentColor: "from-blue-500/20 to-violet-600/10",
         icon: "activity",
+        image: "/assets/automation-rack-1.jpg",
       },
     ],
   },
@@ -481,6 +497,7 @@ export const enContent: SiteContent = {
         authorRole: "Lead Power Testing Engineer",
         excerpt:
           "Why non-invasive thermal scanning under live load is the fastest way to detect loose terminations, overloaded phases, and fire hazards.",
+        image: "/assets/pump-panels-2.jpg",
         content: [
           "Loose busbar connections and unbalanced phase loads are among the leading causes of unplanned plant shutdowns. Nearly all of these faults begin as localized temperature rises long before a breaker trips.",
           "Infrared thermography allows engineers to inspect switchgear, transformers, and motor control centers under full operating load without interrupting production.",
@@ -502,6 +519,7 @@ export const enContent: SiteContent = {
         authorRole: "Renewable Energy Systems Engineer",
         excerpt:
           "An engineering guide to integrating solar PV with diesel generators at remote industrial and logistics sites without compromising grid stability.",
+        image: "/assets/pump-panels-3.jpg",
         content: [
           "Many off-grid industrial and logistics facilities rely heavily on diesel generators, resulting in high fuel expenses and frequent engine maintenance.",
           "Modern PV-Diesel hybrid controllers synchronize solar inverters with generator sets, actively preventing reverse power flow into the diesel alternators.",
@@ -523,6 +541,7 @@ export const enContent: SiteContent = {
         authorRole: "Marine Electrical Specialist",
         excerpt:
           "Why high humidity, salt mist, and continuous vibration require specialized Megger and Polarization Index protocols on marine vessels.",
+        image: "/assets/engine-head.jpg",
         content: [
           "Marine electrical systems operate in one of the harshest environments possible—combining salt-laden humidity, thermal cycling, and constant propulsion vibration.",
           "A drop in insulation resistance on main propulsion motors or auxiliary alternators can rapidly escalate into ground faults during critical harbor maneuvers.",

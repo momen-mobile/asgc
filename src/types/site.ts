@@ -25,6 +25,7 @@ export interface MethodologyStep {
   title: string;
   description: string;
   icon: "users" | "sliders" | "shield" | "chart";
+  image?: string;
 }
 
 export interface AboutSectionContent {
@@ -77,6 +78,7 @@ export interface ServiceItem {
   shortDescription: string;
   fullDescription: string;
   icon: "zap" | "cpu" | "sun" | "anchor" | "cog" | "activity";
+  image?: string;
   features: string[];
   deliverables: string[];
   standards: string[];
@@ -105,6 +107,7 @@ export interface ProjectItem {
   specs: { label: string; value: string }[];
   accentColor: string;
   icon: "zap" | "sun" | "anchor" | "cog" | "cpu" | "activity";
+  image?: string;
 }
 
 export interface ProjectsSectionContent {
@@ -125,6 +128,7 @@ export interface InsightItem {
   author: string;
   authorRole: string;
   excerpt: string;
+  image?: string;
   content: string[];
   keyTakeaways: string[];
 }

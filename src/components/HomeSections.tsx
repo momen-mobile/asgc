@@ -23,8 +23,21 @@ export function HeroSection({ content }: { content: SiteContent }) {
 
   return (
     <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
+      {/* Hero Background Video & Poster */}
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        poster="/assets/wheelhouse-day.jpg"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 dark:opacity-25"
+        aria-hidden="true"
+      >
+        <source src="/assets/hero-banner.mp4" type="video/mp4" />
+      </video>
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/80 via-white/70 to-slate-50/95 dark:from-slate-950/85 dark:via-slate-950/75 dark:to-slate-950/95" />
       {/* Blueprint Engineering Grid & Ambient Accent */}
-      <div className="bg-engineering-grid absolute inset-0 opacity-90" />
+      <div className="bg-engineering-grid absolute inset-0 opacity-75" />
       <div
         className="pointer-events-none absolute -top-32 start-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-sky-500/10 blur-3xl dark:bg-sky-500/15"
         aria-hidden="true"
@@ -122,8 +135,18 @@ export function AboutMethodologySection({ content }: { content: SiteContent }) {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {about.steps.map((step, idx) => (
             <Reveal key={step.number} delay={idx * 80}>
-              <div className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition-all hover:-translate-y-1 hover:border-sky-300 hover:bg-white hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-sky-700 dark:hover:bg-slate-900">
-                <div>
+              <div className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 transition-all hover:-translate-y-1 hover:border-sky-300 hover:bg-white hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-sky-700 dark:hover:bg-slate-900">
+                {step.image && (
+                  <div className="relative h-36 w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+                    <img
+                      src={step.image}
+                      alt={step.title}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+                <div className="p-6">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-2xl font-extrabold text-slate-300 transition-colors group-hover:text-[#0f4c81] dark:text-slate-700 dark:group-hover:text-sky-400">
                       {step.number}
@@ -132,7 +155,7 @@ export function AboutMethodologySection({ content }: { content: SiteContent }) {
                       <DynamicIcon name={step.icon} className="h-5 w-5" />
                     </div>
                   </div>
-                  <h3 className="mt-6 text-lg font-bold text-slate-900 dark:text-white">
+                  <h3 className="mt-5 text-lg font-bold text-slate-900 dark:text-white">
                     {step.title}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
@@ -191,8 +214,16 @@ export function MetricsSection({ content }: { content: SiteContent }) {
   const { metrics } = content;
 
   return (
-    <section className="bg-slate-900 py-20 text-white sm:py-24 dark:bg-slate-950">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section className="relative overflow-hidden bg-slate-900 py-20 text-white sm:py-24 dark:bg-slate-950">
+      <img
+        src="/assets/solar-night.jpg"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        loading="lazy"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-slate-950/75" />
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <div className="max-w-2xl">
             <span className="inline-flex items-center rounded-full border border-sky-500/30 bg-sky-500/10 px-3 py-1 text-xs font-semibold text-sky-400">
@@ -274,35 +305,47 @@ export function ServicesSection({
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {services.items.map((service, idx) => (
             <Reveal key={service.slug} delay={idx * 60}>
-              <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/50 p-7 transition-all hover:-translate-y-1 hover:border-sky-400 hover:bg-white hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-sky-700 dark:hover:bg-slate-900">
+              <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/50 transition-all hover:-translate-y-1 hover:border-sky-400 hover:bg-white hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/50 dark:hover:border-sky-700 dark:hover:bg-slate-900">
                 <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-sm font-bold text-[#0f4c81] dark:text-sky-400">
-                      {service.number}
-                    </span>
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0f4c81] shadow-xs transition-colors group-hover:bg-[#0f4c81] group-hover:text-white dark:bg-slate-800 dark:text-sky-400 dark:group-hover:bg-sky-500 dark:group-hover:text-slate-950">
-                      <DynamicIcon name={service.icon} className="h-5 w-5" />
+                  {service.image && (
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
                     </div>
+                  )}
+                  <div className="p-7">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-sm font-bold text-[#0f4c81] dark:text-sky-400">
+                        {service.number}
+                      </span>
+                      <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white text-[#0f4c81] shadow-xs transition-colors group-hover:bg-[#0f4c81] group-hover:text-white dark:bg-slate-800 dark:text-sky-400 dark:group-hover:bg-sky-500 dark:group-hover:text-slate-950">
+                        <DynamicIcon name={service.icon} className="h-5 w-5" />
+                      </div>
+                    </div>
+
+                    <h3 className="mt-5 text-xl font-bold text-slate-900 dark:text-white">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {service.shortDescription}
+                    </p>
+
+                    <ul className="mt-5 space-y-2 border-t border-slate-200/80 pt-4 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
+                      {service.features.map((feat) => (
+                        <li key={feat} className="flex items-start gap-2">
+                          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f4c81] dark:bg-sky-400" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-
-                  <h3 className="mt-5 text-xl font-bold text-slate-900 dark:text-white">
-                    {service.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {service.shortDescription}
-                  </p>
-
-                  <ul className="mt-5 space-y-2 border-t border-slate-200/80 pt-4 text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
-                    {service.features.map((feat) => (
-                      <li key={feat} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0f4c81] dark:bg-sky-400" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
                 </div>
 
-                <div className="mt-6 pt-2">
+                <div className="px-7 pb-7 pt-1">
                   <Link
                     href={`${basePath}/services/${service.slug}`}
                     className="inline-flex items-center gap-2 text-sm font-bold text-[#0f4c81] transition-colors group-hover:text-sky-600 dark:text-sky-400 dark:group-hover:text-sky-300"
@@ -370,22 +413,34 @@ export function ProjectsSection({
               <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all hover:-translate-y-1 hover:border-sky-400 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-sky-700">
                 {/* Architectural Visual Card Header */}
                 <div
-                  className={`relative flex h-44 flex-col justify-between bg-gradient-to-br ${project.accentColor} bg-slate-100 p-5 dark:bg-slate-800/80`}
+                  className={`relative flex h-48 flex-col justify-between overflow-hidden bg-gradient-to-br ${project.accentColor} bg-slate-100 p-5 dark:bg-slate-800/80`}
                 >
-                  <div className="bg-engineering-grid absolute inset-0 opacity-60" />
+                  {project.image ? (
+                    <>
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-slate-950/40" />
+                    </>
+                  ) : (
+                    <div className="bg-engineering-grid absolute inset-0 opacity-60" />
+                  )}
                   <div className="relative flex items-center justify-between">
-                    <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-[#0f4c81] shadow-xs dark:bg-slate-950/90 dark:text-sky-400">
+                    <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#0f4c81] shadow-xs dark:bg-slate-950/90 dark:text-sky-400">
                       {project.category}
                     </span>
-                    <span className="font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <span className="rounded-md bg-slate-950/60 px-2 py-0.5 font-mono text-xs font-semibold text-white">
                       {project.year}
                     </span>
                   </div>
                   <div className="relative flex items-end justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-[#0f4c81] shadow-sm dark:bg-slate-950 dark:text-sky-400">
-                      <DynamicIcon name={project.icon} className="h-6 w-6" />
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/95 text-[#0f4c81] shadow-sm dark:bg-slate-950/90 dark:text-sky-400">
+                      <DynamicIcon name={project.icon} className="h-5 w-5" />
                     </div>
-                    <div className="flex items-center gap-1 text-xs font-medium text-slate-700 dark:text-slate-300">
+                    <div className="flex items-center gap-1 rounded-md bg-slate-950/60 px-2.5 py-1 text-xs font-medium text-white">
                       <MapPin className="h-3.5 w-3.5" />
                       <span>{project.location}</span>
                     </div>
@@ -476,33 +531,45 @@ export function InsightsSection({
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {insights.items.slice(0, 3).map((post, idx) => (
             <Reveal key={post.slug} delay={idx * 80}>
-              <article className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-6 transition-all hover:-translate-y-1 hover:border-sky-400 hover:bg-white hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-sky-700 dark:hover:bg-slate-900">
+              <article className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/60 transition-all hover:-translate-y-1 hover:border-sky-400 hover:bg-white hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-sky-700 dark:hover:bg-slate-900">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
-                    <span className="rounded-full bg-sky-50 px-2.5 py-1 font-semibold text-[#0f4c81] dark:bg-sky-950/60 dark:text-sky-400">
-                      {post.category}
-                    </span>
-                    <div className="flex items-center gap-3">
-                      <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5" />
-                        {post.date}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock className="h-3.5 w-3.5" />
-                        {post.readTime}
-                      </span>
+                  {post.image && (
+                    <div className="relative h-44 w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+                      <img
+                        src={post.image}
+                        alt={post.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        loading="lazy"
+                      />
                     </div>
-                  </div>
+                  )}
+                  <div className="p-6 pb-0">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <span className="rounded-full bg-sky-50 px-2.5 py-1 font-semibold text-[#0f4c81] dark:bg-sky-950/60 dark:text-sky-400">
+                        {post.category}
+                      </span>
+                      <div className="flex items-center gap-3">
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="h-3.5 w-3.5" />
+                          {post.date}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3.5 w-3.5" />
+                          {post.readTime}
+                        </span>
+                      </div>
+                    </div>
 
-                  <h3 className="mt-4 text-lg font-bold leading-snug text-slate-900 dark:text-white">
-                    {post.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                    {post.excerpt}
-                  </p>
+                    <h3 className="mt-4 text-lg font-bold leading-snug text-slate-900 dark:text-white">
+                      {post.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                      {post.excerpt}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-6 border-t border-slate-200/70 pt-4 dark:border-slate-800">
+                <div className="m-6 mb-6 mt-5 border-t border-slate-200/70 pt-4 dark:border-slate-800">
                   <Link
                     href={`${basePath}/insights/${post.slug}`}
                     className="inline-flex items-center gap-2 text-sm font-bold text-[#0f4c81] transition-colors group-hover:text-sky-600 dark:text-sky-400 dark:group-hover:text-sky-300"

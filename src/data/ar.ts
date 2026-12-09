@@ -60,6 +60,7 @@ export const arContent: SiteContent = {
         description:
           "مهندسون وفنيون معتمدون في أنظمة الجهد المتوسط والمنخفض، الأتمتة الصناعية، والهندسة البحرية بخبرة ميدانية واسعة.",
         icon: "users",
+        image: "/assets/engine-team.jpg",
       },
       {
         number: "02",
@@ -67,6 +68,7 @@ export const arContent: SiteContent = {
         description:
           "نصمم خطط الصيانة والتطوير بما يتوافق مع طبيعة الأحمال، بيئة التشغيل، ومتطلبات الاستمرارية الخاصة بكل عميل.",
         icon: "sliders",
+        image: "/assets/comap-controller.jpg",
       },
       {
         number: "03",
@@ -74,6 +76,7 @@ export const arContent: SiteContent = {
         description:
           "تطبيق كامل لمعايير IEC و IEEE و NFPA في جميع إجراءات الفحص والاختبار والتشغيل التجريبي دون أي تنازل.",
         icon: "shield",
+        image: "/assets/coating-qc.jpg",
       },
       {
         number: "04",
@@ -81,6 +84,7 @@ export const arContent: SiteContent = {
         description:
           "تقارير فنية موثقة قبل وبعد التنفيذ توضح تحسن كفاءة الطاقة، استقرار الجهد، وتقليص الأعطال المفاجئة.",
         icon: "chart",
+        image: "/assets/solar-carport-blue.jpg",
       },
     ],
     extendedStory: {
@@ -172,6 +176,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "نقدم خدمات شاملة لأنظمة الجهد المتوسط والمنخفض تشمل الفحص الحراري، اختبار العزل، معايرة مرحلات الحماية، وتحليل جودة الطاقة لتفادي الانقطاعات المفاجئة وحماية الأصول الكهربائية.",
         icon: "zap",
+        image: "/assets/panel-wiring.jpg",
         features: [
           "اختبار العزل والمقاومة الأرضية (Megger & Earth Testing)",
           "التصوير الحراري للوحات الكهربائية (Thermography)",
@@ -193,6 +198,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "متخصصون في بناء وتحديث لوحات التحويل التلقائي (ATS)، أنظمة التزامن بين المولدات والشبكة (Synchronization)، وبرمجة وحدات التحكم (Deep Sea / ComAp / PLC) لضمان استمرارية التغذية الكهربائية.",
         icon: "cpu",
+        image: "/assets/comap-controller.jpg",
         features: [
           "تحديث وبرمجة وحدات التحكم في المولدات",
           "لوحات التحويل التلقائي ATS وتزامن الأحمال",
@@ -214,6 +220,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "نساعد المنشآت على خفض تكاليف الطاقة عبر تصميم وتنفيذ محطات الطاقة الشمسية المتصلة بالشبكة (On-Grid) والأنظمة الهجينة مع المولدات والبطاريات (PV-Diesel Hybrid) مع مراقبة ذكية للأداء.",
         icon: "sun",
+        image: "/assets/solar-carport-blue.jpg",
         features: [
           "دراسات الجدوى وتقييم الأحمال والمحاكاة",
           "أنظمة هجينة (طاقة شمسية + مولدات ديزل)",
@@ -235,6 +242,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "نقدم دعماً فنياً متخصصاً للأساطيل البحرية والقاطرات (Tugboats) يشمل صيانة مولدات السفن، لوحات التوزيع البحرية، أنظمة الإنذار والمراقبة (AMS)، واختبارات السلامة البحرية.",
         icon: "anchor",
+        image: "/assets/wheelhouse-day.jpg",
         features: [
           "صيانة لوحات التوزيع والمولدات البحرية",
           "معايرة أنظمة الإنذار والمراقبة والتحكم",
@@ -256,6 +264,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "ندعم خطوط الإنتاج والآلات الصناعية الثقيلة عبر تشخيص الأعطال المعقدة، استبدال وبرمجة مغيرات السرعة (VFD) والبادئات الناعمة (Soft Starters)، وتنفيذ برامج الصيانة التنبؤية.",
         icon: "cog",
+        image: "/assets/automation-rack-1.jpg",
         features: [
           "برمجة واستبدال مغيرات السرعة VFD و Soft Starters",
           "تحديث لوحات التحكم القديمة (Panel Retrofitting)",
@@ -277,6 +286,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "نضمن جاهزية المشاريع الجديدة والقائمة عبر باقة متكاملة من اختبارات القبول في الموقع (SAT)، تحليل التوافقيات ومعامل القدرة، مع فرق طوارئ مجهزة بأحدث أجهزة القياس.",
         icon: "activity",
+        image: "/assets/engine-monitoring.jpg",
         features: [
           "تحليل جودة الطاقة والتوافقيات (Power Quality)",
           "اختبارات القبول في الموقع (SAT & Commissioning)",
@@ -325,6 +335,7 @@ export const arContent: SiteContent = {
         ],
         accentColor: "from-sky-500/20 to-blue-600/10",
         icon: "zap",
+        image: "/assets/pump-panels-3.jpg",
       },
       {
         slug: "tugboat-electrical-overhaul",
@@ -352,6 +363,7 @@ export const arContent: SiteContent = {
         ],
         accentColor: "from-cyan-500/20 to-teal-600/10",
         icon: "anchor",
+        image: "/assets/wheelhouse-day.jpg",
       },
       {
         slug: "hybrid-solar-diesel-plant",
@@ -379,6 +391,7 @@ export const arContent: SiteContent = {
         ],
         accentColor: "from-amber-500/20 to-orange-600/10",
         icon: "sun",
+        image: "/assets/solar-aerial-1.jpg",
       },
       {
         slug: "generator-sync-ats-automation",
@@ -406,6 +419,7 @@ export const arContent: SiteContent = {
         ],
         accentColor: "from-indigo-500/20 to-sky-600/10",
         icon: "cpu",
+        image: "/assets/comap-controller.jpg",
       },
       {
         slug: "production-line-vfd-retrofit",
@@ -433,6 +447,7 @@ export const arContent: SiteContent = {
         ],
         accentColor: "from-emerald-500/20 to-teal-600/10",
         icon: "cog",
+        image: "/assets/engine-hoist.jpg",
       },
       {
         slug: "power-quality-harmonic-audit",
@@ -460,6 +475,7 @@ export const arContent: SiteContent = {
         ],
         accentColor: "from-blue-500/20 to-violet-600/10",
         icon: "activity",
+        image: "/assets/automation-rack-1.jpg",
       },
     ],
   },
@@ -481,6 +497,7 @@ export const arContent: SiteContent = {
         authorRole: "رئيس مهندسي اختبارات الطاقة",
         excerpt:
           "كيف يساعد الفحص الدوري بالكاميرات الحرارية أثناء التشغيل الفعلي في اكتشاف نقاط السخونة وتجنب الحرائق والتوقفات المكلفة.",
+        image: "/assets/pump-panels-2.jpg",
         content: [
           "تُعد الوصلات الكهربائية المرتخية والأحمال غير المتوازنة من أكثر الأسباب شيوعاً لتوقف المصانع والمنشآت التجارية، وغالباً ما تبدأ هذه المشاكل بارتفاع تدريجي في درجة الحرارة لا يمكن ملاحظته بالعين المجردة.",
           "يتيح التصوير الحراري (Infrared Thermography) فحص اللوحات الكهربائية والمحولات والقواطع وهي في حالة تشغيل كامل دون الحاجة لفصل التيار أو تعطيل الإنتاج.",
@@ -502,6 +519,7 @@ export const arContent: SiteContent = {
         authorRole: "مهندسة أنظمة الطاقة المتجددة",
         excerpt:
           "دليل هندسي لتكامل الطاقة الشمسية مع مولدات الديزل في المواقع الصناعية والنائية لتحقيق أعلى وفر في الوقود واستقرار الجهد.",
+        image: "/assets/pump-panels-3.jpg",
         content: [
           "تعتمد العديد من المواقع الصناعية واللوجستية خارج نطاق الشبكة العامة على مولدات الديزل كمصدر أساسي للطاقة، مما يرفع التكلفة التشغيلية وانبعاثات الكربون.",
           "تعمل الأنظمة الهجينة الحديثة على دمج الطاقة الشمسية نهاراً مع المولدات عبر وحدة تحكم ذكية تضمن عدم حدوث تدفق عكسي للطاقة (Reverse Power) نحو المولدات.",
@@ -523,6 +541,7 @@ export const arContent: SiteContent = {
         authorRole: "اختصاصي الهندسة الكهربائية البحرية",
         excerpt:
           "لماذا تتطلب الأنظمة الكهربائية على متن القاطرات والسفن إجراءات اختبار عزل مختلفة لمواجهة الرطوبة والملوحة العالية؟",
+        image: "/assets/engine-head.jpg",
         content: [
           "تعمل الأنظمة الكهربائية البحرية في واحدة من أكثر البيئات قسوة، حيث تجتمع الرطوبة العالية والأملاح والاهتزازات المستمرة الناتجة عن المحركات الرئيسية.",
           "لذلك فإن انخفاض مقاومة العزل (Insulation Resistance) في مولدات أو محركات الدفع البحرية قد يؤدي سريعاً إلى أعطال أرضية خطيرة وتوقف القاطرة أثناء المناورات الحرجة.",

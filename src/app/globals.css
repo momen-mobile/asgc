@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-arabic: "IBM Plex Sans Arabic", "Cairo", "Segoe UI", Tahoma, sans-serif;
+    --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-tertiary: #f1f5f9;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #e2e8f0;
+    --accent-primary: #0f4c81;
+    --accent-secondary: #0284c7;
+  }
+
+  .dark {
+    --bg-primary: #070b12;
+    --bg-secondary: #0d131f;
+    --bg-tertiary: #141c2c;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border-color: #1e293b;
+    --accent-primary: #38bdf8;
+    --accent-secondary: #0ea5e9;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-arabic), var(--font-inter), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html[dir="ltr"] body {
+    font-family: var(--font-inter), var(--font-arabic), system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Subtle Engineering Blueprint Grid */
+.bg-engineering-grid {
+  background-size: 48px 48px;
+  background-image: 
+    linear-gradient(to right, rgba(15, 76, 129, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 76, 129, 0.06) 1px, transparent 1px);
+}
+
+.dark .bg-engineering-grid {
+  background-image: 
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+}
+
+/* Smooth Marquee / Partners Scroll if needed */
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-reveal {
+  animation: revealUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

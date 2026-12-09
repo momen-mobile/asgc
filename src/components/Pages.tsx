@@ -444,7 +444,9 @@ export function ProjectDetailPageView({
                       className="flex items-center justify-between py-3"
                     >
                       <dt className="text-slate-400">{spec.label}</dt>
-                      <dd className="font-mono font-bold text-sky-400">{spec.value}</dd>
+                      <dd className="font-mono font-bold text-sky-400">
+                        <bdi dir="ltr">{spec.value}</bdi>
+                      </dd>
                     </div>
                   ))}
                 </dl>

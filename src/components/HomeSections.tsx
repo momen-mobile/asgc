@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
 import { DynamicIcon } from "./IconMap";
+import { HeroVideo } from "./HeroVideo";
 import { Reveal } from "./Reveal";
 import type { SiteContent } from "@/types/site";
 
@@ -22,49 +23,38 @@ export function HeroSection({ content }: { content: SiteContent }) {
   const { hero, dir } = content;
 
   return (
-    <section className="relative overflow-hidden border-b border-slate-200 bg-slate-50 dark:border-slate-800 dark:bg-slate-950">
-      {/* Hero Background Video & Poster */}
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster="/assets/wheelhouse-day.jpg"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20 dark:opacity-25"
-        aria-hidden="true"
-      >
-        <source src="/assets/hero-banner.mp4" type="video/mp4" />
-      </video>
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-white/80 via-white/70 to-slate-50/95 dark:from-slate-950/85 dark:via-slate-950/75 dark:to-slate-950/95" />
-      {/* Blueprint Engineering Grid & Ambient Accent */}
-      <div className="bg-engineering-grid absolute inset-0 opacity-75" />
-      <div
-        className="pointer-events-none absolute -top-32 start-1/2 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-sky-500/10 blur-3xl dark:bg-sky-500/15"
-        aria-hidden="true"
+    <section className="relative overflow-hidden border-b border-slate-800 bg-slate-950 text-white">
+      {/* Optimized Hero Poster & Deferred Video */}
+      <HeroVideo
+        videoSrc="/assets/hero-banner.mp4"
+        posterSrc="/assets/wheelhouse-day.jpg"
       />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/80 via-slate-950/65 to-slate-950/90" />
+      {/* Blueprint Engineering Grid */}
+      <div className="bg-engineering-grid absolute inset-0 opacity-60" />
 
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-20 sm:px-6 sm:pb-24 sm:pt-28 lg:px-8">
         <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-200 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-[#0f4c81] shadow-xs backdrop-blur-xs dark:border-sky-800 dark:bg-slate-900/90 dark:text-sky-400">
-            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-slate-900/80 px-3.5 py-1.5 text-xs font-semibold text-sky-300 shadow-xs backdrop-blur-xs">
+            <span className="h-2 w-2 rounded-full bg-emerald-400" />
             <span>{hero.badge}</span>
           </div>
 
-          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+          <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">
             {hero.title}
-            <span className="mt-2 block text-[#0f4c81] dark:text-sky-400">
+            <span className="mt-2 block text-sky-400">
               {hero.titleHighlight}
             </span>
           </h1>
 
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate-200 sm:text-lg">
             {hero.subtitle}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <Link
               href={hero.primaryCtaHref}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#0f4c81] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#0c3d68] dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+              className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-6 py-3.5 text-sm font-bold text-slate-950 shadow-sm transition-all hover:bg-sky-400"
             >
               <span>{hero.primaryCta}</span>
               <DirectionalArrow dir={dir} />
@@ -72,7 +62,7 @@ export function HeroSection({ content }: { content: SiteContent }) {
 
             <Link
               href={hero.secondaryCtaHref}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-bold text-slate-800 transition-colors hover:border-[#0f4c81] hover:text-[#0f4c81] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400 dark:hover:text-sky-400"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-900/75 px-6 py-3.5 text-sm font-bold text-white backdrop-blur-xs transition-colors hover:border-sky-400 hover:text-sky-300"
             >
               <span>{hero.secondaryCta}</span>
             </Link>
@@ -80,16 +70,16 @@ export function HeroSection({ content }: { content: SiteContent }) {
         </div>
 
         {/* Bottom Architectural Stats Strip */}
-        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 shadow-xs sm:grid-cols-4 dark:border-slate-800 dark:bg-slate-800">
+        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-800 bg-slate-800 shadow-lg sm:grid-cols-4">
           {hero.statsStrip.map((stat) => (
             <div
               key={stat.label}
-              className="bg-white/95 p-5 backdrop-blur-xs sm:p-6 dark:bg-slate-900/95"
+              className="bg-slate-900/90 p-5 backdrop-blur-xs sm:p-6"
             >
-              <p className="text-2xl font-extrabold tracking-tight text-[#0f4c81] sm:text-3xl dark:text-sky-400">
-                {stat.value}
+              <p className="text-2xl font-extrabold tracking-tight text-sky-400 sm:text-3xl">
+                <bdi dir="ltr">{stat.value}</bdi>
               </p>
-              <p className="mt-1 text-xs font-medium text-slate-600 sm:text-sm dark:text-slate-400">
+              <p className="mt-1 text-xs font-medium text-slate-300 sm:text-sm">
                 {stat.label}
               </p>
             </div>
@@ -465,7 +455,10 @@ export function ProjectsSection({
                           key={spec.label}
                           className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-300"
                         >
-                          {spec.label}: <strong>{spec.value}</strong>
+                          {spec.label}:{" "}
+                          <strong className="font-mono">
+                            <bdi dir="ltr">{spec.value}</bdi>
+                          </strong>
                         </span>
                       ))}
                     </div>

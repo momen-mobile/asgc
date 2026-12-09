@@ -25,6 +25,12 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
       return;
     }
 
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 80) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -35,8 +41,8 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.01,
+        rootMargin: "120px 0px 80px 0px",
       }
     );
 
@@ -44,14 +50,16 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
     return () => observer.disconnect();
   }, []);
 
+  const cappedDelay = Math.min(delay, 120);
+
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-all duration-700 ease-out ${
+      style={{ transitionDelay: `${cappedDelay}ms` }}
+      className={`transition-all duration-400 ease-out ${
         isVisible
           ? "translate-y-0 opacity-100"
-          : "translate-y-6 opacity-0"
+          : "translate-y-3 opacity-0"
       } ${className}`}
     >
       {children}

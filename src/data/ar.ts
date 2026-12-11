@@ -18,9 +18,8 @@ export const arContent: SiteContent = {
       { label: "الرئيسية", href: "/" },
       { label: "من نحن", href: "/about" },
       { label: "الخدمات", href: "/services" },
-      { label: "تواصل معنا", href: "/contact" },
+      { label: "البروفايل", href: "/profile" },
     ],
-    quickContact: "اطلب عرض سعر",
     switchLangLabel: "EN",
     switchThemeLabel: "تبديل المظهر",
     menuOpenLabel: "فتح القائمة",
@@ -63,7 +62,7 @@ export const arContent: SiteContent = {
         description:
           "دراسة احتياجات العميل ونطاق العمل والمواصفات الفنية قبل بدء أي خطوة تنفيذية.",
         icon: "users",
-        image: "/assets/engine-team.jpg",
+        image: "/assets/approach-requirements.jpg",
       },
       {
         number: "02",
@@ -71,7 +70,7 @@ export const arContent: SiteContent = {
         description:
           "إعداد خطة التنفيذ وتنسيق الأعمال الميكانيكية والكهربائية والسباكة مع بقية التخصصات.",
         icon: "sliders",
-        image: "/assets/panel-wiring.jpg",
+        image: "/assets/approach-planning.jpg",
       },
       {
         number: "03",
@@ -79,7 +78,7 @@ export const arContent: SiteContent = {
         description:
           "متابعة الأعمال ومراجعتها وفق معايير الجودة المعتمدة في كل مرحلة من مراحل التنفيذ.",
         icon: "shield",
-        image: "/assets/coating-qc.jpg",
+        image: "/assets/approach-quality.jpg",
       },
       {
         number: "04",
@@ -87,7 +86,7 @@ export const arContent: SiteContent = {
         description:
           "تطبيق اشتراطات الصحة والسلامة في الموقع للحفاظ على فريق العمل والمنشأة.",
         icon: "chart",
-        image: "/assets/site-aerial.jpg",
+        image: "/assets/approach-safety.jpg",
       },
       {
         number: "05",
@@ -95,7 +94,7 @@ export const arContent: SiteContent = {
         description:
           "إدارة الأعمال في الموقع بكفاءة وتنظيم الجدول الزمني للوصول إلى التسليم في موعده.",
         icon: "users",
-        image: "/assets/solar-carport-blue.jpg",
+        image: "/assets/approach-execution.jpg",
       },
       {
         number: "06",
@@ -103,7 +102,7 @@ export const arContent: SiteContent = {
         description:
           "تحديث مستمر للعميل ومتابعة ملاحظاته حتى الوصول إلى نتيجة يرضى عنها.",
         icon: "sliders",
-        image: "/assets/automation-rack-1.jpg",
+        image: "/assets/approach-client.jpg",
       },
     ],
     extendedStory: {
@@ -221,7 +220,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "ننفذ الأعمال الكهربائية المتكاملة: التركيبات الكهربائية، أنظمة توزيع الطاقة، اللوحات الكهربائية، أنظمة التحكم، الإضاءة، تمديد الكابلات، والبنية التحتية الكهربائية المرتبطة بها.",
         icon: "zap",
-        image: "/assets/panel-wiring.jpg",
+        image: "/assets/service-electrical.jpg",
         features: [
           "التركيبات الكهربائية",
           "أنظمة توزيع الطاقة",
@@ -240,7 +239,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "نقدم الأعمال الميكانيكية كاملة: التركيبات الميكانيكية، أنظمة التكييف والتهوية (HVAC)، شبكات التهوية، المضخات، تركيب المعدات، وشبكات المواسير الميكانيكية.",
         icon: "cog",
-        image: "/assets/engine-head.jpg",
+        image: "/assets/service-mechanical.jpg",
         features: [
           "التركيبات الميكانيكية",
           "أنظمة التكييف والتهوية HVAC",
@@ -259,7 +258,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "ننفذ أعمال السباكة وإمداد المياه والصرف والأنظمة الصحية، مع تنسيق متكامل بين الأعمال الميكانيكية والكهربائية والسباكة بما يضمن تنفيذًا منظمًا ومتوافقًا في الموقع.",
         icon: "cpu",
-        image: "/assets/pump-panels-2.jpg",
+        image: "/assets/service-plumbing.jpg",
         features: [
           "أعمال السباكة",
           "أنظمة إمداد المياه",
@@ -278,7 +277,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "ننفذ أنظمة الطاقة الشمسية الكهروضوئية (PV): تركيب الألواح الشمسية، تطبيقات الطاقة المتجددة، والتكامل الكهربائي المرتبط بها.",
         icon: "sun",
-        image: "/assets/solar-carport-blue.jpg",
+        image: "/assets/service-solar.jpg",
         features: [
           "أنظمة الطاقة الشمسية الكهروضوئية PV",
           "تركيب الألواح الشمسية",
@@ -297,7 +296,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "نقدم خدمات تنسيق المواقع وتطويرها: أعمال الزراعة الناعمة والصلبة، أنظمة الري، المساحات الخارجية، وتحسين الموقع بشكل عام.",
         icon: "leaf",
-        image: "/assets/site-aerial.jpg",
+        image: "/assets/service-landscaping.jpg",
         features: [
           "تطوير المواقع",
           "أعمال الزراعة الناعمة والصلبة",
@@ -316,7 +315,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "ننفذ المقاولات العامة: أعمال الإنشاءات العامة، الأعمال المدنية، تجهيز المواقع، الأعمال المرتبطة بالبنية التحتية، وخدمات تنفيذ المشروعات.",
         icon: "building",
-        image: "/assets/coating-qc.jpg",
+        image: "/assets/service-contracting.jpg",
         features: [
           "أعمال الإنشاءات العامة",
           "الأعمال المدنية",
@@ -335,7 +334,7 @@ export const arContent: SiteContent = {
         fullDescription:
           "نوفّر التوريدات العامة للمشروعات: المواد الكهربائية والميكانيكية، مواد السباكة، مواد البناء، المعدات، ومتطلبات المشروعات المرتبطة بها.",
         icon: "layers",
-        image: "/assets/pump-panels-3.jpg",
+        image: "/assets/service-supplies.jpg",
         features: [
           "المواد الكهربائية",
           "المواد الميكانيكية",
@@ -346,6 +345,24 @@ export const arContent: SiteContent = {
         standards: [],
       },
     ],
+  },
+  profile: {
+    eyebrow: "بروفايل الشركة",
+    title: "البروفايل التعريفي لشركة ASGC",
+    subtitle:
+      "الملف الرسمي للشركة: من نحن، رؤيتنا ورسالتنا، قيمنا الجوهرية، خدماتنا السبع، منهجيتنا، والتزامنا.",
+    viewerNote:
+      "نسخة خفيفة للعرض على الموقع. زر التحميل يعطيك الملف الأصلي بالكامل.",
+    downloadLabel: "تحميل البروفايل",
+    openLabel: "فتح في نافذة جديدة",
+    shareLabel: "مشاركة البروفايل",
+    copiedLabel: "تم نسخ الرابط",
+    shareTitle: "ASGC — بروفايل الشركة",
+    shareText: "بروفايل شركة ASGC: هندسة | مقاولات | توريدات.",
+    fileMeta: "13 صفحة · PDF",
+    webFile: "/assets/asgc-company-profile-web.pdf",
+    downloadFile: "/assets/asgc-company-profile.pdf",
+    fileName: "ASGC-Company-Profile.pdf",
   },
   projects: {
     eyebrow: "المشاريع",
@@ -363,62 +380,6 @@ export const arContent: SiteContent = {
     readMoreLabel: "اقرأ المزيد",
     items: [],
   },
-  contact: {
-    eyebrow: "تواصل معنا",
-    title: "هل لديك مشروع أو تحتاج إلى عرض سعر؟",
-    subtitle:
-      "فريقنا جاهز لدراسة متطلبات مشروعك وتقديم العرض الفني والمناسب بأسرع وقت.",
-    features: [
-      {
-        title: "استجابة سريعة",
-        description: "نرد على استفساراتكم وطلبات عروض الأسعار في أقرب وقت.",
-        icon: "clock",
-      },
-      {
-        title: "خطوات واضحة",
-        description: "مراجعة المتطلبات، عرض فني ومالي واضح، ثم تنفيذ مجدول.",
-        icon: "list",
-      },
-      {
-        title: "جودة تدوم",
-        description: "التزام بمعايير الجودة والصحة والسلامة في كل مرحلة من المشروع.",
-        icon: "award",
-      },
-    ],
-    directInfo: {
-      emailLabel: "البريد الإلكتروني",
-      email: "info@asgc-company.com",
-      phoneLabel: "الهاتف",
-      phone: "+966 50 000 0000",
-      addressLabel: "المقر الرئيسي",
-      address: "المنطقة الصناعية واللوجستية — المقر الهندسي",
-      hoursLabel: "ساعات العمل",
-      hours: "الأحد - الخميس: 8:00 ص - 5:00 م",
-    },
-    form: {
-      nameLabel: "الاسم الكامل",
-      namePlaceholder: "مثال: م. أحمد السالم",
-      contactLabel: "البريد الإلكتروني أو رقم الهاتف",
-      contactPlaceholder: "name@company.com أو 05xxxxxxxx",
-      serviceLabel: "نوع الخدمة المطلوبة",
-      servicePlaceholder: "اختر الخدمة...",
-      detailsLabel: "تفاصيل المشروع",
-      detailsPlaceholder: "اشرح باختصار طبيعة الموقع، نطاق الأعمال، أو الخدمة المطلوبة...",
-      submitLabel: "إرسال الطلب",
-      submittingLabel: "جاري إرسال الطلب...",
-      successTitle: "تم استلام طلبك بنجاح",
-      successMessage:
-        "شكرًا لتواصلك مع ASGC. سيقوم الفريق المختص بمراجعة التفاصيل والتواصل معك في أقرب وقت.",
-      resetLabel: "إرسال طلب آخر",
-      errors: {
-        nameRequired: "يرجى إدخال الاسم الكامل.",
-        contactRequired: "يرجى إدخال البريد الإلكتروني أو رقم الهاتف.",
-        contactInvalid: "يرجى إدخال بريد إلكتروني صحيح أو رقم هاتف صالح.",
-        serviceRequired: "يرجى اختيار نوع الخدمة المطلوبة.",
-        detailsRequired: "يرجى كتابة نبذة مختصرة عن تفاصيل المشروع (10 أحرف على الأقل).",
-      },
-    },
-  },
   careers: {
     eyebrow: "انضم إلينا",
     title: "العمل مع ASGC",
@@ -434,11 +395,10 @@ export const arContent: SiteContent = {
       "شركة متعددة التخصصات للمقاولات والتوريدات العامة، تقدم حلولاً متكاملة في الهندسة والمقاولات والتوريد، بخبرة أساسية في أعمال MEP إلى جانب الطاقة الشمسية وتنسيق المواقع والمقاولات العامة.",
     quickLinksTitle: "روابط سريعة",
     servicesTitle: "خدماتنا",
-    contactTitle: "بيانات التواصل",
     copyright: "© 2026 ASGC للمقاولات والتوريدات العامة. جميع الحقوق محفوظة.",
     legalLinks: [
       { label: "عن الشركة", href: "/about" },
-      { label: "تواصل معنا", href: "/contact" },
+      { label: "البروفايل", href: "/profile" },
     ],
   },
   common: {
@@ -446,7 +406,6 @@ export const arContent: SiteContent = {
     backToServices: "العودة لكافة الخدمات",
     backToProjects: "العودة لمعرض المشاريع",
     backToInsights: "العودة للرؤى",
-    requestQuote: "اطلب هذه الخدمة",
     serviceScope: "نطاق الأعمال",
     keyDeliverables: "المخرجات والتقارير المستلمة",
     standardsCompliance: "المعايير والمواصفات القياسية",

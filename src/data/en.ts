@@ -18,9 +18,8 @@ export const enContent: SiteContent = {
       { label: "Home", href: "/en" },
       { label: "About", href: "/en/about" },
       { label: "Services", href: "/en/services" },
-      { label: "Contact", href: "/en/contact" },
+      { label: "Profile", href: "/en/profile" },
     ],
-    quickContact: "Request a quote",
     switchLangLabel: "AR",
     switchThemeLabel: "Toggle theme",
     menuOpenLabel: "Open menu",
@@ -63,7 +62,7 @@ export const enContent: SiteContent = {
         description:
           "Reviewing the client's needs, scope of work and technical specifications before any execution step.",
         icon: "users",
-        image: "/assets/engine-team.jpg",
+        image: "/assets/approach-requirements.jpg",
       },
       {
         number: "02",
@@ -71,7 +70,7 @@ export const enContent: SiteContent = {
         description:
           "Setting the execution plan and coordinating mechanical, electrical and plumbing works with the other disciplines.",
         icon: "sliders",
-        image: "/assets/panel-wiring.jpg",
+        image: "/assets/approach-planning.jpg",
       },
       {
         number: "03",
@@ -79,7 +78,7 @@ export const enContent: SiteContent = {
         description:
           "Checking and reviewing the works against the approved quality standards at every stage.",
         icon: "shield",
-        image: "/assets/coating-qc.jpg",
+        image: "/assets/approach-quality.jpg",
       },
       {
         number: "04",
@@ -87,7 +86,7 @@ export const enContent: SiteContent = {
         description:
           "Applying health and safety requirements on site to protect the team and the facility.",
         icon: "chart",
-        image: "/assets/site-aerial.jpg",
+        image: "/assets/approach-safety.jpg",
       },
       {
         number: "05",
@@ -95,7 +94,7 @@ export const enContent: SiteContent = {
         description:
           "Running site works efficiently and managing the schedule to reach handover on time.",
         icon: "users",
-        image: "/assets/solar-carport-blue.jpg",
+        image: "/assets/approach-execution.jpg",
       },
       {
         number: "06",
@@ -103,7 +102,7 @@ export const enContent: SiteContent = {
         description:
           "Keeping the client updated and following up on their notes until the result works for them.",
         icon: "sliders",
-        image: "/assets/automation-rack-1.jpg",
+        image: "/assets/approach-client.jpg",
       },
     ],
     extendedStory: {
@@ -221,7 +220,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "We deliver complete electrical works: electrical installations, power distribution systems, electrical panels, control systems, lighting, cable installation, and the related electrical infrastructure.",
         icon: "zap",
-        image: "/assets/panel-wiring.jpg",
+        image: "/assets/service-electrical.jpg",
         features: [
           "Electrical installations",
           "Power distribution systems",
@@ -240,7 +239,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "We deliver complete mechanical works: mechanical installations, HVAC systems, ventilation networks, pumps, equipment installation, and mechanical piping networks.",
         icon: "cog",
-        image: "/assets/engine-head.jpg",
+        image: "/assets/service-mechanical.jpg",
         features: [
           "Mechanical installations",
           "HVAC and ventilation systems",
@@ -259,7 +258,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "We deliver plumbing, water supply, drainage and sanitary systems, with coordinated mechanical, electrical and plumbing solutions that keep site works organised and consistent.",
         icon: "cpu",
-        image: "/assets/pump-panels-2.jpg",
+        image: "/assets/service-plumbing.jpg",
         features: [
           "Plumbing works",
           "Water supply systems",
@@ -278,7 +277,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "We deliver solar photovoltaic (PV) systems: solar panel installations, renewable energy applications, and the related electrical integration.",
         icon: "sun",
-        image: "/assets/solar-carport-blue.jpg",
+        image: "/assets/service-solar.jpg",
         features: [
           "Solar photovoltaic (PV) systems",
           "Solar panel installation",
@@ -297,7 +296,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "We deliver landscaping and site development: landscape development, softscape and hardscape works, irrigation systems, outdoor spaces, and general site improvement.",
         icon: "leaf",
-        image: "/assets/site-aerial.jpg",
+        image: "/assets/service-landscaping.jpg",
         features: [
           "Landscape development",
           "Softscape and hardscape works",
@@ -316,7 +315,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "We deliver general contracting: general construction, civil works, site preparation, infrastructure-related works, and project execution services.",
         icon: "building",
-        image: "/assets/coating-qc.jpg",
+        image: "/assets/service-contracting.jpg",
         features: [
           "General construction",
           "Civil works",
@@ -335,7 +334,7 @@ export const enContent: SiteContent = {
         fullDescription:
           "We supply projects with electrical, mechanical, plumbing and construction materials, equipment, and related project requirements.",
         icon: "layers",
-        image: "/assets/pump-panels-3.jpg",
+        image: "/assets/service-supplies.jpg",
         features: [
           "Electrical materials",
           "Mechanical materials",
@@ -346,6 +345,24 @@ export const enContent: SiteContent = {
         standards: [],
       },
     ],
+  },
+  profile: {
+    eyebrow: "Company profile",
+    title: "The ASGC company profile",
+    subtitle:
+      "The company's official profile: about us, vision and mission, core values, the seven services, our approach and our commitment.",
+    viewerNote:
+      "A lighter copy for viewing on the site. The download button gives you the full original file.",
+    downloadLabel: "Download profile",
+    openLabel: "Open in a new tab",
+    shareLabel: "Share profile",
+    copiedLabel: "Link copied",
+    shareTitle: "ASGC — Company Profile",
+    shareText: "ASGC company profile: engineering, contracting and supplies.",
+    fileMeta: "13 pages · PDF",
+    webFile: "/assets/asgc-company-profile-web.pdf",
+    downloadFile: "/assets/asgc-company-profile.pdf",
+    fileName: "ASGC-Company-Profile.pdf",
   },
   projects: {
     eyebrow: "Projects",
@@ -363,62 +380,6 @@ export const enContent: SiteContent = {
     readMoreLabel: "Read more",
     items: [],
   },
-  contact: {
-    eyebrow: "Contact us",
-    title: "Have a project or need a quotation?",
-    subtitle:
-      "Our team is ready to review your project requirements and send a technical and commercial offer.",
-    features: [
-      {
-        title: "Quick response",
-        description: "We reply to enquiries and quotation requests as soon as possible.",
-        icon: "clock",
-      },
-      {
-        title: "Clear steps",
-        description: "Requirements review, a clear technical and commercial offer, then scheduled execution.",
-        icon: "list",
-      },
-      {
-        title: "Quality that lasts",
-        description: "Quality, health and safety standards applied at every stage of the project.",
-        icon: "award",
-      },
-    ],
-    directInfo: {
-      emailLabel: "Email",
-      email: "info@asgc-company.com",
-      phoneLabel: "Phone",
-      phone: "+966 50 000 0000",
-      addressLabel: "Head office",
-      address: "Industrial & logistics area — engineering office",
-      hoursLabel: "Working hours",
-      hours: "Sunday - Thursday: 8:00 AM - 5:00 PM",
-    },
-    form: {
-      nameLabel: "Full name",
-      namePlaceholder: "e.g. Ahmed Al Salem",
-      contactLabel: "Email or phone number",
-      contactPlaceholder: "name@company.com or 05xxxxxxxx",
-      serviceLabel: "Service needed",
-      servicePlaceholder: "Select a service...",
-      detailsLabel: "Project details",
-      detailsPlaceholder: "Briefly describe the site, scope of work, or the service you need...",
-      submitLabel: "Send request",
-      submittingLabel: "Sending...",
-      successTitle: "Your request has been received",
-      successMessage:
-        "Thank you for contacting ASGC. The relevant team will review the details and get back to you shortly.",
-      resetLabel: "Send another request",
-      errors: {
-        nameRequired: "Please enter your full name.",
-        contactRequired: "Please enter an email or phone number.",
-        contactInvalid: "Please enter a valid email or phone number.",
-        serviceRequired: "Please select the service you need.",
-        detailsRequired: "Please describe the project details (at least 10 characters).",
-      },
-    },
-  },
   careers: {
     eyebrow: "Careers",
     title: "Working at ASGC",
@@ -434,11 +395,10 @@ export const enContent: SiteContent = {
       "A multidisciplinary construction and general supplies company delivering integrated engineering, contracting and supply, with core expertise in MEP works alongside solar energy, landscaping and general contracting.",
     quickLinksTitle: "Quick links",
     servicesTitle: "Our services",
-    contactTitle: "Contact details",
     copyright: "© 2026 ASGC Construction & General Supplies. All rights reserved.",
     legalLinks: [
       { label: "About", href: "/en/about" },
-      { label: "Contact", href: "/en/contact" },
+      { label: "Profile", href: "/en/profile" },
     ],
   },
   common: {
@@ -446,7 +406,6 @@ export const enContent: SiteContent = {
     backToServices: "Back to all services",
     backToProjects: "Back to projects",
     backToInsights: "Back to insights",
-    requestQuote: "Request this service",
     serviceScope: "Scope of work",
     keyDeliverables: "Deliverables and reports",
     standardsCompliance: "Standards and compliance",

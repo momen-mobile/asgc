@@ -1,14 +1,13 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone, Clock } from "lucide-react";
 import type { SiteContent } from "@/types/site";
 
 export function Footer({ content }: { content: SiteContent }) {
   const basePath = content.locale === "en" ? "/en" : "";
 
   return (
-    <footer className="border-t border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+    <footer className="border-t border-ink-200 bg-ink-50 text-ink-700 dark:border-ink-800 dark:bg-ink-950 dark:text-ink-300">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           {/* Brand Column */}
           <div className="space-y-4">
             <Link
@@ -22,18 +21,18 @@ export function Footer({ content }: { content: SiteContent }) {
                 height={75}
                 className="h-16 w-auto"
               />
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-medium text-ink-500 dark:text-ink-400">
                 {content.brand.tagline}
               </span>
             </Link>
-            <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            <p className="text-sm leading-relaxed text-ink-600 dark:text-ink-400">
               {content.footer.description}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-ink-900 dark:text-white">
               {content.footer.quickLinksTitle}
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -41,7 +40,7 @@ export function Footer({ content }: { content: SiteContent }) {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-slate-600 transition-colors hover:text-[#0f4c81] dark:text-slate-400 dark:hover:text-sky-400"
+                    className="text-ink-600 transition-colors hover:text-[#182E48] dark:text-ink-400 dark:hover:text-accent-400"
                   >
                     {item.label}
                   </Link>
@@ -52,7 +51,7 @@ export function Footer({ content }: { content: SiteContent }) {
 
           {/* Services Links */}
           <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-ink-900 dark:text-white">
               {content.footer.servicesTitle}
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -60,7 +59,7 @@ export function Footer({ content }: { content: SiteContent }) {
                 <li key={service.slug}>
                   <Link
                     href={`${basePath}/services/${service.slug}`}
-                    className="text-slate-600 transition-colors hover:text-[#0f4c81] dark:text-slate-400 dark:hover:text-sky-400"
+                    className="text-ink-600 transition-colors hover:text-[#182E48] dark:text-ink-400 dark:hover:text-accent-400"
                   >
                     {service.title}
                   </Link>
@@ -69,45 +68,16 @@ export function Footer({ content }: { content: SiteContent }) {
             </ul>
           </div>
 
-          {/* Contact Info */}
-          <div>
-            <h3 className="mb-4 text-sm font-bold uppercase tracking-wider text-slate-900 dark:text-white">
-              {content.footer.contactTitle}
-            </h3>
-            <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-400">
-              <li className="flex items-start gap-2.5">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#0f4c81] dark:text-sky-400" />
-                <a
-                  href={`mailto:${content.contact.directInfo.email}`}
-                  className="hover:text-[#0f4c81] dark:hover:text-sky-400"
-                >
-                  {content.contact.directInfo.email}
-                </a>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#0f4c81] dark:text-sky-400" />
-                <span dir="ltr">{content.contact.directInfo.phone}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#0f4c81] dark:text-sky-400" />
-                <span>{content.contact.directInfo.address}</span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#0f4c81] dark:text-sky-400" />
-                <span>{content.contact.directInfo.hours}</span>
-              </li>
-            </ul>
-          </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-200 pt-8 text-xs text-slate-500 sm:flex-row dark:border-slate-800 dark:text-slate-400">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-ink-200 pt-8 text-xs text-ink-500 sm:flex-row dark:border-ink-800 dark:text-ink-400">
           <p>{content.footer.copyright}</p>
           <div className="flex items-center gap-6">
             {content.footer.legalLinks.map((link) => (
               <Link
                 key={link.label}
                 href={link.href}
-                className="transition-colors hover:text-[#0f4c81] dark:hover:text-sky-400"
+                className="transition-colors hover:text-[#182E48] dark:hover:text-accent-400"
               >
                 {link.label}
               </Link>

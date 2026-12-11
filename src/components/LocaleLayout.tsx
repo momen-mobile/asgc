@@ -43,7 +43,7 @@ export function LocaleLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="flex min-h-screen flex-col bg-white text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-50">
+      <body className="flex min-h-screen flex-col bg-white text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-50">
         <ThemeProvider>
           <Header content={content} />
           <main className="flex-1">{children}</main>

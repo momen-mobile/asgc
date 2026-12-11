@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+/* ASGC brand palette, sampled from the client logo:
+   navy #182E48, gold #D3A153, grey #454647, cream #ECD7B5 */
+@theme {
+  --color-accent-50: #FBF6EC;
+  --color-accent-100: #F7EDDD;
+  --color-accent-200: #ECD7B5;
+  --color-accent-300: #E3C68F;
+  --color-accent-400: #DBB26E;
+  --color-accent-500: #D3A153;
+  --color-accent-600: #B8863C;
+  --color-accent-700: #94682C;
+  --color-accent-800: #6D4C21;
+  --color-accent-900: #483215;
+  --color-accent-950: #281C0C;
+
+  --color-ink-50: #F8F7F3;
+  --color-ink-100: #F0EEE8;
+  --color-ink-200: #E0DCD3;
+  --color-ink-300: #C7C5BE;
+  --color-ink-400: #9B9C9D;
+  --color-ink-500: #75767A;
+  --color-ink-600: #595A5D;
+  --color-ink-700: #454647;
+  --color-ink-800: #1D3550;
+  --color-ink-900: #14263C;
+  --color-ink-950: #0C1A2A;
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
@@ -7,24 +35,24 @@
     --font-arabic: "IBM Plex Sans Arabic", "Cairo", "Segoe UI", Tahoma, sans-serif;
     --font-inter: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --bg-primary: #ffffff;
-    --bg-secondary: #f8fafc;
-    --bg-tertiary: #f1f5f9;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --border-color: #e2e8f0;
-    --accent-primary: #0f4c81;
-    --accent-secondary: #0284c7;
+    --bg-secondary: #F8F7F3;
+    --bg-tertiary: #F0EEE8;
+    --text-primary: #14263C;
+    --text-secondary: #454647;
+    --border-color: #E0DCD3;
+    --accent-primary: #182E48;
+    --accent-secondary: #D3A153;
   }
 
   .dark {
-    --bg-primary: #070b12;
-    --bg-secondary: #0d131f;
-    --bg-tertiary: #141c2c;
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --border-color: #1e293b;
-    --accent-primary: #38bdf8;
-    --accent-secondary: #0ea5e9;
+    --bg-primary: #0C1A2A;
+    --bg-secondary: #12233A;
+    --bg-tertiary: #1D3550;
+    --text-primary: #F8F7F3;
+    --text-secondary: #C7C5BE;
+    --border-color: #1D3550;
+    --accent-primary: #D3A153;
+    --accent-secondary: #E3C68F;
   }
 
   html {
@@ -48,14 +76,14 @@
 .bg-engineering-grid {
   background-size: 48px 48px;
   background-image: 
-    linear-gradient(to right, rgba(15, 76, 129, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 76, 129, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(24, 46, 72, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 46, 72, 0.07) 1px, transparent 1px);
 }
 
 .dark .bg-engineering-grid {
   background-image: 
-    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+    linear-gradient(to right, rgba(211, 161, 83, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(211, 161, 83, 0.08) 1px, transparent 1px);
 }
 
 /* Smooth Marquee / Partners Scroll if needed */

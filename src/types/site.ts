@@ -169,51 +169,6 @@ export interface InsightsSectionContent {
   items: InsightItem[];
 }
 
-export interface ContactFeature {
-  title: string;
-  description: string;
-  icon: "clock" | "list" | "award";
-}
-
-export interface ContactSectionContent {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-  features: ContactFeature[];
-  directInfo: {
-    emailLabel: string;
-    email: string;
-    phoneLabel: string;
-    phone: string;
-    addressLabel: string;
-    address: string;
-    hoursLabel: string;
-    hours: string;
-  };
-  form: {
-    nameLabel: string;
-    namePlaceholder: string;
-    contactLabel: string;
-    contactPlaceholder: string;
-    serviceLabel: string;
-    servicePlaceholder: string;
-    detailsLabel: string;
-    detailsPlaceholder: string;
-    submitLabel: string;
-    submittingLabel: string;
-    successTitle: string;
-    successMessage: string;
-    resetLabel: string;
-    errors: {
-      nameRequired: string;
-      contactRequired: string;
-      contactInvalid: string;
-      serviceRequired: string;
-      detailsRequired: string;
-    };
-  };
-}
-
 export interface CareerOpening {
   id: string;
   title: string;
@@ -235,11 +190,27 @@ export interface CareersContent {
   openings: CareerOpening[];
 }
 
+export interface ProfileContent {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  viewerNote: string;
+  downloadLabel: string;
+  openLabel: string;
+  shareLabel: string;
+  copiedLabel: string;
+  shareTitle: string;
+  shareText: string;
+  fileMeta: string;
+  webFile: string;
+  downloadFile: string;
+  fileName: string;
+}
+
 export interface FooterContent {
   description: string;
   quickLinksTitle: string;
   servicesTitle: string;
-  contactTitle: string;
   copyright: string;
   legalLinks: { label: string; href: string }[];
 }
@@ -258,7 +229,6 @@ export interface SiteContent {
   };
   header: {
     nav: NavItem[];
-    quickContact: string;
     switchLangLabel: string;
     switchThemeLabel: string;
     menuOpenLabel: string;
@@ -271,15 +241,14 @@ export interface SiteContent {
   services: ServicesSectionContent;
   projects: ProjectsSectionContent;
   insights: InsightsSectionContent;
-  contact: ContactSectionContent;
   careers: CareersContent;
+  profile: ProfileContent;
   footer: FooterContent;
   common: {
     backToHome: string;
     backToServices: string;
     backToProjects: string;
     backToInsights: string;
-    requestQuote: string;
     serviceScope: string;
     keyDeliverables: string;
     standardsCompliance: string;

@@ -4,20 +4,10 @@ import type { Locale } from "@/types/site";
 import { ThemeProvider } from "./ThemeProvider";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { ContactBand } from "./ContactBand";
+import { themeInitScript } from "@/lib/theme";
 
-const themeInitScript = `
-(function() {
-  try {
-    var stored = localStorage.getItem('asgc-theme');
-    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (stored === 'dark' || (!stored && prefersDark)) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-  } catch (e) {}
-})();
-`;
+
 
 export function LocaleLayout({
   locale,
@@ -29,18 +19,20 @@ export function LocaleLayout({
   const content = getSiteContent(locale);
 
   return (
-    <html
-      lang={content.locale}
-      dir={content.dir}
-      suppressHydrationWarning
-    >
+    <html lang={content.locale} dir={content.dir} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
       <body className="flex min-h-screen flex-col bg-white text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-50">
         <ThemeProvider>
+          <a href="#main-content" className="skip-link">
+            {content.common.skipToContent}
+          </a>
           <Header content={content} />
-          <main className="flex-1">{children}</main>
+          <main id="main-content" className="flex-1">
+            {children}
+          </main>
+          <ContactBand content={content} />
           <Footer content={content} />
         </ThemeProvider>
       </body>

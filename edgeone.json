@@ -1,0 +1,267 @@
+{
+  "headers": [
+    {
+      "source": "/*",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        }
+      ]
+    },
+    {
+      "source": "/assets/*.pdf",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/assets/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/_next/static/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/fonts/*",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/about",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/profile",
+      "destination": "/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/electrical-works",
+      "destination": "/services/electrical-works/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/mechanical-works",
+      "destination": "/services/mechanical-works/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/plumbing-mep-coordination",
+      "destination": "/services/plumbing-mep-coordination/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/solar-energy-solutions",
+      "destination": "/services/solar-energy-solutions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/landscaping-site-development",
+      "destination": "/services/landscaping-site-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/general-contracting",
+      "destination": "/services/general-contracting/",
+      "statusCode": 301
+    },
+    {
+      "source": "/services/general-supplies",
+      "destination": "/services/general-supplies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/electrical-switchgear",
+      "destination": "/projects/electrical-switchgear/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/control-automation",
+      "destination": "/projects/control-automation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/mechanical-power",
+      "destination": "/projects/mechanical-power/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/drainage-infrastructure",
+      "destination": "/projects/drainage-infrastructure/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/landscaping",
+      "destination": "/projects/landscaping/",
+      "statusCode": 301
+    },
+    {
+      "source": "/projects/low-current-ict",
+      "destination": "/projects/low-current-ict/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/about",
+      "destination": "/en/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services",
+      "destination": "/en/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects",
+      "destination": "/en/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/profile",
+      "destination": "/en/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/contact",
+      "destination": "/en/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/electrical-works",
+      "destination": "/en/services/electrical-works/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/mechanical-works",
+      "destination": "/en/services/mechanical-works/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/plumbing-mep-coordination",
+      "destination": "/en/services/plumbing-mep-coordination/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/solar-energy-solutions",
+      "destination": "/en/services/solar-energy-solutions/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/landscaping-site-development",
+      "destination": "/en/services/landscaping-site-development/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/general-contracting",
+      "destination": "/en/services/general-contracting/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/services/general-supplies",
+      "destination": "/en/services/general-supplies/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/electrical-switchgear",
+      "destination": "/en/projects/electrical-switchgear/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/control-automation",
+      "destination": "/en/projects/control-automation/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/mechanical-power",
+      "destination": "/en/projects/mechanical-power/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/drainage-infrastructure",
+      "destination": "/en/projects/drainage-infrastructure/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/landscaping",
+      "destination": "/en/projects/landscaping/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/low-current-ict",
+      "destination": "/en/projects/low-current-ict/",
+      "statusCode": 301
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "statusCode": 301
+    }
+  ]
+}

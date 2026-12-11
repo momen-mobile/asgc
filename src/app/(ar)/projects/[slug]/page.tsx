@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import { arContent } from "@/data";
 import { ProjectDetailPageView } from "@/components/Projects";
-import type { Metadata } from "next";
+import { clipDescription, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return arContent.projects.items.map((item) => ({ slug: item.slug }));
@@ -14,10 +15,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = arContent.projects.items.find((item) => item.slug === slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
+    locale: "ar",
+    path: `/projects/${project.slug}/`,
     title: `${project.title} | ASGC`,
-    description: project.summary,
-  };
+    description: clipDescription(project.summary),
+  });
 }
 
 export default async function ArabicProjectDetailPage({

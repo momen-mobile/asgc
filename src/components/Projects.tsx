@@ -1,27 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Images } from "lucide-react";
+import { Images } from "lucide-react";
 import { getSiteContent } from "@/data";
 import type { Locale, ProjectItem } from "@/types/site";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectVideo } from "./ProjectVideo";
+import { ResponsiveImage } from "./ResponsiveImage";
 import { Reveal } from "./Reveal";
+import { BackArrow, DirectionalArrow, PageHeader } from "./ui";
 
-function BackArrow({ dir }: { dir: "rtl" | "ltr" }) {
-  return dir === "rtl" ? (
-    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-  ) : (
-    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-  );
-}
-
-function ForwardArrow({ dir }: { dir: "rtl" | "ltr" }) {
-  return dir === "rtl" ? (
-    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-  ) : (
-    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-  );
-}
+const CARD_SIZES = "(min-width: 1280px) 384px, (min-width: 768px) 50vw, 100vw";
 
 function photoCount(project: ProjectItem) {
   return project.gallery?.length ?? 0;
@@ -34,67 +22,57 @@ export function ProjectsIndexPageView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-ink-200 bg-ink-50 py-16 sm:py-20 dark:border-ink-800 dark:bg-ink-950">
-        <div className="bg-engineering-grid absolute inset-0 opacity-80" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <span className="inline-flex items-center rounded-full border border-accent-200 bg-white px-3 py-1 text-xs font-semibold text-[#182E48] dark:border-accent-900 dark:bg-ink-900 dark:text-accent-400">
-            {projects.pageHeading.eyebrow}
-          </span>
-          <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-ink-900 sm:text-5xl dark:text-white">
-            {projects.pageHeading.title}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg dark:text-ink-300">
-            {projects.pageHeading.subtitle}
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        eyebrow={projects.pageHeading.eyebrow}
+        title={projects.pageHeading.title}
+        subtitle={projects.pageHeading.subtitle}
+      />
 
-      <section className="bg-white py-16 sm:py-20 dark:bg-ink-950">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <section className="section bg-white dark:bg-ink-950">
+        <div className="container-page">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.items.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 60}>
-                <Link
-                  href={`${basePath}/projects/${project.slug}`}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white transition-all hover:-translate-y-1 hover:border-accent-400 hover:shadow-lg dark:border-ink-800 dark:bg-ink-900 dark:hover:border-accent-700"
-                >
-                  <div className="relative aspect-4/3 overflow-hidden bg-ink-100 dark:bg-ink-800">
+              <Reveal key={project.slug} delay={index * 50}>
+                <article className="card card-hover group flex h-full flex-col overflow-hidden">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-ink-100 dark:bg-ink-800">
                     {project.image && (
-                      <img
+                      <ResponsiveImage
                         src={project.image}
                         alt={project.imageAlt ?? project.title}
                         width={1440}
                         height={1080}
+                        sizes={CARD_SIZES}
                         loading={index < 3 ? "eager" : "lazy"}
-                        decoding="async"
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     )}
-                    <span className="absolute start-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#182E48] shadow-xs dark:bg-ink-950/90 dark:text-accent-400">
+                    <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-[#182E48] dark:bg-ink-950/90 dark:text-accent-300">
                       {project.category}
                     </span>
                   </div>
 
-                  <div className="flex flex-1 flex-col p-6">
-                    <h2 className="text-xl font-bold leading-snug text-ink-900 dark:text-white">
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <h2 className="heading-card text-ink-900 dark:text-white">
                       {project.title}
                     </h2>
-                    <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-600 dark:text-ink-400">
-                      {project.summary}
-                    </p>
-                    <div className="mt-5 flex items-center justify-between border-t border-ink-100 pt-4 dark:border-ink-800">
+                    <p className="prose-body mt-2 line-clamp-3">{project.summary}</p>
+
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-4 dark:border-ink-800">
                       <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-500 dark:text-ink-400">
                         <Images className="h-4 w-4" aria-hidden="true" />
                         <bdi dir="ltr">{photoCount(project)}</bdi>
                         <span>{projects.photoCountLabel}</span>
                       </span>
-                      <span className="inline-flex items-center gap-2 text-sm font-bold text-[#182E48] transition-colors group-hover:text-accent-600 dark:text-accent-400 dark:group-hover:text-accent-300">
+                      <Link
+                        href={`${basePath}/projects/${project.slug}/`}
+                        className="link-arrow"
+                      >
                         <span>{projects.viewGalleryLabel}</span>
-                        <ForwardArrow dir={dir} />
-                      </span>
+                        <DirectionalArrow dir={dir} />
+                      </Link>
                     </div>
                   </div>
-                </Link>
+                </article>
               </Reveal>
             ))}
           </div>
@@ -122,39 +100,37 @@ export function ProjectDetailPageView({
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-ink-200 bg-ink-50 py-14 sm:py-18 dark:border-ink-800 dark:bg-ink-950">
-        <div className="bg-engineering-grid absolute inset-0 opacity-80" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-ink-200 bg-ink-50 dark:border-ink-800 dark:bg-ink-950">
+        <div className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-70" />
+        <div className="container-page relative py-10 sm:py-14">
           <Link
-            href={`${basePath}/projects`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#182E48] hover:text-accent-600 dark:text-accent-400"
+            href={`${basePath}/projects/`}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#182E48] transition-colors hover:text-accent-600 dark:text-accent-400"
           >
             <BackArrow dir={dir} />
             <span>{common.backToProjects}</span>
           </Link>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center rounded-full border border-accent-200 bg-white px-3 py-1 text-xs font-semibold text-[#182E48] dark:border-accent-900 dark:bg-ink-900 dark:text-accent-400">
-              {project.category}
-            </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-900/5 px-3 py-1 text-xs font-medium text-ink-600 dark:bg-white/10 dark:text-ink-300">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
+            <span className="eyebrow">{project.category}</span>
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ink-900/5 px-3 py-1 text-xs font-semibold text-ink-600 dark:bg-white/10 dark:text-ink-300">
               <Images className="h-3.5 w-3.5" aria-hidden="true" />
               <bdi dir="ltr">{photos.length}</bdi>
               <span>{projects.photoCountLabel}</span>
             </span>
           </div>
 
-          <h1 className="mt-4 max-w-4xl text-3xl font-extrabold tracking-tight text-ink-900 sm:text-5xl dark:text-white">
+          <h1 className="heading-page mt-4 max-w-4xl text-ink-900 dark:text-white">
             {project.title}
           </h1>
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-ink-600 sm:text-lg dark:text-ink-300">
+          <p className="lede mt-4 max-w-3xl text-ink-600 dark:text-ink-300">
             {project.challenge || project.summary}
           </p>
         </div>
       </section>
 
-      <section className="bg-white py-12 sm:py-16 dark:bg-ink-950">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="section-tight bg-white dark:bg-ink-950">
+        <div className="container-page">
           <ProjectGallery
             photos={photos}
             dir={dir}
@@ -173,28 +149,27 @@ export function ProjectDetailPageView({
         </div>
       </section>
 
-      <section className="border-t border-ink-200 bg-ink-50 py-16 dark:border-ink-800 dark:bg-ink-900/40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-ink-900 dark:text-white">
+      <section className="section border-t border-ink-200 bg-ink-50 dark:border-ink-800 dark:bg-ink-900/30">
+        <div className="container-page">
+          <h2 className="heading-section text-ink-900 dark:text-white">
             {projects.otherPackagesLabel}
           </h2>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {others.map((item) => (
               <Link
                 key={item.slug}
-                href={`${basePath}/projects/${item.slug}`}
-                className="group overflow-hidden rounded-2xl border border-ink-200 bg-white transition-colors hover:border-accent-400 dark:border-ink-800 dark:bg-ink-900"
+                href={`${basePath}/projects/${item.slug}/`}
+                className="card card-hover group overflow-hidden"
               >
-                <div className="relative aspect-16/10 overflow-hidden bg-ink-100 dark:bg-ink-800">
+                <div className="relative aspect-[16/10] overflow-hidden bg-ink-100 dark:bg-ink-800">
                   {item.image && (
-                    <img
+                    <ResponsiveImage
                       src={item.image}
                       alt={item.imageAlt ?? item.title}
                       width={1440}
                       height={900}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes={CARD_SIZES}
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   )}
                 </div>
@@ -202,7 +177,7 @@ export function ProjectDetailPageView({
                   <span className="text-xs font-semibold text-ink-500 dark:text-ink-400">
                     {item.category}
                   </span>
-                  <h3 className="mt-1.5 text-base font-bold text-ink-900 dark:text-white">
+                  <h3 className="heading-card mt-1.5 text-ink-900 dark:text-white">
                     {item.title}
                   </h3>
                 </div>

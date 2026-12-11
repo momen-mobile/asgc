@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   Download,
   ExternalLink,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
   ShieldCheck,
 } from "lucide-react";
 import { getSiteContent } from "@/data";
+import { contactEmailHref, site } from "@/data/site";
 import type { Locale } from "@/types/site";
 import {
   AboutMethodologySection,
@@ -18,43 +21,10 @@ import {
   ServicesSection,
 } from "./HomeSections";
 import { DynamicIcon } from "./IconMap";
+import { ResponsiveImage } from "./ResponsiveImage";
 import { ShareButton } from "./ShareButton";
 import { Reveal } from "./Reveal";
-
-function BackArrow({ dir }: { dir: "rtl" | "ltr" }) {
-  return dir === "rtl" ? (
-    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-  ) : (
-    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-  );
-}
-
-function PageHeader({
-  eyebrow,
-  title,
-  subtitle,
-}: {
-  eyebrow: string;
-  title: string;
-  subtitle: string;
-}) {
-  return (
-    <section className="relative overflow-hidden border-b border-ink-200 bg-ink-50 py-16 sm:py-20 dark:border-ink-800 dark:bg-ink-950">
-      <div className="bg-engineering-grid absolute inset-0 opacity-80" />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <span className="inline-flex items-center rounded-full border border-accent-200 bg-white px-3 py-1 text-xs font-semibold text-[#182E48] dark:border-accent-900 dark:bg-ink-900 dark:text-accent-400">
-          {eyebrow}
-        </span>
-        <h1 className="mt-4 max-w-3xl text-3xl font-extrabold tracking-tight text-ink-900 sm:text-5xl dark:text-white">
-          {title}
-        </h1>
-        <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink-600 sm:text-lg dark:text-ink-300">
-          {subtitle}
-        </p>
-      </div>
-    </section>
-  );
-}
+import { BackArrow, DirectionalArrow, PageHeader } from "./ui";
 
 export function HomePageView({ locale }: { locale: Locale }) {
   const content = getSiteContent(locale);
@@ -63,7 +33,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
       <HeroSection content={content} />
       <AboutMethodologySection content={content} />
       <MetricsSection content={content} />
-      <ServicesSection content={content} />
+      <ServicesSection content={content} limit={6} />
       <ProjectsSection content={content} limit={3} />
     </>
   );
@@ -81,38 +51,41 @@ export function AboutPageView({ locale }: { locale: Locale }) {
         subtitle={about.pageHeading?.subtitle ?? about.description}
       />
 
-      <section className="border-b border-ink-200 bg-white py-12 dark:border-ink-800 dark:bg-ink-950">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden rounded-2xl border border-ink-200 bg-ink-900 shadow-lg dark:border-ink-800">
-            <img
+      <section className="section-tight bg-white dark:bg-ink-950">
+        <div className="container-page">
+          <div className="overflow-hidden rounded-2xl border border-ink-200 bg-ink-900 shadow-sm dark:border-ink-800">
+            <ResponsiveImage
               src="/assets/about-site.jpg"
-              alt=""
-              className="aspect-video max-h-[480px] w-full object-cover"
+              alt={about.pageHeading?.title ?? about.title}
+              width={1920}
+              height={1080}
+              sizes="(min-width: 1280px) 1216px, 100vw"
+              className="aspect-video max-h-[520px] w-full object-cover"
             />
           </div>
         </div>
       </section>
 
       {about.extendedStory && (
-        <section className="bg-white py-16 sm:py-20 dark:bg-ink-950">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-6 md:grid-cols-2">
+        <section className="section bg-white pt-0 dark:bg-ink-950">
+          <div className="container-page">
+            <div className="grid gap-5 md:grid-cols-2">
               <Reveal>
-                <div className="h-full rounded-2xl border border-ink-200 bg-ink-50/70 p-8 dark:border-ink-800 dark:bg-ink-900/60">
+                <div className="card-muted h-full p-6 sm:p-8">
                   <h2 className="text-xl font-bold text-[#182E48] dark:text-accent-400">
                     {about.extendedStory.missionTitle}
                   </h2>
-                  <p className="mt-3 text-base leading-relaxed text-ink-700 dark:text-ink-300">
+                  <p className="mt-3 text-ink-700 dark:text-ink-300">
                     {about.extendedStory.missionText}
                   </p>
                 </div>
               </Reveal>
-              <Reveal delay={80}>
-                <div className="h-full rounded-2xl border border-ink-200 bg-ink-50/70 p-8 dark:border-ink-800 dark:bg-ink-900/60">
+              <Reveal delay={60}>
+                <div className="card-muted h-full p-6 sm:p-8">
                   <h2 className="text-xl font-bold text-[#182E48] dark:text-accent-400">
                     {about.extendedStory.visionTitle}
                   </h2>
-                  <p className="mt-3 text-base leading-relaxed text-ink-700 dark:text-ink-300">
+                  <p className="mt-3 text-ink-700 dark:text-ink-300">
                     {about.extendedStory.visionText}
                   </p>
                 </div>
@@ -120,20 +93,21 @@ export function AboutPageView({ locale }: { locale: Locale }) {
             </div>
 
             <div className="mt-12">
-              <h2 className="text-2xl font-bold text-ink-900 dark:text-white">
+              <h2 className="heading-section text-ink-900 dark:text-white">
                 {about.extendedStory.valuesTitle}
               </h2>
-              <div className="mt-6 grid gap-6 md:grid-cols-3">
-                {about.extendedStory.values.map((val, idx) => (
-                  <Reveal key={val.title} delay={idx * 60}>
-                    <div className="h-full rounded-2xl border border-ink-200 bg-white p-6 dark:border-ink-800 dark:bg-ink-900">
-                      <ShieldCheck className="h-6 w-6 text-[#182E48] dark:text-accent-400" />
-                      <h3 className="mt-4 text-lg font-bold text-ink-900 dark:text-white">
-                        {val.title}
+              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {about.extendedStory.values.map((value, idx) => (
+                  <Reveal key={value.title} delay={idx * 50}>
+                    <div className="card h-full p-5 sm:p-6">
+                      <ShieldCheck
+                        className="h-6 w-6 text-[#182E48] dark:text-accent-400"
+                        aria-hidden="true"
+                      />
+                      <h3 className="heading-card mt-3 text-ink-900 dark:text-white">
+                        {value.title}
                       </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-ink-600 dark:text-ink-400">
-                        {val.description}
-                      </p>
+                      <p className="prose-body mt-2">{value.description}</p>
                     </div>
                   </Reveal>
                 ))}
@@ -141,23 +115,23 @@ export function AboutPageView({ locale }: { locale: Locale }) {
             </div>
 
             {(about.extendedStory.qhseText || about.extendedStory.commitmentText) && (
-              <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div className="mt-10 grid gap-5 md:grid-cols-2">
                 {about.extendedStory.qhseText && (
-                  <div className="h-full rounded-2xl border border-ink-200 bg-ink-50/70 p-8 dark:border-ink-800 dark:bg-ink-900/60">
+                  <div className="card-muted h-full p-6 sm:p-8">
                     <h2 className="text-xl font-bold text-[#182E48] dark:text-accent-400">
                       {about.extendedStory.qhseTitle}
                     </h2>
-                    <p className="mt-3 text-base leading-relaxed text-ink-700 dark:text-ink-300">
+                    <p className="mt-3 text-ink-700 dark:text-ink-300">
                       {about.extendedStory.qhseText}
                     </p>
                   </div>
                 )}
                 {about.extendedStory.commitmentText && (
-                  <div className="h-full rounded-2xl border border-ink-200 bg-ink-50/70 p-8 dark:border-ink-800 dark:bg-ink-900/60">
+                  <div className="card-muted h-full p-6 sm:p-8">
                     <h2 className="text-xl font-bold text-[#182E48] dark:text-accent-400">
                       {about.extendedStory.commitmentTitle}
                     </h2>
-                    <p className="mt-3 text-base leading-relaxed text-ink-700 dark:text-ink-300">
+                    <p className="mt-3 text-ink-700 dark:text-ink-300">
                       {about.extendedStory.commitmentText}
                     </p>
                   </div>
@@ -183,7 +157,7 @@ export function ServicesPageView({ locale }: { locale: Locale }) {
         title={content.services.pageHeading?.title ?? content.services.title}
         subtitle={content.services.pageHeading?.subtitle ?? content.services.subtitle}
       />
-      <ServicesSection content={content} showAllLink={false} />
+      <ServicesSection content={content} showAllLink={false} hideHeading />
     </>
   );
 }
@@ -204,113 +178,132 @@ export function ServiceDetailPageView({
 
   return (
     <>
-      <section className="relative overflow-hidden border-b border-ink-200 bg-ink-50 py-14 sm:py-20 dark:border-ink-800 dark:bg-ink-950">
-        <div className="bg-engineering-grid absolute inset-0 opacity-80" />
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden border-b border-ink-200 bg-ink-50 dark:border-ink-800 dark:bg-ink-950">
+        <div className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-70" />
+        <div className="container-page relative py-10 sm:py-14">
           <Link
-            href={`${basePath}/services`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#182E48] hover:text-accent-600 dark:text-accent-400"
+            href={`${basePath}/services/`}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#182E48] transition-colors hover:text-accent-600 dark:text-accent-400"
           >
             <BackArrow dir={content.dir} />
             <span>{content.common.backToServices}</span>
           </Link>
 
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#182E48] text-white dark:bg-accent-500 dark:text-ink-950">
+          <div className="mt-6 flex items-start gap-4">
+            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#182E48] text-white dark:bg-accent-500 dark:text-ink-950">
               <DynamicIcon name={service.icon} className="h-7 w-7" />
-            </div>
+            </span>
             <div>
               <span className="font-mono text-sm font-bold text-[#182E48] dark:text-accent-400">
                 {service.number}
               </span>
-              <h1 className="text-3xl font-extrabold text-ink-900 sm:text-4xl dark:text-white">
+              <h1 className="heading-page text-ink-900 dark:text-white">
                 {service.title}
               </h1>
             </div>
           </div>
 
-          <p className="mt-5 max-w-3xl text-base leading-relaxed text-ink-600 sm:text-lg dark:text-ink-300">
+          <p className="lede mt-5 max-w-3xl text-ink-600 dark:text-ink-300">
             {service.fullDescription}
           </p>
 
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href={`${basePath}/contact/`} className="btn btn-primary">
+              <span>{content.contact.navLabel}</span>
+              <DirectionalArrow dir={content.dir} />
+            </Link>
+            <Link href={`${basePath}/projects/`} className="btn btn-outline">
+              <span>{content.projects.viewAllLabel}</span>
+            </Link>
+          </div>
+
           {service.image && (
-            <div className="mt-8 overflow-hidden rounded-2xl border border-ink-200 shadow-md dark:border-ink-800">
-              <img
+            <div className="mt-8 overflow-hidden rounded-2xl border border-ink-200 shadow-sm dark:border-ink-800">
+              <ResponsiveImage
                 src={service.image}
                 alt={service.title}
-                className="h-64 w-full object-cover sm:h-80"
+                width={1440}
+                height={1080}
+                sizes="(min-width: 1280px) 1216px, 100vw"
+                className="h-56 w-full object-cover sm:h-80 lg:h-96"
               />
             </div>
           )}
         </div>
       </section>
 
-      <section className="bg-white py-16 dark:bg-ink-950">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="section bg-white dark:bg-ink-950">
+        <div className="container-page">
           <div
-            className={`grid gap-8 ${
+            className={`grid gap-5 ${
               service.deliverables.length > 0 ? "lg:grid-cols-2" : ""
             }`}
           >
-            <div className="rounded-2xl border border-ink-200 bg-ink-50/70 p-6 dark:border-ink-800 dark:bg-ink-900/60">
+            <div className="card-muted p-6 sm:p-8">
               <h2 className="text-lg font-bold text-ink-900 dark:text-white">
                 {content.common.serviceScope}
               </h2>
-              <ul className="mt-4 space-y-3 text-sm text-ink-700 dark:text-ink-300">
-                {service.features.map((feat) => (
-                  <li key={feat} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#182E48] dark:text-accent-400" />
-                    <span>{feat}</span>
+              <ul className="mt-4 space-y-3 text-ink-700 dark:text-ink-300">
+                {service.features.map((feature) => (
+                  <li key={feature} className="flex items-start gap-2.5">
+                    <CheckCircle2
+                      className="mt-0.5 h-4 w-4 shrink-0 text-[#182E48] dark:text-accent-400"
+                      aria-hidden="true"
+                    />
+                    <span>{feature}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
             {service.deliverables.length > 0 && (
-              <div className="rounded-2xl border border-ink-200 bg-ink-50/70 p-6 dark:border-ink-800 dark:bg-ink-900/60">
+              <div className="card-muted p-6 sm:p-8">
                 <h2 className="text-lg font-bold text-ink-900 dark:text-white">
                   {content.common.keyDeliverables}
                 </h2>
-                <ul className="mt-4 space-y-3 text-sm text-ink-700 dark:text-ink-300">
-                  {service.deliverables.map((del) => (
-                    <li key={del} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                      <span>{del}</span>
+                <ul className="mt-4 space-y-3 text-ink-700 dark:text-ink-300">
+                  {service.deliverables.map((deliverable) => (
+                    <li key={deliverable} className="flex items-start gap-2.5">
+                      <CheckCircle2
+                        className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400"
+                        aria-hidden="true"
+                      />
+                      <span>{deliverable}</span>
                     </li>
                   ))}
                 </ul>
               </div>
             )}
-
           </div>
 
-          <div className="mt-16">
-            <h2 className="text-2xl font-bold text-ink-900 dark:text-white">
+          <div className="mt-14">
+            <h2 className="heading-section text-ink-900 dark:text-white">
               {content.common.relatedServices}
             </h2>
-            <div className="mt-6 grid gap-6 md:grid-cols-3">
+            <div className="mt-6 grid gap-5 md:grid-cols-3">
               {others.map((item) => (
                 <Link
                   key={item.slug}
-                  href={`${basePath}/services/${item.slug}`}
-                  className="rounded-2xl border border-ink-200 bg-ink-50/50 p-6 transition-colors hover:border-accent-400 dark:border-ink-800 dark:bg-ink-900/50"
+                  href={`${basePath}/services/${item.slug}/`}
+                  className="card card-hover group p-5 sm:p-6"
                 >
                   <span className="font-mono text-xs font-bold text-[#182E48] dark:text-accent-400">
                     {item.number}
                   </span>
-                  <h3 className="mt-2 text-lg font-bold text-ink-900 dark:text-white">
+                  <h3 className="heading-card mt-2 text-ink-900 dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm text-ink-600 dark:text-ink-400">
-                    {item.shortDescription}
-                  </p>
+                  <p className="prose-body mt-2">{item.shortDescription}</p>
+                  <span className="link-arrow mt-4">
+                    <span>{content.services.learnMoreLabel}</span>
+                    <DirectionalArrow dir={content.dir} />
+                  </span>
                 </Link>
               ))}
             </div>
           </div>
         </div>
       </section>
-
     </>
   );
 }
@@ -321,15 +314,11 @@ export function ProfilePageView({ locale }: { locale: Locale }) {
 
   return (
     <>
-      <PageHeader
-        eyebrow={profile.eyebrow}
-        title={profile.title}
-        subtitle={profile.subtitle}
-      />
+      <PageHeader eyebrow={profile.eyebrow} title={profile.title} subtitle={profile.subtitle} />
 
-      <section className="bg-white py-12 sm:py-16 dark:bg-ink-950">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-ink-200 bg-ink-50/70 p-6 sm:flex-row sm:items-center dark:border-ink-800 dark:bg-ink-900/60">
+      <section className="section bg-white dark:bg-ink-950">
+        <div className="container-page max-w-5xl">
+          <div className="card-muted flex flex-col justify-between gap-6 p-5 sm:flex-row sm:items-center sm:p-6">
             <div>
               <p className="text-sm font-bold text-ink-900 dark:text-white">
                 {profile.fileMeta}
@@ -343,7 +332,7 @@ export function ProfilePageView({ locale }: { locale: Locale }) {
               <a
                 href={profile.downloadFile}
                 download={profile.fileName}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#182E48] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1F3A57] dark:bg-accent-500 dark:text-ink-950 dark:hover:bg-accent-400"
+                className="btn btn-primary"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 <span>{profile.downloadLabel}</span>
@@ -361,7 +350,7 @@ export function ProfilePageView({ locale }: { locale: Locale }) {
                 href={profile.webFile}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-ink-300 bg-white px-4 py-3 text-sm font-semibold text-ink-700 transition-colors hover:border-accent-500/50 hover:text-[#182E48] dark:border-ink-800 dark:bg-ink-900 dark:text-ink-200 dark:hover:border-accent-400/50 dark:hover:text-accent-400"
+                className="btn btn-outline"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 <span>{profile.openLabel}</span>
@@ -369,11 +358,21 @@ export function ProfilePageView({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="mt-6 space-y-4">
+          <div className="mt-10 flex items-end justify-between gap-4">
+            <h2 className="heading-section text-ink-900 dark:text-white">
+              {locale === "en" ? "Profile pages" : "صفحات البروفايل"}
+            </h2>
+            <span className="shrink-0 text-sm font-semibold text-ink-500 dark:text-ink-400">
+              <bdi dir="ltr">{profile.pages.length}</bdi>{" "}
+              <span>{profile.pageLabel}</span>
+            </span>
+          </div>
+
+          <div className="mt-5 space-y-4">
             {profile.pages.map((src, index) => (
               <figure
                 key={src}
-                className="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-lg dark:border-ink-800 dark:bg-ink-900"
+                className="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-sm dark:border-ink-800 dark:bg-ink-900"
               >
                 <a
                   href={src}
@@ -382,13 +381,13 @@ export function ProfilePageView({ locale }: { locale: Locale }) {
                   aria-label={`${profile.title} — ${profile.pageLabel} ${index + 1}`}
                   className="block"
                 >
-                  <img
+                  <ResponsiveImage
                     src={src}
                     alt={`${profile.title} — ${profile.pageLabel} ${index + 1}`}
                     width={1684}
                     height={1191}
+                    sizes="(min-width: 1024px) 960px, 100vw"
                     loading={index < 2 ? "eager" : "lazy"}
-                    decoding="async"
                     className="block h-auto w-full bg-white"
                   />
                 </a>
@@ -397,6 +396,133 @@ export function ProfilePageView({ locale }: { locale: Locale }) {
                 </figcaption>
               </figure>
             ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+export function ContactPageView({ locale }: { locale: Locale }) {
+  const content = getSiteContent(locale);
+  const { contact } = content;
+  const details = site.contact;
+
+  return (
+    <>
+      <PageHeader
+        eyebrow={contact.eyebrow}
+        title={contact.title}
+        subtitle={contact.subtitle}
+      />
+
+      <section className="section bg-white dark:bg-ink-950">
+        <div className="container-page">
+          <div className="grid gap-6 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <div className="card p-6 sm:p-8">
+                <h2 className="heading-section text-ink-900 dark:text-white">
+                  {contact.emailLabel}
+                </h2>
+                <p className="prose-body mt-2">{contact.emailNote}</p>
+
+                <a
+                  href={contactEmailHref}
+                  className="mt-5 inline-flex items-center gap-3 rounded-xl border border-ink-200 bg-ink-50 px-4 py-3 font-semibold text-ink-900 transition-colors hover:border-accent-400 hover:bg-white dark:border-ink-800 dark:bg-ink-900 dark:text-white dark:hover:border-accent-500"
+                >
+                  <Mail className="h-5 w-5 text-[#182E48] dark:text-accent-400" aria-hidden="true" />
+                  <span dir="ltr" className="break-all">
+                    {details.email}
+                  </span>
+                </a>
+
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <a href={contactEmailHref} className="btn btn-primary">
+                    <Mail className="h-4 w-4" aria-hidden="true" />
+                    <span>{contact.emailCta}</span>
+                  </a>
+                </div>
+
+                {(details.phone || details.whatsapp || details.address) && (
+                  <dl className="mt-8 space-y-4 border-t border-ink-200 pt-6 text-sm dark:border-ink-800">
+                    {details.phone && (
+                      <div className="flex items-start gap-3">
+                        <Phone className="mt-0.5 h-4 w-4 text-ink-500" aria-hidden="true" />
+                        <div>
+                          <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                            {contact.phoneLabel}
+                          </dt>
+                          <dd className="mt-0.5 font-semibold text-ink-900 dark:text-white">
+                            <a href={`tel:${details.phone.replace(/\s+/g, "")}`} dir="ltr">
+                              {details.phone}
+                            </a>
+                          </dd>
+                        </div>
+                      </div>
+                    )}
+                    {details.whatsapp && (
+                      <div className="flex items-start gap-3">
+                        <MessageCircle
+                          className="mt-0.5 h-4 w-4 text-ink-500"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                            {contact.whatsappLabel}
+                          </dt>
+                          <dd className="mt-0.5 font-semibold text-ink-900 dark:text-white">
+                            <a
+                              href={`https://wa.me/${details.whatsapp}`}
+                              target="_blank"
+                              rel="noreferrer"
+                            >
+                              {details.whatsapp}
+                            </a>
+                          </dd>
+                        </div>
+                      </div>
+                    )}
+                    {details.address && (
+                      <div className="flex items-start gap-3">
+                        <MapPin className="mt-0.5 h-4 w-4 text-ink-500" aria-hidden="true" />
+                        <div>
+                          <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                            {contact.addressLabel}
+                          </dt>
+                          <dd className="mt-0.5 font-semibold text-ink-900 dark:text-white">
+                            {details.address}
+                          </dd>
+                        </div>
+                      </div>
+                    )}
+                  </dl>
+                )}
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <h2 className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                {contact.linksTitle}
+              </h2>
+              <div className="mt-4 space-y-4">
+                {contact.links.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="card card-hover group block p-5"
+                  >
+                    <h3 className="heading-card text-ink-900 dark:text-white">
+                      {link.title}
+                    </h3>
+                    <p className="prose-body mt-1.5">{link.description}</p>
+                    <span className="link-arrow mt-3">
+                      <span>{link.label}</span>
+                      <DirectionalArrow dir={content.dir} />
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>

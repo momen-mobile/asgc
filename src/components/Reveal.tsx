@@ -8,6 +8,10 @@ interface RevealProps {
   delay?: number;
 }
 
+/**
+ * Fades a block in once, on first scroll into view. Reduced-motion users and
+ * anything already on screen skip straight to the visible state.
+ */
 export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -56,10 +60,8 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
     <div
       ref={ref}
       style={{ transitionDelay: `${cappedDelay}ms` }}
-      className={`transition-all duration-400 ease-out ${
-        isVisible
-          ? "translate-y-0 opacity-100"
-          : "translate-y-3 opacity-0"
+      className={`transition-[opacity,transform] duration-300 ease-out ${
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
       } ${className}`}
     >
       {children}

@@ -122,7 +122,7 @@ export function AboutMethodologySection({ content }: { content: SiteContent }) {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {about.steps.map((step, idx) => (
             <Reveal key={step.number} delay={idx * 80}>
               <div className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 transition-all hover:-translate-y-1 hover:border-sky-300 hover:bg-white hover:shadow-md dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-sky-700 dark:hover:bg-slate-900">
@@ -226,7 +226,7 @@ export function MetricsSection({ content }: { content: SiteContent }) {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {metrics.items.map((item, idx) => (
             <Reveal key={item.number} delay={idx * 80}>
               <div className="h-full rounded-2xl border border-slate-800 bg-slate-800/40 p-6 transition-colors hover:border-sky-500/40">

@@ -11,25 +11,21 @@ export function Footer({ content }: { content: SiteContent }) {
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand Column */}
           <div className="space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 shadow-xs ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800">
-                <img
-                  src="/assets/asgc-mark.png"
-                  alt={content.brand.shortName}
-                  width={40}
-                  height={40}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <div>
-                <p className="text-lg font-bold text-slate-900 dark:text-white">
-                  {content.brand.shortName}
-                </p>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {content.brand.tagline}
-                </p>
-              </div>
-            </div>
+            <Link
+              href={content.locale === "en" ? "/en" : "/"}
+              className="inline-flex flex-col gap-3"
+            >
+              <img
+                src="/assets/asgc-logo.png"
+                alt={content.brand.name}
+                width={200}
+                height={75}
+                className="h-16 w-auto"
+              />
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                {content.brand.tagline}
+              </span>
+            </Link>
             <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
               {content.footer.description}
             </p>

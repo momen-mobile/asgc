@@ -32,6 +32,11 @@ export interface AboutSectionContent {
   eyebrow: string;
   title: string;
   description: string;
+  pageHeading?: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+  };
   ctaLabel: string;
   ctaHref: string;
   steps: MethodologyStep[];
@@ -42,6 +47,10 @@ export interface AboutSectionContent {
     visionText: string;
     valuesTitle: string;
     values: { title: string; description: string }[];
+    qhseTitle?: string;
+    qhseText?: string;
+    commitmentTitle?: string;
+    commitmentText?: string;
   };
 }
 
@@ -77,7 +86,16 @@ export interface ServiceItem {
   title: string;
   shortDescription: string;
   fullDescription: string;
-  icon: "zap" | "cpu" | "sun" | "anchor" | "cog" | "activity";
+  icon:
+    | "zap"
+    | "cpu"
+    | "sun"
+    | "anchor"
+    | "cog"
+    | "activity"
+    | "building"
+    | "leaf"
+    | "layers";
   image?: string;
   features: string[];
   deliverables: string[];
@@ -106,7 +124,16 @@ export interface ProjectItem {
   results: string[];
   specs: { label: string; value: string }[];
   accentColor: string;
-  icon: "zap" | "sun" | "anchor" | "cog" | "cpu" | "activity";
+  icon:
+    | "zap"
+    | "sun"
+    | "anchor"
+    | "cog"
+    | "cpu"
+    | "activity"
+    | "building"
+    | "leaf"
+    | "layers";
   image?: string;
 }
 
@@ -253,6 +280,7 @@ export interface SiteContent {
     backToProjects: string;
     backToInsights: string;
     requestQuote: string;
+    serviceScope: string;
     keyDeliverables: string;
     standardsCompliance: string;
     projectSpecs: string;

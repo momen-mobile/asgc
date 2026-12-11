@@ -61,7 +61,7 @@ export function Header({ content }: { content: SiteContent }) {
               {content.brand.shortName}
             </span>
             <span className="hidden text-[11px] font-medium text-slate-500 sm:block dark:text-slate-400">
-              {content.locale === "ar" ? "للهندسة والحلول التقنية" : "Engineering & Tech"}
+              {content.locale === "ar" ? "للمقاولات والتوريدات العامة" : "Construction & Supplies"}
             </span>
           </div>
         </Link>

@@ -208,6 +208,12 @@ export const arContent: SiteContent = {
     title: "سبع خدمات متكاملة تحت سقف واحد",
     subtitle:
       "تغطي خدماتنا احتياجات المشروع من الأعمال الكهربائية والميكانيكية والسباكة إلى الطاقة الشمسية وتنسيق المواقع والمقاولات والتوريدات.",
+    pageHeading: {
+      eyebrow: "خدماتنا",
+      title: "تخصصات هندسية وتوريدية متكاملة",
+      subtitle:
+        "سبع خدمات تُدار كمنظومة واحدة، من أول بند في نطاق العمل حتى التسليم، بتخطيط فني وتنسيق دائم بين التخصصات.",
+    },
     viewAllLabel: "استعراض كافة الخدمات",
     learnMoreLabel: "تفاصيل الخدمة",
     items: [
@@ -352,7 +358,7 @@ export const arContent: SiteContent = {
     subtitle:
       "الملف الرسمي للشركة: من نحن، رؤيتنا ورسالتنا، قيمنا الجوهرية، خدماتنا السبع، منهجيتنا، والتزامنا.",
     viewerNote:
-      "نسخة خفيفة للعرض على الموقع. زر التحميل يعطيك الملف الأصلي بالكامل.",
+      "الصفحات المعروضة نسخة خفيفة للعرض على الموقع. زر التحميل يعطيك الملف الأصلي كاملًا (14.9 ميجابايت).",
     downloadLabel: "تحميل البروفايل",
     openLabel: "فتح في نافذة جديدة",
     shareLabel: "مشاركة البروفايل",
@@ -360,6 +366,11 @@ export const arContent: SiteContent = {
     shareTitle: "ASGC — بروفايل الشركة",
     shareText: "بروفايل شركة ASGC: هندسة | مقاولات | توريدات.",
     fileMeta: "13 صفحة · PDF",
+    pageLabel: "صفحة",
+    pages: Array.from(
+      { length: 13 },
+      (_, i) => `/assets/profile/page-${String(i + 1).padStart(2, "0")}.jpg`
+    ),
     webFile: "/assets/asgc-company-profile-web.pdf",
     downloadFile: "/assets/asgc-company-profile.pdf",
     fileName: "ASGC-Company-Profile.pdf",

@@ -208,6 +208,12 @@ export const enContent: SiteContent = {
     title: "Seven integrated services under one roof",
     subtitle:
       "Our services cover the project from electrical, mechanical and plumbing works to solar energy, landscaping, contracting and supplies.",
+    pageHeading: {
+      eyebrow: "Our services",
+      title: "Integrated engineering and supply disciplines",
+      subtitle:
+        "Seven services run as one system, from the first line of the scope to handover, with technical planning and constant coordination between disciplines.",
+    },
     viewAllLabel: "View all services",
     learnMoreLabel: "Service details",
     items: [
@@ -352,7 +358,7 @@ export const enContent: SiteContent = {
     subtitle:
       "The company's official profile: about us, vision and mission, core values, the seven services, our approach and our commitment.",
     viewerNote:
-      "A lighter copy for viewing on the site. The download button gives you the full original file.",
+      "The pages shown are a lighter copy for viewing on the site. The download button gives you the full original file (14.9 MB).",
     downloadLabel: "Download profile",
     openLabel: "Open in a new tab",
     shareLabel: "Share profile",
@@ -360,6 +366,11 @@ export const enContent: SiteContent = {
     shareTitle: "ASGC — Company Profile",
     shareText: "ASGC company profile: engineering, contracting and supplies.",
     fileMeta: "13 pages · PDF",
+    pageLabel: "Page",
+    pages: Array.from(
+      { length: 13 },
+      (_, i) => `/assets/profile/page-${String(i + 1).padStart(2, "0")}.jpg`
+    ),
     webFile: "/assets/asgc-company-profile-web.pdf",
     downloadFile: "/assets/asgc-company-profile.pdf",
     fileName: "ASGC-Company-Profile.pdf",

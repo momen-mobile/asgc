@@ -106,6 +106,11 @@ export interface ServicesSectionContent {
   eyebrow: string;
   title: string;
   subtitle: string;
+  pageHeading?: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+  };
   viewAllLabel: string;
   learnMoreLabel: string;
   items: ServiceItem[];
@@ -202,6 +207,8 @@ export interface ProfileContent {
   shareTitle: string;
   shareText: string;
   fileMeta: string;
+  pageLabel: string;
+  pages: string[];
   webFile: string;
   downloadFile: string;
   fileName: string;

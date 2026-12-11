@@ -177,9 +177,9 @@ export function ServicesPageView({ locale }: { locale: Locale }) {
   return (
     <>
       <PageHeader
-        eyebrow={content.services.eyebrow}
-        title={content.services.title}
-        subtitle={content.services.subtitle}
+        eyebrow={content.services.pageHeading?.eyebrow ?? content.services.eyebrow}
+        title={content.services.pageHeading?.title ?? content.services.title}
+        subtitle={content.services.pageHeading?.subtitle ?? content.services.subtitle}
       />
       <ServicesSection content={content} showAllLink={false} />
     </>
@@ -367,12 +367,34 @@ export function ProfilePageView({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-lg dark:border-ink-800 dark:bg-ink-900">
-            <iframe
-              src={`${profile.webFile}#view=FitH`}
-              title={profile.title}
-              className="h-[75vh] min-h-[520px] w-full bg-white"
-            />
+          <div className="mt-6 space-y-4">
+            {profile.pages.map((src, index) => (
+              <figure
+                key={src}
+                className="overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-lg dark:border-ink-800 dark:bg-ink-900"
+              >
+                <a
+                  href={src}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${profile.title} — ${profile.pageLabel} ${index + 1}`}
+                  className="block"
+                >
+                  <img
+                    src={src}
+                    alt={`${profile.title} — ${profile.pageLabel} ${index + 1}`}
+                    width={1684}
+                    height={1191}
+                    loading={index < 2 ? "eager" : "lazy"}
+                    decoding="async"
+                    className="block h-auto w-full bg-white"
+                  />
+                </a>
+                <figcaption className="border-t border-ink-200 px-4 py-2 text-center text-xs font-semibold text-ink-500 dark:border-ink-800 dark:text-ink-400">
+                  {profile.pageLabel} {index + 1} / {profile.pages.length}
+                </figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

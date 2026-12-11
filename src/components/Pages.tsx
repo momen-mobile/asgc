@@ -14,6 +14,7 @@ import {
   AboutMethodologySection,
   HeroSection,
   MetricsSection,
+  ProjectsSection,
   ServicesSection,
 } from "./HomeSections";
 import { DynamicIcon } from "./IconMap";
@@ -63,6 +64,7 @@ export function HomePageView({ locale }: { locale: Locale }) {
       <AboutMethodologySection content={content} />
       <MetricsSection content={content} />
       <ServicesSection content={content} />
+      <ProjectsSection content={content} limit={3} />
     </>
   );
 }

@@ -21,7 +21,7 @@ export function Footer({ content }: { content: SiteContent }) {
                 height={75}
                 className="h-16 w-auto"
               />
-              <span className="text-xs font-medium text-ink-500 dark:text-ink-400">
+              <span className="text-xs font-medium text-ink-600 dark:text-ink-400">
                 {content.brand.tagline}
               </span>
             </Link>
@@ -70,7 +70,7 @@ export function Footer({ content }: { content: SiteContent }) {
 
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-ink-200 pt-8 text-xs text-ink-500 sm:flex-row dark:border-ink-800 dark:text-ink-400">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-ink-200 pt-8 text-xs text-ink-600 sm:flex-row dark:border-ink-800 dark:text-ink-400">
           <p>{content.footer.copyright}</p>
           <div className="flex items-center gap-6">
             {content.footer.legalLinks.map((link) => (

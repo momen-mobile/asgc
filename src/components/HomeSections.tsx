@@ -141,7 +141,7 @@ export function AboutMethodologySection({ content }: { content: SiteContent }) {
                 )}
                 <div className="p-6">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xl font-extrabold text-ink-300 transition-colors group-hover:text-[#182E48] dark:text-ink-700 dark:group-hover:text-accent-400">
+                    <span className="font-mono text-2xl font-extrabold text-ink-500 transition-colors group-hover:text-[#182E48] dark:text-ink-400 dark:group-hover:text-accent-400">
                       {step.number}
                     </span>
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#182E48] shadow-xs dark:bg-ink-800 dark:text-accent-400">

@@ -104,7 +104,6 @@ export const arContent: SiteContent = {
       { label: "الخدمات", href: "/services" },
       { label: "أعمالنا", href: "/projects" },
       { label: "البروفايل", href: "/profile" },
-      { label: "تواصل معنا", href: "/contact" },
     ],
     switchLangLabel: "EN",
     switchThemeLabel: "تبديل المظهر",

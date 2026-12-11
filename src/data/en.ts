@@ -104,7 +104,6 @@ export const enContent: SiteContent = {
       { label: "Services", href: "/en/services" },
       { label: "Our work", href: "/en/projects" },
       { label: "Profile", href: "/en/profile" },
-      { label: "Contact us", href: "/en/contact" },
     ],
     switchLangLabel: "AR",
     switchThemeLabel: "Toggle theme",

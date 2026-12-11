@@ -262,6 +262,51 @@
       "source": "/index.html",
       "destination": "/",
       "statusCode": 301
+    },
+    {
+      "source": "/EN",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/EN/",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/EN/*",
+      "destination": "/en/:splat",
+      "statusCode": 301
+    },
+    {
+      "source": "/En",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/En/",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/En/*",
+      "destination": "/en/:splat",
+      "statusCode": 301
+    },
+    {
+      "source": "/eN",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/eN/",
+      "destination": "/en/",
+      "statusCode": 301
+    },
+    {
+      "source": "/eN/*",
+      "destination": "/en/:splat",
+      "statusCode": 301
     }
   ]
 }

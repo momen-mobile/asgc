@@ -234,6 +234,7 @@ export function ServicesSection({
   return (
     <section id="services" className="section bg-white dark:bg-ink-950">
       <div className="container-page">
+        {hideHeading && <h2 className="sr-only">{services.title}</h2>}
         {!hideHeading && (
           <Reveal>
             <SectionHeading

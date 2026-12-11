@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { arContent, enContent } from "@/data";
-import { themeInitScript } from "@/lib/theme";
 import { NotFoundView } from "@/components/NotFoundView";
 
 export const metadata: Metadata = {
@@ -29,13 +28,47 @@ function knownRoutes(): string[] {
 }
 
 export default function GlobalNotFound() {
+  const routes = knownRoutes();
+
+  // Runs in <head>, before the first paint: picks the language for the URL that
+  // was requested, applies the stored theme, and normalises a capitalised path
+  // (/EN/About/ -> /en/about/) that a static host cannot redirect on its own.
+  const bootScript = `
+(function () {
+  try {
+    var path = location.pathname;
+    var lower = path.toLowerCase();
+    var known = ${JSON.stringify(routes)};
+
+    if (lower !== path) {
+      var withSlash = lower.charAt(lower.length - 1) === "/" ? lower : lower + "/";
+      var target = known.indexOf(withSlash) > -1 ? withSlash : known.indexOf(lower) > -1 ? lower : null;
+      if (target) {
+        location.replace(target + location.search + location.hash);
+        return;
+      }
+    }
+
+    var isEnglish = lower === "/en" || lower.indexOf("/en/") === 0;
+    var root = document.documentElement;
+    root.lang = isEnglish ? "en" : "ar";
+    root.dir = isEnglish ? "ltr" : "rtl";
+    root.setAttribute("data-locale", isEnglish ? "en" : "ar");
+
+    var stored = localStorage.getItem("asgc-theme");
+    var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    root.classList.toggle("dark", stored === "dark" || (!stored && prefersDark));
+  } catch (e) {}
+})();
+`;
+
   return (
-    <html lang="ar" dir="rtl" suppressHydrationWarning>
+    <html lang="ar" dir="rtl" data-locale="ar" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body className="bg-white text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-50">
-        <NotFoundView ar={arContent.notFound} en={enContent.notFound} routes={knownRoutes()} />
+        <NotFoundView ar={arContent.notFound} en={enContent.notFound} />
       </body>
     </html>
   );

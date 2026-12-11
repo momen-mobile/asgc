@@ -727,3 +727,14 @@
     background-color: var(--color-ink-800);
   }
 }
+
+/* The 404 ships both languages; an inline script in <head> picks one before
+   the first paint. Arabic is the default when the attribute is absent. */
+.notfound-locale {
+  display: none;
+}
+
+html[data-locale="en"] .notfound-locale[data-locale-block="en"],
+html:not([data-locale="en"]) .notfound-locale[data-locale-block="ar"] {
+  display: flex;
+}

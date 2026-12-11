@@ -260,6 +260,29 @@ export interface ContactLink {
   href: string;
 }
 
+export interface ContactFormContent {
+  title: string;
+  intro: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  phoneLabel: string;
+  phonePlaceholder: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  submit: string;
+  note: string;
+  requiredNote: string;
+  errors: { name: string; phone: string; message: string };
+  successTitle: string;
+  successText: string;
+  again: string;
+  mailSubject: string;
+  mailGreeting: string;
+  mailName: string;
+  mailPhone: string;
+  mailMessage: string;
+}
+
 export interface ContactContent {
   navLabel: string;
   eyebrow: string;
@@ -273,6 +296,10 @@ export interface ContactContent {
   addressLabel: string;
   /** Site-wide band shown above the footer on every page. */
   band: { title: string; text: string; cta: string };
+  directTitle: string;
+  directIntro: string;
+  callLabel: string;
+  form: ContactFormContent;
   linksTitle: string;
   links: ContactLink[];
 }

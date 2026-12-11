@@ -2,12 +2,12 @@
 // Site-wide constants. This is the only place the contact details live.
 // بيانات الموقع الثابتة — كل بيانات التواصل موجودة هنا فقط.
 //
-// BEFORE PUBLISHING / قبل النشر:
-//   1. Replace the placeholder e-mail below with the company's real inbox.
-//      استبدل البريد المؤقت (example.com) بالبريد الحقيقي للشركة.
-//   2. Fill in the phone number and address when they are known.
-//      Empty strings are hidden everywhere on the site, so nothing is invented.
-//      أضف رقم الهاتف والعنوان عند توفرهما. القيم الفارغة لا تظهر في أي مكان.
+// The e-mail, phone and WhatsApp below are the company's real details.
+// البريد والتليفون والواتساب أدناه هي بيانات الشركة الفعلية.
+//
+// The address is still unknown. It stays empty and hidden: empty strings are
+// never rendered, so the site shows no invented location.
+// العنوان لسه غير معروف، فاتساب فاضي ومش بيظهر في أي مكان.
 // ============================================================================
 
 export interface ContactDetails {
@@ -22,11 +22,11 @@ export const site: { url: string; contact: ContactDetails } = {
   url: "https://asgc.edgeone.dev",
   contact: {
     /** PLACEHOLDER — replace before publishing. */
-    email: "info@example.com",
-    /** International format, e.g. "+9665XXXXXXXX". Empty = not shown. */
-    phone: "",
-    /** Digits only, no plus sign, e.g. "9665XXXXXXXX". Empty = not shown. */
-    whatsapp: "",
+    email: "Mazenfarag120@gmail.com",
+    /** International format. Empty = not shown. */
+    phone: "+201104825035",
+    /** Digits only, no plus sign. Empty = not shown. */
+    whatsapp: "201104825035",
     /** Street, city, country on one line. Empty = not shown. */
     address: "",
   },

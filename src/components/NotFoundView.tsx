@@ -1,59 +1,33 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Home } from "lucide-react";
 import type { NotFoundContent } from "@/types/site";
 
 /**
- * Branded 404. The static export serves this page for every unknown path, so it
- * also normalises the path: a request for /EN/About/ is sent to /en/about/
- * instead of dead-ending, which a static host cannot do with a redirect rule
- * that matches any capitalisation.
+ * Branded 404. The static export ships one 404.html for every unknown path, so
+ * both languages are rendered and an inline script in <head> picks one before
+ * the first paint (see app/global-not-found.tsx). Without JavaScript the Arabic
+ * block stays visible, which is the right default for an Arabic-first site.
  */
-export function NotFoundView({
-  ar,
-  en,
-  routes,
+function Block({
+  content,
+  locale,
 }: {
-  ar: NotFoundContent;
-  en: NotFoundContent;
-  routes: string[];
+  content: NotFoundContent;
+  locale: "ar" | "en";
 }) {
-  const [locale, setLocale] = useState<"ar" | "en">("ar");
-
-  useEffect(() => {
-    const path = window.location.pathname;
-    const lower = path.toLowerCase();
-
-    if (lower !== path) {
-      const known = new Set(routes);
-      const withSlash = lower.endsWith("/") ? lower : `${lower}/`;
-      const target = known.has(withSlash) ? withSlash : known.has(lower) ? lower : null;
-      if (target) {
-        window.location.replace(target + window.location.search + window.location.hash);
-        return;
-      }
-    }
-
-    const isEnglish = lower === "/en" || lower.startsWith("/en/");
-    setLocale(isEnglish ? "en" : "ar");
-    document.documentElement.lang = isEnglish ? "en" : "ar";
-    document.documentElement.dir = isEnglish ? "ltr" : "rtl";
-  }, [routes]);
-
-  const content = locale === "en" ? en : ar;
   const dir = locale === "en" ? "ltr" : "rtl";
   const Arrow = dir === "rtl" ? ArrowLeft : ArrowRight;
+  const homeHref = locale === "en" ? "/en/" : "/";
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-ink-900 dark:bg-ink-950 dark:text-ink-50">
+    <div
+      data-locale-block={locale}
+      dir={dir}
+      className="notfound-locale min-h-screen flex-col bg-white text-ink-900 dark:bg-ink-950 dark:text-ink-50"
+    >
       <header className="border-b border-ink-200 dark:border-ink-800">
         <div className="container-page flex h-16 items-center justify-between lg:h-20">
-          <Link
-            href={locale === "en" ? "/en/" : "/"}
-            className="flex items-center gap-2.5"
-          >
+          <Link href={homeHref} className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 ring-1 ring-ink-200 dark:ring-ink-800">
               <img
                 src="/assets/asgc-mark.png"
@@ -69,7 +43,7 @@ export function NotFoundView({
           <Link
             href={content.switchHref}
             hrefLang={locale === "en" ? "ar" : "en"}
-            className="text-sm font-semibold text-ink-600 hover:text-accent-600 dark:text-ink-300 dark:hover:text-accent-400"
+            className="text-sm font-semibold text-ink-600 transition-colors hover:text-accent-600 dark:text-ink-300 dark:hover:text-accent-400"
           >
             {content.switchLabel}
           </Link>
@@ -91,14 +65,14 @@ export function NotFoundView({
             </h1>
             <p className="lede mt-3 text-ink-600 dark:text-ink-300">{content.text}</p>
 
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-              <Link href={locale === "en" ? "/en/" : "/"} className="btn btn-primary">
+            <div className="mt-8 flex justify-center">
+              <Link href={homeHref} className="btn btn-primary">
                 <Home className="h-4 w-4" aria-hidden="true" />
                 <span>{content.homeLabel}</span>
               </Link>
             </div>
 
-            <nav aria-label={content.eyebrow} className="mt-8">
+            <nav aria-label={content.title} className="mt-8">
               <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-sm font-semibold">
                 {content.links.map((link) => (
                   <li key={link.href}>
@@ -123,5 +97,20 @@ export function NotFoundView({
         </p>
       </footer>
     </div>
+  );
+}
+
+export function NotFoundView({
+  ar,
+  en,
+}: {
+  ar: NotFoundContent;
+  en: NotFoundContent;
+}) {
+  return (
+    <>
+      <Block content={ar} locale="ar" />
+      <Block content={en} locale="en" />
+    </>
   );
 }

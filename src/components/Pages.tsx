@@ -23,6 +23,7 @@ import {
 import { DynamicIcon } from "./IconMap";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { ShareButton } from "./ShareButton";
+import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
 import { BackArrow, DirectionalArrow, PageHeader } from "./ui";
 
@@ -407,6 +408,7 @@ export function ContactPageView({ locale }: { locale: Locale }) {
   const content = getSiteContent(locale);
   const { contact } = content;
   const details = site.contact;
+  const telHref = `tel:${details.phone.replace(/\s+/g, "")}`;
 
   return (
     <>
@@ -418,110 +420,103 @@ export function ContactPageView({ locale }: { locale: Locale }) {
 
       <section className="section bg-white dark:bg-ink-950">
         <div className="container-page">
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="card p-6 sm:p-8">
-                <h2 className="heading-section text-ink-900 dark:text-white">
-                  {contact.emailLabel}
-                </h2>
-                <p className="prose-body mt-2">{contact.emailNote}</p>
+          <div className="grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <h2 className="heading-section text-ink-900 dark:text-white">
+                {contact.directTitle}
+              </h2>
+              <p className="prose-body mt-2">{contact.directIntro}</p>
 
-                <a
-                  href={contactEmailHref}
-                  className="mt-5 inline-flex items-center gap-3 rounded-xl border border-ink-200 bg-ink-50 px-4 py-3 font-semibold text-ink-900 transition-colors hover:border-accent-400 hover:bg-white dark:border-ink-800 dark:bg-ink-900 dark:text-white dark:hover:border-accent-500"
-                >
-                  <Mail className="h-5 w-5 text-[#182E48] dark:text-accent-400" aria-hidden="true" />
-                  <span dir="ltr" className="break-all">
-                    {details.email}
-                  </span>
-                </a>
-
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <a href={contactEmailHref} className="btn btn-primary">
-                    <Mail className="h-4 w-4" aria-hidden="true" />
-                    <span>{contact.emailCta}</span>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col">
+                {details.phone && (
+                  <a href={telHref} className="btn btn-primary btn-lg flex-1 justify-between">
+                    <span className="inline-flex items-center gap-2">
+                      <Phone className="h-4 w-4" aria-hidden="true" />
+                      <span>{contact.callLabel}</span>
+                    </span>
+                    <bdi dir="ltr" className="text-xs font-semibold opacity-80">
+                      {details.phone}
+                    </bdi>
                   </a>
-                </div>
-
-                {(details.phone || details.whatsapp || details.address) && (
-                  <dl className="mt-8 space-y-4 border-t border-ink-200 pt-6 text-sm dark:border-ink-800">
-                    {details.phone && (
-                      <div className="flex items-start gap-3">
-                        <Phone className="mt-0.5 h-4 w-4 text-ink-500" aria-hidden="true" />
-                        <div>
-                          <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                            {contact.phoneLabel}
-                          </dt>
-                          <dd className="mt-0.5 font-semibold text-ink-900 dark:text-white">
-                            <a href={`tel:${details.phone.replace(/\s+/g, "")}`} dir="ltr">
-                              {details.phone}
-                            </a>
-                          </dd>
-                        </div>
-                      </div>
-                    )}
-                    {details.whatsapp && (
-                      <div className="flex items-start gap-3">
-                        <MessageCircle
-                          className="mt-0.5 h-4 w-4 text-ink-500"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                            {contact.whatsappLabel}
-                          </dt>
-                          <dd className="mt-0.5 font-semibold text-ink-900 dark:text-white">
-                            <a
-                              href={`https://wa.me/${details.whatsapp}`}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              {details.whatsapp}
-                            </a>
-                          </dd>
-                        </div>
-                      </div>
-                    )}
-                    {details.address && (
-                      <div className="flex items-start gap-3">
-                        <MapPin className="mt-0.5 h-4 w-4 text-ink-500" aria-hidden="true" />
-                        <div>
-                          <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                            {contact.addressLabel}
-                          </dt>
-                          <dd className="mt-0.5 font-semibold text-ink-900 dark:text-white">
-                            {details.address}
-                          </dd>
-                        </div>
-                      </div>
-                    )}
-                  </dl>
+                )}
+                {details.whatsapp && (
+                  <a
+                    href={`https://wa.me/${details.whatsapp}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-accent btn-lg flex-1 justify-between"
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>{contact.whatsappLabel}</span>
+                    </span>
+                    <bdi dir="ltr" className="text-xs font-semibold opacity-80">
+                      {details.phone}
+                    </bdi>
+                  </a>
                 )}
               </div>
+
+              <dl className="mt-6 space-y-4 border-t border-ink-200 pt-6 text-sm dark:border-ink-800">
+                <div className="flex items-start gap-3">
+                  <Mail className="mt-0.5 h-4 w-4 shrink-0 text-ink-500" aria-hidden="true" />
+                  <div>
+                    <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                      {contact.emailLabel}
+                    </dt>
+                    <dd className="mt-0.5 font-semibold text-ink-900 dark:text-white">
+                      <a href={contactEmailHref} dir="ltr" className="break-all">
+                        {details.email}
+                      </a>
+                    </dd>
+                  </div>
+                </div>
+                {details.address && (
+                  <div className="flex items-start gap-3">
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-ink-500" aria-hidden="true" />
+                    <div>
+                      <dt className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+                        {contact.addressLabel}
+                      </dt>
+                      <dd className="mt-0.5 font-semibold text-ink-900 dark:text-white">
+                        {details.address}
+                      </dd>
+                    </div>
+                  </div>
+                )}
+              </dl>
             </div>
 
-            <div className="lg:col-span-5">
-              <h2 className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">
-                {contact.linksTitle}
+            <div className="lg:col-span-7">
+              <h2 className="heading-section text-ink-900 dark:text-white">
+                {contact.form.title}
               </h2>
-              <div className="mt-4 space-y-4">
-                {contact.links.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className="card card-hover group block p-5"
-                  >
-                    <h3 className="heading-card text-ink-900 dark:text-white">
-                      {link.title}
-                    </h3>
-                    <p className="prose-body mt-1.5">{link.description}</p>
-                    <span className="link-arrow mt-3">
-                      <span>{link.label}</span>
-                      <DirectionalArrow dir={content.dir} />
-                    </span>
-                  </Link>
-                ))}
+              <p className="prose-body mt-2">{contact.form.intro}</p>
+              <div className="mt-5">
+                <ContactForm
+                  content={contact.form}
+                  email={details.email}
+                  mailToLabel={contact.emailCta}
+                />
               </div>
+            </div>
+          </div>
+
+          <div className="mt-14">
+            <h2 className="heading-section text-ink-900 dark:text-white">
+              {contact.linksTitle}
+            </h2>
+            <div className="mt-5 grid gap-5 sm:grid-cols-3">
+              {contact.links.map((link) => (
+                <Link key={link.href} href={link.href} className="card card-hover group p-5">
+                  <h3 className="heading-card text-ink-900 dark:text-white">{link.title}</h3>
+                  <p className="prose-body mt-1.5">{link.description}</p>
+                  <span className="link-arrow mt-3">
+                    <span>{link.label}</span>
+                    <DirectionalArrow dir={content.dir} />
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </div>

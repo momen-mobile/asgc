@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/types/site";
+import { getProjects } from "./projects";
 
 export const arContent: SiteContent = {
   locale: "ar",
@@ -18,6 +19,7 @@ export const arContent: SiteContent = {
       { label: "الرئيسية", href: "/" },
       { label: "من نحن", href: "/about" },
       { label: "الخدمات", href: "/services" },
+      { label: "أعمالنا", href: "/projects" },
       { label: "البروفايل", href: "/profile" },
     ],
     switchLangLabel: "EN",
@@ -378,10 +380,25 @@ export const arContent: SiteContent = {
   projects: {
     eyebrow: "المشاريع",
     title: "مشاريعنا",
-    subtitle: "",
+    subtitle:
+      "صور من مواقع أعمالنا، مجمّعة حسب التخصص: لوحات التوزيع، ولوحات التحكم، والأعمال الميكانيكية والتوليد، والصرف، وتنسيق الحدائق، والتيار الخفيف.",
+    pageHeading: {
+      eyebrow: "حزم الأعمال",
+      title: "أعمالنا في الموقع",
+      subtitle:
+        "ست حزم أعمال، كل واحدة بصورها الكاملة من الموقع. اختر الحزمة لعرض جميع الصور.",
+    },
     viewAllLabel: "جميع المشاريع",
     viewProjectLabel: "استعراض المشروع",
-    items: [],
+    viewGalleryLabel: "استعراض الصور",
+    photoCountLabel: "صورة",
+    otherPackagesLabel: "حزم أعمال أخرى",
+    openPhotoLabel: "تكبير الصورة",
+    closeLabel: "إغلاق",
+    previousLabel: "السابقة",
+    nextLabel: "التالية",
+    photoLabel: "صورة رقم",
+    items: getProjects("ar"),
   },
   insights: {
     eyebrow: "رؤى",

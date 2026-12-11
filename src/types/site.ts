@@ -116,6 +116,14 @@ export interface ServicesSectionContent {
   items: ServiceItem[];
 }
 
+export interface ProjectMedia {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+}
+
 export interface ProjectItem {
   slug: string;
   title: string;
@@ -140,14 +148,30 @@ export interface ProjectItem {
     | "leaf"
     | "layers";
   image?: string;
+  imageAlt?: string;
+  gallery?: ProjectMedia[];
+  video?: { src: string; poster: string };
 }
 
 export interface ProjectsSectionContent {
   eyebrow: string;
   title: string;
   subtitle: string;
+  pageHeading: {
+    eyebrow: string;
+    title: string;
+    subtitle: string;
+  };
   viewAllLabel: string;
   viewProjectLabel: string;
+  viewGalleryLabel: string;
+  photoCountLabel: string;
+  otherPackagesLabel: string;
+  openPhotoLabel: string;
+  closeLabel: string;
+  previousLabel: string;
+  nextLabel: string;
+  photoLabel: string;
   items: ProjectItem[];
 }
 

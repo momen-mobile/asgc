@@ -1,4 +1,5 @@
 import type { SiteContent } from "@/types/site";
+import { getProjects } from "./projects";
 
 export const enContent: SiteContent = {
   locale: "en",
@@ -18,6 +19,7 @@ export const enContent: SiteContent = {
       { label: "Home", href: "/en" },
       { label: "About", href: "/en/about" },
       { label: "Services", href: "/en/services" },
+      { label: "Our work", href: "/en/projects" },
       { label: "Profile", href: "/en/profile" },
     ],
     switchLangLabel: "AR",
@@ -378,10 +380,25 @@ export const enContent: SiteContent = {
   projects: {
     eyebrow: "Projects",
     title: "Our projects",
-    subtitle: "",
+    subtitle:
+      "Photographs from ASGC sites, grouped by discipline: switchgear and distribution, control panels, mechanical and power generation, drainage, landscaping and low-current systems.",
+    pageHeading: {
+      eyebrow: "Work packages",
+      title: "Our work in the field",
+      subtitle:
+        "Six work packages, each with its full set of site photographs. Open one to see every frame.",
+    },
     viewAllLabel: "All projects",
     viewProjectLabel: "View project",
-    items: [],
+    viewGalleryLabel: "View photographs",
+    photoCountLabel: "photographs",
+    otherPackagesLabel: "Other work packages",
+    openPhotoLabel: "Enlarge photograph",
+    closeLabel: "Close",
+    previousLabel: "Previous",
+    nextLabel: "Next",
+    photoLabel: "Photograph",
+    items: getProjects("en"),
   },
   insights: {
     eyebrow: "Insights",

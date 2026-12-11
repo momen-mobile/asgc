@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Calendar, Clock, MapPin } from "lucide-react";
+import { ArrowLeft, ArrowRight, Calendar, Clock, Images, MapPin } from "lucide-react";
 import { DynamicIcon } from "./IconMap";
 import { Reveal } from "./Reveal";
 import type { SiteContent } from "@/types/site";
@@ -412,7 +412,7 @@ export function ProjectsSection({
                     <>
                       <img
                         src={project.image}
-                        alt={project.title}
+                        alt={project.imageAlt ?? project.title}
                         className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                         loading="lazy"
                       />
@@ -425,18 +425,22 @@ export function ProjectsSection({
                     <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[#182E48] shadow-xs dark:bg-ink-950/90 dark:text-accent-400">
                       {project.category}
                     </span>
-                    <span className="rounded-md bg-ink-950/60 px-2 py-0.5 font-mono text-xs font-semibold text-white">
-                      {project.year}
-                    </span>
+                    {project.year && (
+                      <span className="rounded-md bg-ink-950/60 px-2 py-0.5 font-mono text-xs font-semibold text-white">
+                        {project.year}
+                      </span>
+                    )}
                   </div>
                   <div className="relative flex items-end justify-between">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/95 text-[#182E48] shadow-sm dark:bg-ink-950/90 dark:text-accent-400">
                       <DynamicIcon name={project.icon} className="h-5 w-5" />
                     </div>
-                    <div className="flex items-center gap-1 rounded-md bg-ink-950/60 px-2.5 py-1 text-xs font-medium text-white">
-                      <MapPin className="h-3.5 w-3.5" />
-                      <span>{project.location}</span>
-                    </div>
+                    {project.location && (
+                      <div className="flex items-center gap-1 rounded-md bg-ink-950/60 px-2.5 py-1 text-xs font-medium text-white">
+                        <MapPin className="h-3.5 w-3.5" />
+                        <span>{project.location}</span>
+                      </div>
+                    )}
                   </div>
                 </div>
 
@@ -452,26 +456,46 @@ export function ProjectsSection({
                   </div>
 
                   <div className="mt-5 border-t border-ink-100 pt-4 dark:border-ink-800">
-                    <div className="mb-4 flex flex-wrap gap-2">
-                      {project.specs.slice(0, 2).map((spec) => (
-                        <span
-                          key={spec.label}
-                          className="rounded-md bg-ink-100 px-2.5 py-1 text-xs font-medium text-ink-700 dark:bg-ink-800 dark:text-ink-300"
-                        >
-                          {spec.label}:{" "}
-                          <strong className="font-mono">
-                            <bdi dir="ltr">{spec.value}</bdi>
-                          </strong>
+                    {project.specs.length > 0 && (
+                      <div className="mb-4 flex flex-wrap gap-2">
+                        {project.specs.slice(0, 2).map((spec) => (
+                          <span
+                            key={spec.label}
+                            className="rounded-md bg-ink-100 px-2.5 py-1 text-xs font-medium text-ink-700 dark:bg-ink-800 dark:text-ink-300"
+                          >
+                            {spec.label}:{" "}
+                            <strong className="font-mono">
+                              <bdi dir="ltr">{spec.value}</bdi>
+                            </strong>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    {project.gallery && project.gallery.length > 0 && (
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-500 dark:text-ink-400">
+                          <Images className="h-4 w-4" aria-hidden="true" />
+                          <bdi dir="ltr">{project.gallery.length}</bdi>
+                          <span>{projects.photoCountLabel}</span>
                         </span>
-                      ))}
-                    </div>
-                    <Link
-                      href={`${basePath}/projects/${project.slug}`}
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#182E48] transition-colors group-hover:text-accent-600 dark:text-accent-400 dark:group-hover:text-accent-300"
-                    >
-                      <span>{projects.viewProjectLabel}</span>
-                      <DirectionalArrow dir={dir} />
-                    </Link>
+                        <Link
+                          href={`${basePath}/projects/${project.slug}`}
+                          className="inline-flex items-center gap-2 text-sm font-bold text-[#182E48] transition-colors group-hover:text-accent-600 dark:text-accent-400 dark:group-hover:text-accent-300"
+                        >
+                          <span>{projects.viewProjectLabel}</span>
+                          <DirectionalArrow dir={dir} />
+                        </Link>
+                      </div>
+                    )}
+                    {!(project.gallery && project.gallery.length > 0) && (
+                      <Link
+                        href={`${basePath}/projects/${project.slug}`}
+                        className="inline-flex items-center gap-2 text-sm font-bold text-[#182E48] transition-colors group-hover:text-accent-600 dark:text-accent-400 dark:group-hover:text-accent-300"
+                      >
+                        <span>{projects.viewProjectLabel}</span>
+                        <DirectionalArrow dir={dir} />
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>

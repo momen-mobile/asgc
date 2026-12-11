@@ -242,8 +242,49 @@ export interface FooterContent {
   description: string;
   quickLinksTitle: string;
   servicesTitle: string;
+  contactTitle: string;
   copyright: string;
   legalLinks: { label: string; href: string }[];
+}
+
+/** Per-page <title> and meta description (kept under 160 characters). */
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+export interface ContactLink {
+  title: string;
+  description: string;
+  label: string;
+  href: string;
+}
+
+export interface ContactContent {
+  navLabel: string;
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  emailLabel: string;
+  emailNote: string;
+  emailCta: string;
+  phoneLabel: string;
+  whatsappLabel: string;
+  addressLabel: string;
+  /** Site-wide band shown above the footer on every page. */
+  band: { title: string; text: string; cta: string };
+  linksTitle: string;
+  links: ContactLink[];
+}
+
+export interface NotFoundContent {
+  eyebrow: string;
+  title: string;
+  text: string;
+  homeLabel: string;
+  links: NavItem[];
+  switchLabel: string;
+  switchHref: string;
 }
 
 export interface SiteContent {
@@ -275,7 +316,19 @@ export interface SiteContent {
   careers: CareersContent;
   profile: ProfileContent;
   footer: FooterContent;
+  /** Unique title and description for every static page of this locale. */
+  pageMeta: {
+    home: PageMeta;
+    about: PageMeta;
+    services: PageMeta;
+    projects: PageMeta;
+    profile: PageMeta;
+    contact: PageMeta;
+  };
+  contact: ContactContent;
+  notFound: NotFoundContent;
   common: {
+    skipToContent: string;
     backToHome: string;
     backToServices: string;
     backToProjects: string;

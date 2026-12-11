@@ -14,6 +14,89 @@ export const enContent: SiteContent = {
     description:
       "A multidisciplinary construction and general supplies company delivering integrated engineering, contracting and supply, with core expertise in Mechanical, Electrical and Plumbing (MEP) works alongside solar energy, landscaping, site development and general contracting.",
   },
+  pageMeta: {
+    home: {
+      title: "ASGC | Integrated Engineering, Contracting & Supplies",
+      description:
+        "ASGC is a multidisciplinary construction and general supplies company: MEP works, solar energy, landscaping, general contracting and supplies.",
+    },
+    about: {
+      title: "About us | ASGC",
+      description:
+        "ASGC is a multidisciplinary construction and general supplies company: our mission, vision, values and the way we deliver projects.",
+    },
+    services: {
+      title: "Our services | ASGC",
+      description:
+        "Seven integrated services: electrical, mechanical, plumbing and MEP coordination, solar energy, landscaping, general contracting and supplies.",
+    },
+    projects: {
+      title: "Our work | ASGC",
+      description:
+        "Site photographs from ASGC's work, grouped by trade: switchgear and control panels, mechanical and power works, drainage, landscaping and low current.",
+    },
+    profile: {
+      title: "Company profile | ASGC",
+      description:
+        "The official ASGC profile: who we are, our vision and mission, our values, the seven services, our approach and our commitment.",
+    },
+    contact: {
+      title: "Contact us | ASGC",
+      description:
+        "Talk to ASGC about your project: e-mail us, or jump straight to our services, our work and the company profile.",
+    },
+  },
+  contact: {
+    navLabel: "Contact us",
+    eyebrow: "Contact us",
+    title: "Let's talk about your project",
+    subtitle: "Send us the scope and the site, and we will get back to you to discuss the details.",
+    emailLabel: "E-mail",
+    emailNote: "Send the project details to this address.",
+    emailCta: "Send an e-mail",
+    phoneLabel: "Phone",
+    whatsappLabel: "WhatsApp",
+    addressLabel: "Address",
+    band: {
+      title: "Have a project to deliver?",
+      text: "Send us the scope and the site, and we will get back to you.",
+      cta: "Contact us",
+    },
+    linksTitle: "You may also find these useful",
+    links: [
+      {
+        title: "Our services",
+        description: "Seven integrated services under one roof.",
+        label: "View the services",
+        href: "/en/services",
+      },
+      {
+        title: "Our work",
+        description: "Site photographs grouped by trade.",
+        label: "View the work",
+        href: "/en/projects",
+      },
+      {
+        title: "Company profile",
+        description: "The official company profile file.",
+        label: "Open the profile",
+        href: "/en/profile",
+      },
+    ],
+  },
+  notFound: {
+    eyebrow: "Error 404",
+    title: "Page not found",
+    text: "The page you are looking for does not exist or has moved. Go back to the home page or pick one of the links below.",
+    homeLabel: "Back to home",
+    links: [
+      { label: "Services", href: "/en/services" },
+      { label: "Our work", href: "/en/projects" },
+      { label: "Profile", href: "/en/profile" },
+    ],
+    switchLabel: "العربية",
+    switchHref: "/",
+  },
   header: {
     nav: [
       { label: "Home", href: "/en" },
@@ -21,6 +104,7 @@ export const enContent: SiteContent = {
       { label: "Services", href: "/en/services" },
       { label: "Our work", href: "/en/projects" },
       { label: "Profile", href: "/en/profile" },
+      { label: "Contact us", href: "/en/contact" },
     ],
     switchLangLabel: "AR",
     switchThemeLabel: "Toggle theme",
@@ -423,6 +507,7 @@ export const enContent: SiteContent = {
       "A multidisciplinary construction and general supplies company delivering integrated engineering, contracting and supply, with core expertise in MEP works alongside solar energy, landscaping and general contracting.",
     quickLinksTitle: "Quick links",
     servicesTitle: "Our services",
+    contactTitle: "Contact us",
     copyright: "© 2026 ASGC Construction & General Supplies. All rights reserved.",
     legalLinks: [
       { label: "About", href: "/en/about" },
@@ -430,6 +515,7 @@ export const enContent: SiteContent = {
     ],
   },
   common: {
+    skipToContent: "Skip to content",
     backToHome: "Back to home",
     backToServices: "Back to all services",
     backToProjects: "Back to projects",

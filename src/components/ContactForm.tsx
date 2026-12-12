@@ -1,24 +1,34 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { CheckCircle2, Send } from "lucide-react";
+import { CheckCircle2, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import type { ContactFormContent } from "@/types/site";
 
 type Field = "name" | "phone" | "message";
 
 /**
- * Contact form with no backend: it validates in place and then opens the
- * visitor's mail app with the message already written to the company inbox.
- * Nothing is sent to a third party and nothing is stored.
+ * Contact form with no backend: it validates in place, then opens the visitor's
+ * mail app with the message already written to the company inbox. Nothing is
+ * sent from the site, nothing is stored, and no third party is involved.
+ *
+ * The success panel keeps the composed mailto as a real link, so a visitor whose
+ * mail app did not open (or who has none) can still use it, or fall back to the
+ * phone and WhatsApp links shown there.
  */
 export function ContactForm({
   content,
   email,
-  mailToLabel,
+  phone,
+  whatsapp,
+  callLabel,
+  whatsappLabel,
 }: {
   content: ContactFormContent;
   email: string;
-  mailToLabel: string;
+  phone: string;
+  whatsapp: string;
+  callLabel: string;
+  whatsappLabel: string;
 }) {
   const [values, setValues] = useState<Record<Field, string>>({
     name: "",
@@ -26,7 +36,7 @@ export function ContactForm({
     message: "",
   });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
-  const [sent, setSent] = useState(false);
+  const [mailtoHref, setMailtoHref] = useState<string | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -34,10 +44,8 @@ export function ContactForm({
   const validate = () => {
     const next: Partial<Record<Field, string>> = {};
     if (values.name.trim().length < 2) next.name = content.errors.name;
-    const digits = values.phone.replace(/[^\d+]/g, "");
-    if (digits.replace(/\D/g, "").length < 7 || digits.replace(/\D/g, "").length > 15) {
-      next.phone = content.errors.phone;
-    }
+    const digits = values.phone.replace(/\D/g, "");
+    if (digits.length < 7 || digits.length > 15) next.phone = content.errors.phone;
     if (values.message.trim().length < 10) next.message = content.errors.message;
     return next;
   };
@@ -69,11 +77,13 @@ export function ContactForm({
       content.mailSubject
     )}&body=${encodeURIComponent(body)}`;
 
+    setMailtoHref(href);
+    // Hand the draft to the mail app. If nothing handles mailto: the browser
+    // does nothing and the panel below offers the same draft plus the phone.
     window.location.href = href;
-    setSent(true);
   };
 
-  if (sent) {
+  if (mailtoHref) {
     return (
       <div className="card p-6 sm:p-8" role="status">
         <CheckCircle2
@@ -85,17 +95,54 @@ export function ContactForm({
         </h3>
         <p className="prose-body mt-2">
           {content.successText}{" "}
-          <a href={`mailto:${email}`} className="font-semibold text-[#182E48] underline dark:text-accent-400">
+          <a
+            href={`mailto:${email}`}
+            className="font-semibold text-[#182E48] underline dark:text-accent-400"
+          >
             <span dir="ltr">{email}</span>
           </a>
         </p>
+
+        <a href={mailtoHref} className="btn btn-primary mt-5">
+          <Mail className="h-4 w-4" aria-hidden="true" />
+          <span>{content.openMail}</span>
+        </a>
+
+        <div className="mt-6 border-t border-ink-200 pt-5 dark:border-ink-800">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-500 dark:text-ink-400">
+            {content.orReach}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-3">
+            {phone && (
+              <a
+                href={`tel:${phone.replace(/\s+/g, "")}`}
+                className="btn btn-outline btn-sm"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>{callLabel}</span>
+              </a>
+            )}
+            {whatsapp && (
+              <a
+                href={`https://wa.me/${whatsapp}`}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-outline btn-sm"
+              >
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <span>{whatsappLabel}</span>
+              </a>
+            )}
+          </div>
+        </div>
+
         <button
           type="button"
           onClick={() => {
-            setSent(false);
+            setMailtoHref(null);
             setValues({ name: "", phone: "", message: "" });
           }}
-          className="btn btn-outline mt-5"
+          className="btn btn-ghost btn-sm mt-6 px-0"
         >
           {content.again}
         </button>
@@ -114,7 +161,10 @@ export function ContactForm({
     <form onSubmit={handleSubmit} noValidate className="card p-6 sm:p-8">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="text-sm font-semibold text-ink-800 dark:text-ink-100">
+          <label
+            htmlFor="contact-name"
+            className="text-sm font-semibold text-ink-800 dark:text-ink-100"
+          >
             {content.nameLabel} <span className="text-red-600 dark:text-red-400">*</span>
           </label>
           <input
@@ -131,14 +181,21 @@ export function ContactForm({
             className={fieldClass("name")}
           />
           {errors.name && (
-            <p id="contact-name-error" role="alert" className="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400">
+            <p
+              id="contact-name-error"
+              role="alert"
+              className="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400"
+            >
               {errors.name}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="contact-phone" className="text-sm font-semibold text-ink-800 dark:text-ink-100">
+          <label
+            htmlFor="contact-phone"
+            className="text-sm font-semibold text-ink-800 dark:text-ink-100"
+          >
             {content.phoneLabel} <span className="text-red-600 dark:text-red-400">*</span>
           </label>
           <input
@@ -157,7 +214,11 @@ export function ContactForm({
             className={fieldClass("phone")}
           />
           {errors.phone && (
-            <p id="contact-phone-error" role="alert" className="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400">
+            <p
+              id="contact-phone-error"
+              role="alert"
+              className="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400"
+            >
               {errors.phone}
             </p>
           )}
@@ -165,7 +226,10 @@ export function ContactForm({
       </div>
 
       <div className="mt-5">
-        <label htmlFor="contact-message" className="text-sm font-semibold text-ink-800 dark:text-ink-100">
+        <label
+          htmlFor="contact-message"
+          className="text-sm font-semibold text-ink-800 dark:text-ink-100"
+        >
           {content.messageLabel} <span className="text-red-600 dark:text-red-400">*</span>
         </label>
         <textarea
@@ -181,7 +245,11 @@ export function ContactForm({
           className={fieldClass("message")}
         />
         {errors.message && (
-          <p id="contact-message-error" role="alert" className="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400">
+          <p
+            id="contact-message-error"
+            role="alert"
+            className="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400"
+          >
             {errors.message}
           </p>
         )}
@@ -203,7 +271,6 @@ export function ContactForm({
         >
           <span dir="ltr">{email}</span>
         </a>
-        <span className="sr-only"> — {mailToLabel}</span>
       </p>
     </form>
   );

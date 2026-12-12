@@ -496,7 +496,10 @@ export function ContactPageView({ locale }: { locale: Locale }) {
                 <ContactForm
                   content={contact.form}
                   email={details.email}
-                  mailToLabel={contact.emailCta}
+                  phone={details.phone}
+                  whatsapp={details.whatsapp}
+                  callLabel={contact.callLabel}
+                  whatsappLabel={contact.whatsappLabel}
                 />
               </div>
             </div>

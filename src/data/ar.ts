@@ -79,6 +79,8 @@ export const arContent: SiteContent = {
       },
       successTitle: "الرسالة جاهزة في برنامج البريد",
       successText: "لو لم يفتح برنامج البريد، أرسل لنا على",
+      openMail: "افتح برنامج البريد",
+      orReach: "أو تواصل مباشرة",
       again: "إرسال رسالة أخرى",
       mailSubject: "استفسار من موقع ASGC",
       mailGreeting: "رسالة من موقع ASGC",

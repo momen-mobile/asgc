@@ -79,6 +79,8 @@ export const enContent: SiteContent = {
       },
       successTitle: "Your message is ready in your mail app",
       successText: "If your mail app did not open, write to us at",
+      openMail: "Open your mail app",
+      orReach: "Or reach us directly",
       again: "Send another message",
       mailSubject: "Enquiry from the ASGC website",
       mailGreeting: "Message from the ASGC website",

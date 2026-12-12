@@ -275,6 +275,8 @@ export interface ContactFormContent {
   errors: { name: string; phone: string; message: string };
   successTitle: string;
   successText: string;
+  openMail: string;
+  orReach: string;
   again: string;
   mailSubject: string;
   mailGreeting: string;

@@ -35,6 +35,12 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
       return;
     }
 
+    // Very old browsers: show the content rather than leave it invisible.
+    if (typeof IntersectionObserver === "undefined") {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

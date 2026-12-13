@@ -7,7 +7,7 @@
 //
 // The address is still unknown. It stays empty and hidden: empty strings are
 // never rendered, so the site shows no invented location.
-// العنوان لسه غير معروف، فاتساب فاضي ومش بيظهر في أي مكان.
+// العنوان لسه غير معروف، فمتساب فاضي ومش بيظهر في أي مكان.
 // ============================================================================
 
 export interface ContactDetails {
@@ -21,7 +21,7 @@ export const site: { url: string; contact: ContactDetails } = {
   /** Canonical origin of the live site, no trailing slash. */
   url: "https://asgc.edgeone.dev",
   contact: {
-    /** PLACEHOLDER — replace before publishing. */
+    /** Company inbox. */
     email: "Mazenfarag120@gmail.com",
     /** International format. Empty = not shown. */
     phone: "+201104825035",

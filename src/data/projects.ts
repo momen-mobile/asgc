@@ -22,11 +22,35 @@ interface PackageText {
   description: string;
 }
 
+interface VideoText {
+  title: string;
+  chipLabel: string;
+  description: string;
+  caption: string;
+  playLabel: string;
+  facts: { label: string; value: string }[];
+}
+
+/**
+ * A clip that belongs to a package. The file and its poster sit next to the
+ * photographs in `public/assets/projects/<slug>/`; the box keeps the file's own
+ * ratio so the page does not move while it loads.
+ */
+interface PackageVideo {
+  file: string;
+  poster: string;
+  width: number;
+  height: number;
+  en: VideoText;
+  ar: VideoText;
+}
+
 interface PackageDef {
   slug: string;
   icon: ProjectItem["icon"];
   accentColor: string;
   photos: PackagePhoto[];
+  video?: PackageVideo;
   en: PackageText;
   ar: PackageText;
 }
@@ -314,6 +338,40 @@ const PACKAGES: PackageDef[] = [
         ar: "لوحتا تحكم المولد A وB مع عدادات تناظرية",
       },
     ],
+    video: {
+      file: "generator-service-576x864.mp4",
+      poster: "generator-service-poster-480x720.jpg",
+      width: 576,
+      height: 864,
+      en: {
+        title: "Generator set servicing, on site",
+        chipLabel: "Video",
+        description:
+          "Covers off on a large generator set in the plant room, with two fitters working from the service platform. Filmed during the job, not set up for the camera.",
+        caption:
+          "Generator maintenance inside a water treatment plant in Saudi Arabia, filmed on site in August 2026.",
+        playLabel: "Play the generator maintenance clip",
+        facts: [
+          { label: "Scope", value: "Generator set servicing" },
+          { label: "Site", value: "Water treatment plant, Saudi Arabia" },
+          { label: "Recorded", value: "25 August 2026" },
+        ],
+      },
+      ar: {
+        title: "صيانة مولد كهربائي في الموقع",
+        chipLabel: "فيديو",
+        description:
+          "الأغطية مفكوكة على مولد كبير داخل غرفة المحطات، وفنّيان يعملان من منصة الخدمة. مصوّر أثناء العمل، لا مُرتّب للكاميرا.",
+        caption:
+          "صيانة مولد داخل محطة معالجة مياه في المملكة العربية السعودية، مصوّرة في الموقع في أغسطس 2026.",
+        playLabel: "تشغيل مقطع صيانة المولد",
+        facts: [
+          { label: "نطاق العمل", value: "صيانة مولد كهربائي" },
+          { label: "الموقع", value: "محطة معالجة مياه، المملكة العربية السعودية" },
+          { label: "تاريخ التصوير", value: "25 أغسطس 2026" },
+        ],
+      },
+    },
     en: {
       title: "Mechanical works and power generation",
       category: "Mechanical · Power",
@@ -636,6 +694,15 @@ export function getProjects(locale: Locale): ProjectItem[] {
         width: photo.width,
         height: photo.height,
       })),
+      video: pkg.video
+        ? {
+            src: `/assets/projects/${pkg.slug}/${pkg.video.file}`,
+            poster: `/assets/projects/${pkg.slug}/${pkg.video.poster}`,
+            width: pkg.video.width,
+            height: pkg.video.height,
+            ...(locale === "en" ? pkg.video.en : pkg.video.ar),
+          }
+        : undefined,
     };
   });
 }

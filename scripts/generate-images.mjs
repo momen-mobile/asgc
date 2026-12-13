@@ -1,5 +1,10 @@
-// Generates the responsive WebP variants used by <ResponsiveImage> and rewrites
+// Generates the responsive variants used by <ResponsiveImage> and rewrites
 // src/data/image-variants.ts so the components know which widths exist.
+//
+// Every original JPEG gets, for each width smaller than the original:
+//   <stem>-<width>.avif   modern source, ~45% smaller than the old WebP set
+//   <stem>-<width>.jpg    the fallback <img>, so a browser without AVIF never
+//                         downloads the full-size original
 //
 // Run it after adding a photo to public/assets:
 //   node scripts/generate-images.mjs          (only missing variants)
@@ -8,21 +13,32 @@
 // It needs ImageMagick (`magick` or `convert`) on PATH. The build itself does
 // not run this: the variants are committed next to the originals.
 
-import { execFileSync } from "node:child_process";
-import { readdirSync, statSync, writeFileSync, existsSync } from "node:fs";
+import { execFile } from "node:child_process";
+import { readdirSync, writeFileSync, existsSync, unlinkSync, statSync } from "node:fs";
 import { join, relative, extname, basename, dirname } from "node:path";
+import { promisify } from "node:util";
+
+const run = promisify(execFile);
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const ASSETS = join(ROOT, "public/assets");
 const MANIFEST = join(ROOT, "src/data/image-variants.ts");
-const WIDTHS = [480, 960, 1440];
-const QUALITY = 78;
+const WIDTHS = [480, 800, 1440];
 const FORCE = process.argv.includes("--force");
+const CONCURRENCY = 4;
 
-const magick = (() => {
+// Text-heavy pages (the profile renders) hold up badly at photo quality, so
+// they get a higher setting. Everything else is a photograph.
+function qualityFor(file, format) {
+  const isText = file.includes("/assets/profile/");
+  if (format === "avif") return isText ? 62 : 55;
+  return isText ? 74 : 70;
+}
+
+const magick = await (async () => {
   for (const bin of ["magick", "convert"]) {
     try {
-      execFileSync(bin, ["-version"], { stdio: "ignore" });
+      await run(bin, ["-version"]);
       return bin;
     } catch {
       /* keep looking */
@@ -38,45 +54,83 @@ function walk(dir) {
     if (entry.isDirectory()) {
       if (entry.name === "og") continue;
       out.push(...walk(full));
-    } else if (/\.jpe?g$/i.test(entry.name)) {
+    } else if (/\.jpe?g$/i.test(entry.name) && !/-\d+\.jpe?g$/i.test(entry.name)) {
+      // A generated fallback (`name-800.jpg`) is not a source.
       out.push(full);
     }
   }
   return out.sort();
 }
 
+async function identifyWidth(file) {
+  const { stdout } = await run(magick, ["identify", "-format", "%w", file]);
+  return Number(stdout.trim().split(" ")[0]);
+}
+
 const files = walk(ASSETS);
 const manifest = {};
 let made = 0;
 let skipped = 0;
+let removed = 0;
+
+const jobs = [];
 
 for (const file of files) {
-  const [w] = execFileSync(magick, ["identify", "-format", "%w", file]).toString().split(" ").map(Number);
-  const widths = WIDTHS.filter((target) => target < w);
+  const width = await identifyWidth(file);
+  const widths = WIDTHS.filter((target) => target < width);
   if (widths.length === 0) continue;
 
   const dir = dirname(file);
   const stem = basename(file, extname(file));
-  const produced = [];
+  const key = `/${relative(join(ROOT, "public"), file).split("\\").join("/")}`;
+  manifest[key] = widths;
 
+  const wanted = new Set();
   for (const target of widths) {
-    const out = join(dir, `${stem}-${target}.webp`);
-    if (!FORCE && existsSync(out)) {
-      skipped += 1;
-      produced.push(target);
-      continue;
+    for (const format of ["avif", "jpg"]) {
+      const out = join(dir, `${stem}-${target}.${format}`);
+      wanted.add(`${stem}-${target}.${format}`);
+      if (!FORCE && existsSync(out) && statSync(out).size > 0) {
+        skipped += 1;
+        continue;
+      }
+      jobs.push({ file, out, format });
     }
-    execFileSync(magick, [file, "-resize", `${target}x`, "-strip", "-quality", String(QUALITY), out]);
-    made += 1;
-    produced.push(target);
   }
 
-  const key = `/${relative(join(ROOT, "public"), file).split("\\").join("/")}`;
-  manifest[key] = produced;
+  // Drop variants this run no longer produces (the old -960 WebP set, or a
+  // width that went away), so the deployed folder only carries what is served.
+  for (const entry of readdirSync(dir)) {
+    if (!/-\d+\.(webp|avif|jpg)$/i.test(entry)) continue;
+    if (!entry.startsWith(`${stem}-`)) continue;
+    if (wanted.has(entry)) continue;
+    unlinkSync(join(dir, entry));
+    removed += 1;
+  }
 }
 
+let cursor = 0;
+async function worker() {
+  while (cursor < jobs.length) {
+    const job = jobs[cursor++];
+    await run(magick, [
+      job.file,
+      "-resize",
+      `${Number(job.out.match(/-(\d+)\.(avif|jpg)$/)[1])}x`,
+      "-strip",
+      "-quality",
+      String(qualityFor(job.file, job.format)),
+      job.out,
+    ]);
+    made += 1;
+  }
+}
+
+await Promise.all(Array.from({ length: CONCURRENCY }, worker));
+
 const body = `// Generated by scripts/generate-images.mjs — do not edit by hand.
-// Maps an original image path to the WebP widths that exist next to it.
+// Maps an original image path to the widths that exist next to it, as both
+// <stem>-<width>.avif and <stem>-<width>.jpg.
 
 export const imageWidths: Record<string, number[]> = ${JSON.stringify(manifest, null, 2)};
 
@@ -84,10 +138,12 @@ export function variantsFor(src: string): number[] {
   return imageWidths[src] ?? [];
 }
 
-export function variantSrc(src: string, width: number): string {
-  return src.replace(/\\.(jpe?g)$/i, \`-\${width}.webp\`);
+export function variantSrc(src: string, width: number, format: "avif" | "jpg" = "avif"): string {
+  return src.replace(/\\.(jpe?g)$/i, \`-\${width}.\${format}\`);
 }
 `;
 
 writeFileSync(MANIFEST, body);
-console.log(`images: ${made} encoded, ${skipped} already present, ${Object.keys(manifest).length} sources`);
+console.log(
+  `images: ${made} encoded, ${skipped} already present, ${removed} stale removed, ${Object.keys(manifest).length} sources`
+);

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  BadgeCheck,
   CheckCircle2,
   Download,
   ExternalLink,
@@ -116,27 +117,37 @@ export function AboutPageView({ locale }: { locale: Locale }) {
             </div>
 
             {(about.extendedStory.qhseText || about.extendedStory.commitmentText) && (
-              <div className="mt-10 grid gap-5 md:grid-cols-2">
-                {about.extendedStory.qhseText && (
-                  <div className="card-muted h-full p-6 sm:p-8">
-                    <h2 className="text-xl font-bold text-[#182E48] dark:text-accent-400">
-                      {about.extendedStory.qhseTitle}
-                    </h2>
-                    <p className="mt-3 text-ink-700 dark:text-ink-300">
-                      {about.extendedStory.qhseText}
-                    </p>
-                  </div>
-                )}
-                {about.extendedStory.commitmentText && (
-                  <div className="card-muted h-full p-6 sm:p-8">
-                    <h2 className="text-xl font-bold text-[#182E48] dark:text-accent-400">
-                      {about.extendedStory.commitmentTitle}
-                    </h2>
-                    <p className="mt-3 text-ink-700 dark:text-ink-300">
-                      {about.extendedStory.commitmentText}
-                    </p>
-                  </div>
-                )}
+              <div className="mt-10 overflow-hidden rounded-2xl border border-ink-200 bg-ink-50 dark:border-ink-800 dark:bg-ink-900/40">
+                <div className="grid md:grid-cols-2">
+                  {about.extendedStory.qhseText && (
+                    <div className="p-6 sm:p-8">
+                      <ShieldCheck
+                        className="h-6 w-6 text-[#182E48] dark:text-accent-400"
+                        aria-hidden="true"
+                      />
+                      <h2 className="mt-3 text-xl font-bold text-[#182E48] dark:text-accent-400">
+                        {about.extendedStory.qhseTitle}
+                      </h2>
+                      <p className="mt-3 text-ink-700 dark:text-ink-300">
+                        {about.extendedStory.qhseText}
+                      </p>
+                    </div>
+                  )}
+                  {about.extendedStory.commitmentText && (
+                    <div className="border-t border-ink-200 p-6 sm:p-8 md:border-s md:border-t-0 dark:border-ink-800">
+                      <BadgeCheck
+                        className="h-6 w-6 text-[#182E48] dark:text-accent-400"
+                        aria-hidden="true"
+                      />
+                      <h2 className="mt-3 text-xl font-bold text-[#182E48] dark:text-accent-400">
+                        {about.extendedStory.commitmentTitle}
+                      </h2>
+                      <p className="mt-3 text-ink-700 dark:text-ink-300">
+                        {about.extendedStory.commitmentText}
+                      </p>
+                    </div>
+                  )}
+                </div>
               </div>
             )}
           </div>
@@ -421,13 +432,17 @@ export function ContactPageView({ locale }: { locale: Locale }) {
       <section className="section bg-white dark:bg-ink-950">
         <div className="container-page">
           <div className="grid gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-5">
+            <div className="lg:col-span-5 lg:flex lg:flex-col">
               <h2 className="heading-section text-ink-900 dark:text-white">
                 {contact.directTitle}
               </h2>
               <p className="prose-body mt-2">{contact.directIntro}</p>
 
-              <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col">
+              {/* On a wide screen the form column is taller than this one. The
+                  actions sit at the bottom of the row so the two columns finish
+                  together instead of leaving a hole before the next section. */}
+              <div className="lg:mt-auto lg:rounded-2xl lg:border lg:border-ink-200 lg:bg-ink-50 lg:p-6 xl:p-7 dark:lg:border-ink-800 dark:lg:bg-ink-900/40">
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col">
                 {details.phone && (
                   <a href={telHref} className="btn btn-primary btn-lg flex-1 justify-between">
                     <span className="inline-flex items-center gap-2">
@@ -485,6 +500,7 @@ export function ContactPageView({ locale }: { locale: Locale }) {
                   </div>
                 )}
               </dl>
+              </div>
             </div>
 
             <div className="lg:col-span-7">

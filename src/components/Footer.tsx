@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { contactEmailHref, site } from "@/data/site";
 import type { SiteContent } from "@/types/site";
 
@@ -13,7 +13,7 @@ export function Footer({ content }: { content: SiteContent }) {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-4">
-            <Link
+            <Link prefetch={false}
               href={content.locale === "en" ? "/en/" : "/"}
               className="inline-flex items-center gap-3 rounded-lg"
             >
@@ -47,7 +47,7 @@ export function Footer({ content }: { content: SiteContent }) {
             <ul className="mt-4 space-y-2.5 text-sm">
               {content.header.nav.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <Link prefetch={false}
                     href={item.href}
                     className="text-ink-300 transition-colors hover:text-accent-400"
                   >
@@ -66,7 +66,7 @@ export function Footer({ content }: { content: SiteContent }) {
             <ul className="mt-4 space-y-2.5 text-sm">
               {content.services.items.map((service) => (
                 <li key={service.slug}>
-                  <Link
+                  <Link prefetch={false}
                     href={`${basePath}/services/${service.slug}/`}
                     className="text-ink-300 transition-colors hover:text-accent-400"
                   >
@@ -126,7 +126,38 @@ export function Footer({ content }: { content: SiteContent }) {
               )}
             </ul>
 
-            <Link href={`${basePath}/contact/`} className="btn btn-accent btn-sm mt-5">
+            {(site.links.linkedin || site.links.mapUrl) && (
+              <ul className="mt-4 space-y-3 text-sm">
+                {site.links.linkedin && (
+                  <li>
+                    <a
+                      href={site.links.linkedin}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-start gap-2.5 text-ink-200 transition-colors hover:text-accent-400"
+                    >
+                      <ExternalLink className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>LinkedIn</span>
+                    </a>
+                  </li>
+                )}
+                {site.links.mapUrl && (
+                  <li>
+                    <a
+                      href={site.links.mapUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="inline-flex items-start gap-2.5 text-ink-200 transition-colors hover:text-accent-400"
+                    >
+                      <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{content.contact.addressLabel || "Map"}</span>
+                    </a>
+                  </li>
+                )}
+              </ul>
+            )}
+
+            <Link prefetch={false} href={`${basePath}/contact/`} className="btn btn-accent btn-sm mt-5">
               {content.contact.navLabel}
             </Link>
           </div>
@@ -136,7 +167,7 @@ export function Footer({ content }: { content: SiteContent }) {
           <p>{content.footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-5">
             {content.footer.legalLinks.map((link) => (
-              <Link
+              <Link prefetch={false}
                 key={link.label}
                 href={link.href}
                 className="transition-colors hover:text-accent-400"

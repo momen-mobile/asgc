@@ -66,7 +66,7 @@ export function Header({ content }: { content: SiteContent }) {
   return (
     <header className="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur-md dark:border-ink-800/80 dark:bg-ink-950/90">
       <div className="container-page flex h-16 items-center justify-between gap-3 lg:h-20">
-        <Link
+        <Link prefetch={false}
           href={homeHref}
           className="flex shrink-0 items-center gap-2.5 rounded-lg py-1 text-ink-900 dark:text-white"
         >
@@ -94,7 +94,7 @@ export function Header({ content }: { content: SiteContent }) {
           {content.header.nav.map((item) => {
             const active = isLinkActive(pathname, item.href);
             return (
-              <Link
+              <Link prefetch={false}
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
@@ -111,7 +111,7 @@ export function Header({ content }: { content: SiteContent }) {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
+          <Link prefetch={false}
             href={contactHref}
             className="btn btn-primary btn-sm hidden xl:inline-flex"
           >
@@ -119,7 +119,7 @@ export function Header({ content }: { content: SiteContent }) {
             <DirectionalArrow dir={content.dir} className="h-3.5 w-3.5" />
           </Link>
 
-          <Link
+          <Link prefetch={false}
             href={switchHref}
             hrefLang={content.locale === "ar" ? "en" : "ar"}
             aria-label={
@@ -166,7 +166,7 @@ export function Header({ content }: { content: SiteContent }) {
             {content.header.nav.map((item) => {
               const active = isLinkActive(pathname, item.href);
               return (
-                <Link
+                <Link prefetch={false}
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
@@ -184,7 +184,7 @@ export function Header({ content }: { content: SiteContent }) {
             })}
           </nav>
 
-          <Link
+          <Link prefetch={false}
             href={contactHref}
             onClick={() => setMobileOpen(false)}
             className="btn btn-primary mt-4 w-full"

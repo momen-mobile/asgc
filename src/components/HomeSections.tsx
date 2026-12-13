@@ -46,7 +46,7 @@ export function HeroSection({ content }: { content: SiteContent }) {
             </Link>
             <Link
               href={hero.secondaryCtaHref}
-              className="btn btn-lg border-white/25 bg-white/5 text-white hover:bg-white/10"
+              className="btn btn-on-dark btn-lg"
             >
               <span>{hero.secondaryCta}</span>
             </Link>
@@ -177,7 +177,7 @@ export function MetricsSection({ content }: { content: SiteContent }) {
         alt=""
         width={1920}
         height={1080}
-        sizes="100vw"
+        sizes="(min-width: 1024px) 800px, 100vw"
         className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20"
       />
       <div className="absolute inset-0 -z-10 bg-ink-950/80" />

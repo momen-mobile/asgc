@@ -344,29 +344,29 @@ const PACKAGES: PackageDef[] = [
       width: 576,
       height: 864,
       en: {
-        title: "Generator set servicing, on site",
+        title: "Carpella generator servicing, on site",
         chipLabel: "Video",
         description:
-          "Covers off on a large generator set in the plant room, with two fitters working from the service platform. Filmed during the job, not set up for the camera.",
+          "Covers off on a large Carpella generator set in the plant room, with two fitters working from the service platform. Filmed during the job, not set up for the camera.",
         caption:
-          "Generator maintenance inside a water treatment plant in Saudi Arabia, filmed on site in August 2026.",
-        playLabel: "Play the generator maintenance clip",
+          "Carpella generator maintenance inside a water treatment plant in Saudi Arabia, filmed on site in August 2026.",
+        playLabel: "Play the Carpella generator maintenance clip",
         facts: [
-          { label: "Scope", value: "Generator set servicing" },
+          { label: "Scope", value: "Carpella generator set servicing" },
           { label: "Site", value: "Water treatment plant, Saudi Arabia" },
           { label: "Recorded", value: "25 August 2026" },
         ],
       },
       ar: {
-        title: "صيانة مولد كهربائي في الموقع",
+        title: "صيانة مولد Carpella في الموقع",
         chipLabel: "فيديو",
         description:
-          "الأغطية مفكوكة على مولد كبير داخل غرفة المحطات، وفنّيان يعملان من منصة الخدمة. مصوّر أثناء العمل، لا مُرتّب للكاميرا.",
+          "الأغطية مفكوكة على مولد Carpella كبير داخل غرفة المحطات، وفنّيان يعملان من منصة الخدمة. مصوّر أثناء العمل، لا مُرتّب للكاميرا.",
         caption:
-          "صيانة مولد داخل محطة معالجة مياه في المملكة العربية السعودية، مصوّرة في الموقع في أغسطس 2026.",
-        playLabel: "تشغيل مقطع صيانة المولد",
+          "صيانة مولد Carpella داخل محطة معالجة مياه في المملكة العربية السعودية، مصوّرة في الموقع في أغسطس 2026.",
+        playLabel: "تشغيل مقطع صيانة مولد Carpella",
         facts: [
-          { label: "نطاق العمل", value: "صيانة مولد كهربائي" },
+          { label: "نطاق العمل", value: "صيانة مولد Carpella" },
           { label: "الموقع", value: "محطة معالجة مياه، المملكة العربية السعودية" },
           { label: "تاريخ التصوير", value: "25 أغسطس 2026" },
         ],

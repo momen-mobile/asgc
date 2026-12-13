@@ -14,9 +14,15 @@ type Props = {
 };
 
 /**
- * Serves a WebP variant that matches the slot, and keeps the original JPEG as
- * the fallback for browsers without WebP. The variants are produced by
- * scripts/generate-images.mjs; an image without variants renders as a plain img.
+ * Serves the sized variant that matches the slot, and nothing else.
+ *
+ * - `<source type="image/avif">` for every current browser.
+ * - The `<img>` carries the sized JPEG set, so a browser without AVIF picks a
+ *   real variant at the slot width instead of the full-size original. `src`
+ *   stays on a sized JPEG too, for the last browsers without srcset.
+ *
+ * The variants are produced by scripts/generate-images.mjs; an image without
+ * variants renders as a plain img of the original.
  */
 export function ResponsiveImage({
   src,
@@ -30,30 +36,44 @@ export function ResponsiveImage({
 }: Props) {
   const widths = variantsFor(src);
 
-  const img = (
-    <img
-      src={src}
-      alt={alt}
-      width={width}
-      height={height}
-      sizes={sizes}
-      loading={priority ? "eager" : loading}
-      decoding={priority ? "sync" : "async"}
-      fetchPriority={priority ? "high" : undefined}
-      className={className}
-    />
-  );
+  if (widths.length === 0) {
+    return (
+      <img
+        src={src}
+        alt={alt}
+        width={width}
+        height={height}
+        sizes={sizes}
+        loading={priority ? "eager" : loading}
+        decoding={priority ? "sync" : "async"}
+        fetchPriority={priority ? "high" : undefined}
+        className={className}
+      />
+    );
+  }
 
-  if (widths.length === 0) return img;
+  const srcSet = (format: "avif" | "jpg") =>
+    widths.map((w) => `${variantSrc(src, w, format)} ${w}w`).join(", ");
+
+  // Last-resort src for browsers without srcset: the middle width, never the
+  // original.
+  const fallback = variantSrc(src, widths[Math.min(1, widths.length - 1)], "jpg");
 
   return (
     <picture className="contents">
-      <source
-        type="image/webp"
-        srcSet={widths.map((w) => `${variantSrc(src, w)} ${w}w`).join(", ")}
+      <source type="image/avif" srcSet={srcSet("avif")} sizes={sizes} />
+      <img
+        src={fallback}
+        srcSet={srcSet("jpg")}
+        alt={alt}
+        width={width}
+        height={height}
         sizes={sizes}
+        loading={priority ? "eager" : loading}
+        decoding={priority ? "sync" : "async"}
+        fetchPriority={priority ? "high" : undefined}
+        className={className}
       />
-      {img}
     </picture>
   );
 }

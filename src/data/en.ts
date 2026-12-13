@@ -487,8 +487,8 @@ export const enContent: SiteContent = {
       { length: 13 },
       (_, i) => `/assets/profile/page-${String(i + 1).padStart(2, "0")}.jpg`
     ),
-    webFile: "/assets/asgc-company-profile-web.pdf",
-    downloadFile: "/assets/asgc-company-profile.pdf",
+    webFile: "/assets/asgc-company-profile-2026.pdf",
+    downloadFile: "/assets/asgc-company-profile-2026.pdf",
     fileName: "ASGC-Company-Profile.pdf",
   },
   projects: {

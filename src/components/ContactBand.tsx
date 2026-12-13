@@ -51,7 +51,7 @@ export function ContactBand({ content }: { content: SiteContent }) {
               {details.phone && (
                 <a
                   href={`tel:${details.phone.replace(/\s+/g, "")}`}
-                  className="btn border-white/25 bg-transparent text-white hover:bg-white/10"
+                  className="btn btn-on-dark"
                 >
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>{content.contact.callLabel}</span>
@@ -62,7 +62,7 @@ export function ContactBand({ content }: { content: SiteContent }) {
                   href={`https://wa.me/${details.whatsapp}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn border-white/25 bg-transparent text-white hover:bg-white/10"
+                  className="btn btn-on-dark"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   <span>{content.contact.whatsappLabel}</span>

@@ -1,4 +1,6 @@
 {
+  "buildCommand": "npm run build",
+  "outputDirectory": "out",
   "headers": [
     {
       "source": "/*",
@@ -18,20 +20,20 @@
       ]
     },
     {
-      "source": "/assets/*.pdf",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=3600"
-        }
-      ]
-    },
-    {
       "source": "/assets/*",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/assets/*.pdf",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
         }
       ]
     },
@@ -306,6 +308,216 @@
     {
       "source": "/eN/*",
       "destination": "/en/:splat",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/asgc-company-profile.pdf",
+      "destination": "/assets/asgc-company-profile-2026.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/asgc-company-profile-web.pdf",
+      "destination": "/assets/asgc-company-profile-2026.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/ABOUT",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ABOUT/",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/About",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/About/",
+      "destination": "/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Services/",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Services",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/SERVICES",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/SERVICES/",
+      "destination": "/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/PROJECTS/",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/PROJECTS",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Projects/",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Projects",
+      "destination": "/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/PROFILE",
+      "destination": "/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Profile/",
+      "destination": "/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/PROFILE/",
+      "destination": "/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Profile",
+      "destination": "/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/CONTACT",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Contact/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/Contact",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/CONTACT/",
+      "destination": "/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/About/",
+      "destination": "/en/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/ABOUT",
+      "destination": "/en/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/About",
+      "destination": "/en/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/ABOUT/",
+      "destination": "/en/about/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/Services",
+      "destination": "/en/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/SERVICES/",
+      "destination": "/en/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/Services/",
+      "destination": "/en/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/SERVICES",
+      "destination": "/en/services/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/PROJECTS",
+      "destination": "/en/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/Projects",
+      "destination": "/en/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/Projects/",
+      "destination": "/en/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/PROJECTS/",
+      "destination": "/en/projects/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/PROFILE",
+      "destination": "/en/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/PROFILE/",
+      "destination": "/en/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/Profile/",
+      "destination": "/en/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/Profile",
+      "destination": "/en/profile/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/Contact",
+      "destination": "/en/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/CONTACT/",
+      "destination": "/en/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/CONTACT",
+      "destination": "/en/contact/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/Contact/",
+      "destination": "/en/contact/",
       "statusCode": 301
     }
   ]

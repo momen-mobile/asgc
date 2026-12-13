@@ -546,6 +546,21 @@
     background-color: var(--color-ink-800);
   }
 
+  /* Secondary action on a dark or photographic surface. The border has to hold
+     up at phone brightness next to a solid gold button, so it sits at 45% white
+     (about 4:1 against the navy) instead of the 25% that read as disabled. */
+  .btn-on-dark {
+    border-color: rgb(255 255 255 / 0.45);
+    background-color: rgb(255 255 255 / 0.08);
+    color: #fff;
+  }
+
+  .btn-on-dark:hover {
+    border-color: rgb(255 255 255 / 0.7);
+    background-color: rgb(255 255 255 / 0.16);
+    color: #fff;
+  }
+
   .btn-ghost {
     color: var(--color-ink-800);
   }

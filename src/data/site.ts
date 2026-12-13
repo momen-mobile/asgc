@@ -17,7 +17,14 @@ export interface ContactDetails {
   address: string;
 }
 
-export const site: { url: string; contact: ContactDetails } = {
+export interface ExternalLinks {
+  /** LinkedIn company page, absolute URL. Empty = not shown. */
+  linkedin: string;
+  /** Google Maps (or any map) link to the yard or office, absolute URL. Empty = not shown. */
+  mapUrl: string;
+}
+
+export const site: { url: string; contact: ContactDetails; links: ExternalLinks } = {
   /** Canonical origin of the live site, no trailing slash. */
   url: "https://asgc.edgeone.dev",
   contact: {
@@ -29,6 +36,15 @@ export const site: { url: string; contact: ContactDetails } = {
     whatsapp: "201104825035",
     /** Street, city, country on one line. Empty = not shown. */
     address: "",
+  },
+  /**
+   * Off-site links. Both are empty on purpose: the site had no external profile
+   * link and nothing was invented to fill the gap. Paste a real URL into either
+   * line and it appears in the footer; an empty string renders nothing.
+   */
+  links: {
+    linkedin: "",
+    mapUrl: "",
   },
 };
 

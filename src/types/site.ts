@@ -150,7 +150,22 @@ export interface ProjectItem {
   image?: string;
   imageAlt?: string;
   gallery?: ProjectMedia[];
-  video?: { src: string; poster: string };
+  video?: {
+    src: string;
+    poster: string;
+    /** Rendered size of the file, so the slot keeps its ratio before it loads. */
+    width: number;
+    height: number;
+    title: string;
+    description: string;
+    /** One line under the player, in the site's voice. */
+    caption: string;
+    /** Names the play button for a screen reader. */
+    playLabel: string;
+    /** Short label for the badge on the package card. */
+    chipLabel: string;
+    facts: { label: string; value: string }[];
+  };
 }
 
 export interface ProjectsSectionContent {

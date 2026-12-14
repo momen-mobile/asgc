@@ -68,26 +68,25 @@ export function Header({ content }: { content: SiteContent }) {
       <div className="container-page flex h-16 items-center justify-between gap-3 lg:h-20">
         <Link prefetch={false}
           href={homeHref}
-          className="flex shrink-0 items-center gap-2.5 rounded-lg py-1 text-ink-900 dark:text-white"
+          className="flex shrink-0 items-center rounded-lg py-1"
         >
-          <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 ring-1 ring-ink-200 dark:bg-white dark:ring-ink-800">
-            <img
-              src="/assets/asgc-mark.png"
-              alt=""
-              width={40}
-              height={40}
-              aria-hidden="true"
-              className="h-full w-full object-contain"
-            />
-          </span>
-          <span className="flex flex-col leading-tight">
-            <span className="text-base font-extrabold sm:text-lg">
-              {content.brand.shortName}
-            </span>
-            <span className="hidden text-[11px] font-medium text-ink-500 sm:block dark:text-ink-400">
-              {content.brand.tagline}
-            </span>
-          </span>
+          {/* Two files, one visible: the wordmark is navy on the white header and
+              white on the dark one, so each mode gets its own rendering. */}
+          <img
+            src="/assets/asgc-logo-compact.png"
+            alt={content.brand.name}
+            width={480}
+            height={143}
+            className="block h-9 w-auto sm:h-10 lg:h-11 dark:hidden"
+          />
+          <img
+            src="/assets/asgc-logo-compact-inverse.png"
+            alt=""
+            width={480}
+            height={143}
+            aria-hidden="true"
+            className="hidden h-9 w-auto sm:h-10 lg:h-11 dark:block"
+          />
         </Link>
 
         <nav aria-label={content.locale === "ar" ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center gap-1 lg:flex">

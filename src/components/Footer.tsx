@@ -15,24 +15,16 @@ export function Footer({ content }: { content: SiteContent }) {
           <div className="lg:col-span-4">
             <Link prefetch={false}
               href={content.locale === "en" ? "/en/" : "/"}
-              className="inline-flex items-center gap-3 rounded-lg"
+              className="inline-flex items-center rounded-lg"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white p-1">
-                <img
-                  src="/assets/asgc-mark.png"
-                  alt=""
-                  width={44}
-                  height={44}
-                  aria-hidden="true"
-                  className="h-full w-full object-contain"
-                />
-              </span>
-              <span className="flex flex-col leading-tight text-white">
-                <span className="text-lg font-extrabold">{content.brand.shortName}</span>
-                <span className="text-[11px] font-medium text-ink-400">
-                  {content.brand.tagline}
-                </span>
-              </span>
+              {/* The footer is always dark, so it always takes the light wordmark. */}
+              <img
+                src="/assets/asgc-logo-inverse.png"
+                alt={content.brand.name}
+                width={900}
+                height={336}
+                className="h-16 w-auto"
+              />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-400">
               {content.footer.description}

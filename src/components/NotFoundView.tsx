@@ -27,18 +27,22 @@ function Block({
     >
       <header className="border-b border-ink-200 dark:border-ink-800">
         <div className="container-page flex h-16 items-center justify-between lg:h-20">
-          <Link href={homeHref} className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl bg-white p-1 ring-1 ring-ink-200 dark:ring-ink-800">
-              <img
-                src="/assets/asgc-mark.png"
-                alt=""
-                width={40}
-                height={40}
-                aria-hidden="true"
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="text-base font-extrabold sm:text-lg">ASGC</span>
+          <Link href={homeHref} className="flex items-center">
+            <img
+              src="/assets/asgc-logo-compact.png"
+              alt="ASGC"
+              width={480}
+              height={143}
+              className="block h-8 w-auto sm:h-9 dark:hidden"
+            />
+            <img
+              src="/assets/asgc-logo-compact-inverse.png"
+              alt=""
+              width={480}
+              height={143}
+              aria-hidden="true"
+              className="hidden h-8 w-auto sm:h-9 dark:block"
+            />
           </Link>
           <Link
             href={content.switchHref}

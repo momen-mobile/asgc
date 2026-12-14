@@ -815,3 +815,27 @@ html:not([data-locale="en"]) .notfound-locale[data-locale-block="ar"] {
     opacity: 1;
   }
 }
+
+@layer components {
+  /* The supplied lockup is one piece of artwork and is always scaled as a
+     whole. Height is fluid so a phone gets a proportionate mark and a wide
+     desktop still gets all four elements at their full size, instead of
+     jumping between two fixed steps. max-width keeps the controls on the same
+     row on the narrowest phones; the height then follows the aspect ratio. */
+  .brand-lockup {
+    height: clamp(3.5rem, 3.4vw + 3.3rem, 5.5rem);
+    width: auto;
+    max-width: calc(100% - 8.75rem);
+  }
+
+  @media (min-width: 640px) {
+    .brand-lockup {
+      max-width: none;
+    }
+  }
+
+  .brand-lockup-footer {
+    height: clamp(3.5rem, 2.6vw + 2.6rem, 5.5rem);
+    width: auto;
+  }
+}

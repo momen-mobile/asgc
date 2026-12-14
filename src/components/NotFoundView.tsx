@@ -26,14 +26,14 @@ function Block({
       className="notfound-locale min-h-screen flex-col bg-white text-ink-900 dark:bg-ink-950 dark:text-ink-50"
     >
       <header className="border-b border-ink-200 dark:border-ink-800">
-        <div className="container-page flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 sm:h-28 sm:flex-nowrap sm:py-0 lg:h-32">
-          <Link href={homeHref} className="flex w-full items-center sm:w-auto">
+        <div className="container-page flex items-center justify-between gap-x-3 py-2.5 sm:py-3">
+          <Link href={homeHref} className="flex shrink-0 items-center">
             <img
               src="/assets/asgc-lockup.png"
               alt="ASGC"
               width={1600}
               height={598}
-              className="block h-20 w-auto lg:h-[88px] dark:hidden"
+              className="brand-lockup block dark:hidden"
             />
             <img
               src="/assets/asgc-lockup-inverse.png"
@@ -41,7 +41,7 @@ function Block({
               width={1600}
               height={598}
               aria-hidden="true"
-              className="hidden h-20 w-auto lg:h-[88px] dark:block"
+              className="brand-lockup hidden dark:block"
             />
           </Link>
           <Link

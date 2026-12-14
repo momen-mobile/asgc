@@ -24,7 +24,7 @@ export function Footer({ content }: { content: SiteContent }) {
                 alt={content.brand.name}
                 width={1600}
                 height={598}
-                className="h-20 w-auto sm:h-24"
+                className="brand-lockup-footer"
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-400">

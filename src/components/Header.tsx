@@ -67,10 +67,10 @@ export function Header({ content }: { content: SiteContent }) {
   // away with the page instead of eating the viewport.
   return (
     <header className="relative z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur-md sm:sticky sm:top-0 dark:border-ink-800/80 dark:bg-ink-950/90">
-      <div className="container-page flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 sm:h-28 sm:flex-nowrap sm:py-0 lg:h-32">
+      <div className="container-page flex items-center justify-between gap-x-3 py-2.5 sm:py-3">
         <Link prefetch={false}
           href={homeHref}
-          className="flex w-full shrink-0 items-center rounded-lg sm:w-auto"
+          className="flex shrink-0 items-center rounded-lg"
         >
           {/* The supplied lockup is one piece: mark, wordmark, gold rule and the
               second line. Scaled as a whole and never re-typeset. Two files, one
@@ -80,7 +80,7 @@ export function Header({ content }: { content: SiteContent }) {
             alt={content.brand.name}
             width={1600}
             height={598}
-            className="block h-20 w-auto lg:h-[88px] dark:hidden"
+            className="brand-lockup block dark:hidden"
           />
           <img
             src="/assets/asgc-lockup-inverse.png"
@@ -88,7 +88,7 @@ export function Header({ content }: { content: SiteContent }) {
             width={1600}
             height={598}
             aria-hidden="true"
-            className="hidden h-20 w-auto lg:h-[88px] dark:block"
+            className="brand-lockup hidden dark:block"
           />
         </Link>
 
@@ -112,7 +112,7 @@ export function Header({ content }: { content: SiteContent }) {
           })}
         </nav>
 
-        <div className="ms-auto flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
           <Link prefetch={false}
             href={contactHref}
             className="btn btn-primary btn-sm hidden xl:inline-flex"
@@ -129,10 +129,10 @@ export function Header({ content }: { content: SiteContent }) {
                 ? "Switch to English"
                 : "التبديل إلى العربية"
             }
-            className="icon-btn w-auto gap-1.5 px-2.5 text-xs font-bold"
+            className="icon-btn h-9 w-9 gap-1.5 px-0 text-xs font-bold sm:h-10 sm:w-auto sm:px-2.5"
           >
             <Globe className="h-4 w-4" aria-hidden="true" />
-            <span>{content.header.switchLangLabel}</span>
+            <span className="hidden sm:inline">{content.header.switchLangLabel}</span>
           </Link>
 
           <ThemeToggle label={content.header.switchThemeLabel} />
@@ -145,7 +145,7 @@ export function Header({ content }: { content: SiteContent }) {
             }
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            className="icon-btn lg:hidden"
+            className="icon-btn h-9 w-9 sm:h-10 sm:w-10 lg:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />

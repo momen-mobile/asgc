@@ -92,7 +92,7 @@ export function Header({ content }: { content: SiteContent }) {
           />
         </Link>
 
-        <nav aria-label={content.locale === "ar" ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center gap-1 lg:flex">
+        <nav aria-label={content.locale === "ar" ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center gap-1 md:flex">
           {content.header.nav.map((item) => {
             const active = isLinkActive(pathname, item.href);
             return (
@@ -145,7 +145,7 @@ export function Header({ content }: { content: SiteContent }) {
             }
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
-            className="icon-btn h-9 w-9 sm:h-10 sm:w-10 lg:hidden"
+            className="icon-btn h-9 w-9 sm:h-10 sm:w-10 md:hidden"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -159,7 +159,7 @@ export function Header({ content }: { content: SiteContent }) {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-full max-h-[calc(100dvh-9rem)] overflow-y-auto border-t border-ink-200 bg-white px-4 pb-6 pt-3 shadow-xl lg:hidden dark:border-ink-800 dark:bg-ink-950"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-9rem)] overflow-y-auto border-t border-ink-200 bg-white px-4 pb-6 pt-3 shadow-xl md:hidden dark:border-ink-800 dark:bg-ink-950"
         >
           <nav
             aria-label={content.locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}

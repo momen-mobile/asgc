@@ -33,7 +33,7 @@ function Block({
               alt="ASGC"
               width={720}
               height={137}
-              className="block h-[24px] w-auto sm:h-7 dark:hidden"
+              className="block h-[26px] w-auto sm:h-[30px] dark:hidden"
             />
             <img
               src="/assets/asgc-wordmark-inverse.png"
@@ -41,7 +41,7 @@ function Block({
               width={720}
               height={137}
               aria-hidden="true"
-              className="hidden h-[24px] w-auto sm:h-7 dark:block"
+              className="hidden h-[26px] w-auto sm:h-[30px] dark:block"
             />
           </Link>
           <Link

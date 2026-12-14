@@ -100,7 +100,7 @@ export function Header({ content }: { content: SiteContent }) {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+                className={`rounded-lg px-2 py-2 text-sm font-semibold transition-colors lg:px-3 ${
                   active
                     ? "bg-accent-50 text-[#182E48] dark:bg-accent-950/50 dark:text-accent-300"
                     : "text-ink-600 hover:bg-ink-100 hover:text-ink-900 dark:text-ink-300 dark:hover:bg-ink-900 dark:hover:text-white"

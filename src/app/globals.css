@@ -753,3 +753,65 @@ html[data-locale="en"] .notfound-locale[data-locale-block="en"],
 html:not([data-locale="en"]) .notfound-locale[data-locale-block="ar"] {
   display: flex;
 }
+
+/* Loading state: the A mark holds still while a soft gold light sweeps across
+   it. Restrained on purpose, and the same mark as the tab and home-screen icon. */
+.brand-loader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brand-loader__mark {
+  position: relative;
+  display: inline-flex;
+  width: 4rem;
+  aspect-ratio: 737 / 443;
+}
+
+.brand-loader__base {
+  width: 100%;
+  height: 100%;
+  opacity: 0.22;
+}
+
+.brand-loader__sweep {
+  position: absolute;
+  inset: 0;
+  background-image: url("/assets/asgc-mark.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 55%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 45%, #000 55%, transparent 100%);
+  -webkit-mask-size: 260% 100%;
+  mask-size: 260% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  animation: brand-loader-sweep 1.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.brand-loader__sweep--inverse {
+  background-image: url("/assets/asgc-mark-inverse.png");
+}
+
+@keyframes brand-loader-sweep {
+  0% {
+    -webkit-mask-position: 160% 0;
+    mask-position: 160% 0;
+  }
+  100% {
+    -webkit-mask-position: -60% 0;
+    mask-position: -60% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-loader__sweep {
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .brand-loader__base {
+    opacity: 1;
+  }
+}

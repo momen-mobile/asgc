@@ -26,28 +26,28 @@ function Block({
       className="notfound-locale min-h-screen flex-col bg-white text-ink-900 dark:bg-ink-950 dark:text-ink-50"
     >
       <header className="border-b border-ink-200 dark:border-ink-800">
-        <div className="container-page flex h-16 items-center justify-between lg:h-20">
-          <Link href={homeHref} className="flex items-center py-2">
+        <div className="container-page flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 sm:h-28 sm:flex-nowrap sm:py-0 lg:h-32">
+          <Link href={homeHref} className="flex w-full items-center sm:w-auto">
             <img
-              src="/assets/asgc-wordmark.png"
+              src="/assets/asgc-lockup.png"
               alt="ASGC"
-              width={720}
-              height={137}
-              className="block h-[26px] w-auto sm:h-[30px] dark:hidden"
+              width={1600}
+              height={598}
+              className="block h-20 w-auto lg:h-[88px] dark:hidden"
             />
             <img
-              src="/assets/asgc-wordmark-inverse.png"
+              src="/assets/asgc-lockup-inverse.png"
               alt=""
-              width={720}
-              height={137}
+              width={1600}
+              height={598}
               aria-hidden="true"
-              className="hidden h-[26px] w-auto sm:h-[30px] dark:block"
+              className="hidden h-20 w-auto lg:h-[88px] dark:block"
             />
           </Link>
           <Link
             href={content.switchHref}
             hrefLang={locale === "en" ? "ar" : "en"}
-            className="text-sm font-semibold text-ink-600 transition-colors hover:text-accent-600 dark:text-ink-300 dark:hover:text-accent-400"
+            className="ms-auto text-sm font-semibold text-ink-600 transition-colors hover:text-accent-600 dark:text-ink-300 dark:hover:text-accent-400"
           >
             {content.switchLabel}
           </Link>

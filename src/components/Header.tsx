@@ -65,29 +65,28 @@ export function Header({ content }: { content: SiteContent }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur-md dark:border-ink-800/80 dark:bg-ink-950/90">
-      <div className="container-page flex h-16 items-center justify-between gap-3 lg:h-20">
+      <div className="container-page flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 sm:h-28 sm:flex-nowrap sm:py-0 lg:h-32">
         <Link prefetch={false}
           href={homeHref}
-          className="flex shrink-0 items-center rounded-lg py-2"
+          className="flex w-full shrink-0 items-center rounded-lg sm:w-auto"
         >
-          {/* Two files, one visible: the wordmark is navy on the white header and
-              white on the dark one, so each mode gets its own rendering. The
-              tagline is left to the footer and the share cards, where it has the
-              room to stay legible. */}
+          {/* The supplied lockup is one piece: mark, wordmark, gold rule and the
+              second line. Scaled as a whole and never re-typeset. Two files, one
+              visible: navy on the white header, white and gold on the dark one. */}
           <img
-            src="/assets/asgc-wordmark.png"
+            src="/assets/asgc-lockup.png"
             alt={content.brand.name}
-            width={720}
-            height={137}
-            className="block h-[26px] w-auto sm:h-[30px] dark:hidden"
+            width={1600}
+            height={598}
+            className="block h-20 w-auto lg:h-[88px] dark:hidden"
           />
           <img
-            src="/assets/asgc-wordmark-inverse.png"
+            src="/assets/asgc-lockup-inverse.png"
             alt=""
-            width={720}
-            height={137}
+            width={1600}
+            height={598}
             aria-hidden="true"
-            className="hidden h-[26px] w-auto sm:h-[30px] dark:block"
+            className="hidden h-20 w-auto lg:h-[88px] dark:block"
           />
         </Link>
 
@@ -111,7 +110,7 @@ export function Header({ content }: { content: SiteContent }) {
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="ms-auto flex items-center gap-2">
           <Link prefetch={false}
             href={contactHref}
             className="btn btn-primary btn-sm hidden xl:inline-flex"
@@ -158,7 +157,7 @@ export function Header({ content }: { content: SiteContent }) {
       {mobileOpen && (
         <div
           id="mobile-menu"
-          className="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-ink-200 bg-white px-4 pb-6 pt-3 shadow-xl lg:hidden dark:border-ink-800 dark:bg-ink-950"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-9rem)] overflow-y-auto border-t border-ink-200 bg-white px-4 pb-6 pt-3 shadow-xl lg:hidden dark:border-ink-800 dark:bg-ink-950"
         >
           <nav
             aria-label={content.locale === "ar" ? "التنقل الرئيسي" : "Main navigation"}

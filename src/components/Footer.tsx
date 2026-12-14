@@ -18,14 +18,13 @@ export function Footer({ content }: { content: SiteContent }) {
               className="inline-flex items-center rounded-lg"
             >
               {/* The footer is always dark, so it always takes the light lockup.
-                  Two lines: the third line of the full lockup is illegible at
-                  any size a footer can carry. */}
+                  The full four-element lockup, scaled as one piece. */}
               <img
-                src="/assets/asgc-logo-compact-inverse.png"
+                src="/assets/asgc-lockup-inverse.png"
                 alt={content.brand.name}
-                width={480}
-                height={143}
-                className="h-12 w-auto sm:h-16"
+                width={1600}
+                height={598}
+                className="h-20 w-auto sm:h-24"
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-400">

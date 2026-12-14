@@ -112,7 +112,7 @@ export function Header({ content }: { content: SiteContent }) {
           })}
         </nav>
 
-        <div className="ms-auto flex items-center gap-1.5 sm:gap-2">
+        <div className="header-controls ms-auto flex items-center gap-1.5 sm:gap-2">
           <Link prefetch={false}
             href={contactHref}
             className="btn btn-primary btn-sm hidden xl:inline-flex"

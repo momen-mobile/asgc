@@ -822,15 +822,24 @@ html:not([data-locale="en"]) .notfound-locale[data-locale-block="ar"] {
      desktop still gets all four elements at their full size, instead of
      jumping between two fixed steps. max-width keeps the controls on the same
      row on the narrowest phones; the height then follows the aspect ratio. */
+  /* Sized by width so the aspect ratio is always preserved: the height follows
+     from the artwork's own 2.677:1 ratio, never a fixed pair of steps. */
   .brand-lockup {
-    height: clamp(3.5rem, 3.4vw + 3.3rem, 5.5rem);
-    width: auto;
-    max-width: calc(100% - 8.75rem);
+    width: clamp(10rem, 9.37vw + 8.75rem, 14.75rem);
+    height: auto;
+    max-width: 100%;
   }
 
-  @media (min-width: 640px) {
-    .brand-lockup {
-      max-width: none;
+  /* Below 360px the lockup and three controls cannot share one row, so the
+     controls tighten rather than the header growing a second row. */
+  @media (max-width: 359px) {
+    .header-controls {
+      gap: 0.25rem;
+    }
+
+    .header-controls .icon-btn {
+      width: 2rem;
+      height: 2rem;
     }
   }
 

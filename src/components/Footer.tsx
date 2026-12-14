@@ -17,13 +17,15 @@ export function Footer({ content }: { content: SiteContent }) {
               href={content.locale === "en" ? "/en/" : "/"}
               className="inline-flex items-center rounded-lg"
             >
-              {/* The footer is always dark, so it always takes the light wordmark. */}
+              {/* The footer is always dark, so it always takes the light lockup.
+                  Two lines: the third line of the full lockup is illegible at
+                  any size a footer can carry. */}
               <img
-                src="/assets/asgc-logo-inverse.png"
+                src="/assets/asgc-logo-compact-inverse.png"
                 alt={content.brand.name}
-                width={900}
-                height={336}
-                className="h-16 w-auto"
+                width={480}
+                height={143}
+                className="h-12 w-auto sm:h-16"
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-400">

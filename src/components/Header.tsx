@@ -68,24 +68,26 @@ export function Header({ content }: { content: SiteContent }) {
       <div className="container-page flex h-16 items-center justify-between gap-3 lg:h-20">
         <Link prefetch={false}
           href={homeHref}
-          className="flex shrink-0 items-center rounded-lg py-1"
+          className="flex shrink-0 items-center rounded-lg py-2"
         >
           {/* Two files, one visible: the wordmark is navy on the white header and
-              white on the dark one, so each mode gets its own rendering. */}
+              white on the dark one, so each mode gets its own rendering. The
+              tagline is left to the footer and the share cards, where it has the
+              room to stay legible. */}
           <img
-            src="/assets/asgc-logo-compact.png"
+            src="/assets/asgc-wordmark.png"
             alt={content.brand.name}
-            width={480}
-            height={143}
-            className="block h-9 w-auto sm:h-10 lg:h-11 dark:hidden"
+            width={720}
+            height={137}
+            className="block h-[26px] w-auto sm:h-[30px] dark:hidden"
           />
           <img
-            src="/assets/asgc-logo-compact-inverse.png"
+            src="/assets/asgc-wordmark-inverse.png"
             alt=""
-            width={480}
-            height={143}
+            width={720}
+            height={137}
             aria-hidden="true"
-            className="hidden h-9 w-auto sm:h-10 lg:h-11 dark:block"
+            className="hidden h-[26px] w-auto sm:h-[30px] dark:block"
           />
         </Link>
 

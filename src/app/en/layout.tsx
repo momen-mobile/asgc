@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   title: enContent.meta.title,
   description: enContent.meta.description,
   applicationName: "ASGC",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: { title: "ASGC", capable: true },
   authors: [{ name: enContent.brand.name }],
   formatDetection: { telephone: false, address: false, email: false },
 };

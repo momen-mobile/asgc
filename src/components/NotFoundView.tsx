@@ -27,21 +27,21 @@ function Block({
     >
       <header className="border-b border-ink-200 dark:border-ink-800">
         <div className="container-page flex h-16 items-center justify-between lg:h-20">
-          <Link href={homeHref} className="flex items-center">
+          <Link href={homeHref} className="flex items-center py-2">
             <img
-              src="/assets/asgc-logo-compact.png"
+              src="/assets/asgc-wordmark.png"
               alt="ASGC"
-              width={480}
-              height={143}
-              className="block h-8 w-auto sm:h-9 dark:hidden"
+              width={720}
+              height={137}
+              className="block h-[24px] w-auto sm:h-7 dark:hidden"
             />
             <img
-              src="/assets/asgc-logo-compact-inverse.png"
+              src="/assets/asgc-wordmark-inverse.png"
               alt=""
-              width={480}
-              height={143}
+              width={720}
+              height={137}
               aria-hidden="true"
-              className="hidden h-8 w-auto sm:h-9 dark:block"
+              className="hidden h-[24px] w-auto sm:h-7 dark:block"
             />
           </Link>
           <Link

@@ -71,7 +71,7 @@ export function Header({ content }: { content: SiteContent }) {
           the nav in the middle column so it centres in the space between them
           rather than stacking up against the lockup. Grid flows with the
           writing direction, so Arabic mirrors on its own. */}
-      <div className="container-page grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 py-2.5 sm:py-3">
+      <div className="container-page grid grid-cols-[minmax(0,auto)_minmax(0,1fr)_auto] items-center gap-x-3 py-2.5 sm:py-3">
         <Link prefetch={false}
           href={homeHref}
           className="flex shrink-0 items-center rounded-lg"

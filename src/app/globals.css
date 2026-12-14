@@ -854,3 +854,103 @@ html:not([data-locale="en"]) .notfound-locale[data-locale-block="ar"] {
     width: auto;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Motion system. One set of durations and easings for the whole site: micro
+   states settle in 140ms, interface transitions in 240ms, entrances in 420ms.
+   Everything derives from the same feel, and the global prefers-reduced-motion
+   rule above neutralises all of it.
+   --------------------------------------------------------------------------- */
+:root {
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer components {
+  .page-enter {
+    animation: page-enter var(--dur-3) var(--ease-out) both;
+  }
+
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .btn {
+    transition:
+      background-color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out),
+      color var(--dur-1) var(--ease-out),
+      box-shadow var(--dur-2) var(--ease-out),
+      transform var(--dur-1) var(--ease-out);
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0) scale(0.995);
+  }
+
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.55;
+    transform: none;
+    box-shadow: none;
+  }
+
+  .icon-btn {
+    transition:
+      background-color var(--dur-1) var(--ease-out),
+      border-color var(--dur-1) var(--ease-out),
+      color var(--dur-1) var(--ease-out),
+      transform var(--dur-1) var(--ease-out);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.96);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Custom cursor set, drawn from the logo: a fine navy crosshair with a gold
+   centre for the page, the same crosshair ringed in gold over anything
+   clickable. Desktop pointing devices only, with the system cursor as the
+   fallback if the image never loads, and text cursors kept on inputs.
+   --------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  html {
+    cursor: url("/assets/cursor-pointer.svg") 13 13, default;
+  }
+
+  a[href],
+  button,
+  [role="button"],
+  summary,
+  .btn,
+  .icon-btn {
+    cursor: url("/assets/cursor-link.svg") 13 13, pointer;
+  }
+
+  button:disabled,
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]),
+  textarea,
+  select {
+    cursor: text;
+  }
+}

@@ -66,8 +66,8 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
     <div
       ref={ref}
       style={{ transitionDelay: `${cappedDelay}ms` }}
-      className={`transition-[opacity,transform] duration-300 ease-out ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-2 opacity-0"
+      className={`transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
       } ${className}`}
     >
       {children}

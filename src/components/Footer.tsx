@@ -27,7 +27,7 @@ export function Footer({ content }: { content: SiteContent }) {
                 className="brand-lockup-footer"
               />
             </Link>
-            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-400">
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-ink-500">
               {content.footer.description}
             </p>
           </div>
@@ -156,7 +156,7 @@ export function Footer({ content }: { content: SiteContent }) {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-ink-800 pt-6 text-xs text-ink-400 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-ink-800 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center">
           <p>{content.footer.copyright}</p>
           <div className="flex flex-wrap items-center gap-5">
             {content.footer.legalLinks.map((link) => (

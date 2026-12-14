@@ -4,6 +4,7 @@ import type { Locale } from "@/types/site";
 import { ThemeProvider } from "./ThemeProvider";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
+import { PageTransition } from "./PageTransition";
 import { ContactBand } from "./ContactBand";
 import { themeInitScript } from "@/lib/theme";
 
@@ -53,7 +54,7 @@ export function LocaleLayout({
           </a>
           <Header content={content} />
           <main id="main-content" className="flex-1">
-            {children}
+            <PageTransition>{children}</PageTransition>
           </main>
           <ContactBand content={content} />
           <Footer content={content} />

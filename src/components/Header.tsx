@@ -67,7 +67,11 @@ export function Header({ content }: { content: SiteContent }) {
   // away with the page instead of eating the viewport.
   return (
     <header className="relative z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur-md sm:sticky sm:top-0 dark:border-ink-800/80 dark:bg-ink-950/90">
-      <div className="container-page flex items-center justify-between gap-x-3 py-2.5 sm:py-3">
+      {/* Three columns: brand at the start edge, controls at the end edge, and
+          the nav in the middle column so it centres in the space between them
+          rather than stacking up against the lockup. Grid flows with the
+          writing direction, so Arabic mirrors on its own. */}
+      <div className="container-page grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 py-2.5 sm:py-3">
         <Link prefetch={false}
           href={homeHref}
           className="flex shrink-0 items-center rounded-lg"
@@ -92,7 +96,7 @@ export function Header({ content }: { content: SiteContent }) {
           />
         </Link>
 
-        <nav aria-label={content.locale === "ar" ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center gap-1 md:flex">
+        <nav aria-label={content.locale === "ar" ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center justify-center gap-1 md:flex">
           {content.header.nav.map((item) => {
             const active = isLinkActive(pathname, item.href);
             return (
@@ -112,7 +116,7 @@ export function Header({ content }: { content: SiteContent }) {
           })}
         </nav>
 
-        <div className="header-controls ms-auto flex items-center gap-1.5 sm:gap-2">
+        <div className="header-controls flex items-center justify-self-end gap-1.5 sm:gap-2">
           <Link prefetch={false}
             href={contactHref}
             className="btn btn-primary btn-sm hidden xl:inline-flex"

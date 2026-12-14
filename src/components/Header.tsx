@@ -71,7 +71,7 @@ export function Header({ content }: { content: SiteContent }) {
           the nav in the middle column so it centres in the space between them
           rather than stacking up against the lockup. Grid flows with the
           writing direction, so Arabic mirrors on its own. */}
-      <div className="container-page grid grid-cols-[minmax(0,auto)_minmax(0,1fr)_auto] items-center gap-x-3 py-2.5 sm:py-3">
+      <div className="container-page grid grid-cols-[minmax(0,auto)_minmax(0,1fr)_auto] items-center gap-x-3 py-2.5 sm:py-3 lg:grid-cols-[1fr_auto_1fr]">
         <Link prefetch={false}
           href={homeHref}
           className="flex shrink-0 items-center rounded-lg"
@@ -96,7 +96,7 @@ export function Header({ content }: { content: SiteContent }) {
           />
         </Link>
 
-        <nav aria-label={content.locale === "ar" ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center justify-center gap-1 md:flex">
+        <nav aria-label={content.locale === "ar" ? "التنقل الرئيسي" : "Main navigation"} className="hidden items-center justify-center gap-1 md:flex lg:justify-self-center">
           {content.header.nav.map((item) => {
             const active = isLinkActive(pathname, item.href);
             return (

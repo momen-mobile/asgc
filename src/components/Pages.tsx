@@ -444,7 +444,7 @@ export function ContactPageView({ locale }: { locale: Locale }) {
               <div className="lg:mt-auto lg:rounded-2xl lg:border lg:border-ink-200 lg:bg-ink-50 lg:p-6 xl:p-7 dark:lg:border-ink-800 dark:lg:bg-ink-900/40">
                 <div className="mt-5 flex flex-col gap-3 sm:flex-row lg:flex-col">
                 {details.phone && (
-                  <a href={telHref} className="btn btn-primary btn-lg flex-1 justify-between">
+                  <a href={telHref} className="btn btn-outline btn-lg flex-1 justify-between">
                     <span className="inline-flex items-center gap-2">
                       <Phone className="h-4 w-4" aria-hidden="true" />
                       <span>{contact.callLabel}</span>

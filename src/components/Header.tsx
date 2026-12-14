@@ -63,8 +63,10 @@ export function Header({ content }: { content: SiteContent }) {
     };
   }, [mobileOpen]);
 
+  // Sticky from tablet up. On a phone the bar is two rows tall, so it scrolls
+  // away with the page instead of eating the viewport.
   return (
-    <header className="sticky top-0 z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur-md dark:border-ink-800/80 dark:bg-ink-950/90">
+    <header className="relative z-50 border-b border-ink-200/80 bg-white/90 backdrop-blur-md sm:sticky sm:top-0 dark:border-ink-800/80 dark:bg-ink-950/90">
       <div className="container-page flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 sm:h-28 sm:flex-nowrap sm:py-0 lg:h-32">
         <Link prefetch={false}
           href={homeHref}

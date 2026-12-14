@@ -833,6 +833,12 @@ html:not([data-locale="en"]) .notfound-locale[data-locale-block="ar"] {
   /* Below 360px the lockup and three controls cannot share one row, so the
      controls tighten rather than the header growing a second row. */
   @media (max-width: 359px) {
+    /* 320px screens: three controls plus the full lockup do not fit on one
+       row at the fluid size, so both tighten instead of the header growing. */
+    .brand-lockup {
+      width: 8.75rem;
+    }
+
     .header-controls {
       gap: 0.25rem;
     }

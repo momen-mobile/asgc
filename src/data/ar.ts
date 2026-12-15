@@ -481,14 +481,14 @@ export const arContent: SiteContent = {
     copiedLabel: "تم نسخ الرابط",
     shareTitle: "ASGC — بروفايل الشركة",
     shareText: "بروفايل شركة ASGC: هندسة | مقاولات | توريدات.",
-    fileMeta: "13 صفحة · PDF",
+    fileMeta: "17 صفحة · PDF",
     pageLabel: "صفحة",
     pages: Array.from(
-      { length: 13 },
+      { length: 17 },
       (_, i) => `/assets/profile/page-${String(i + 1).padStart(2, "0")}.jpg`
     ),
-    webFile: "/assets/asgc-company-profile-2026.pdf",
-    downloadFile: "/assets/asgc-company-profile-2026.pdf",
+    webFile: "/assets/asgc-company-profile-2026-v2.pdf",
+    downloadFile: "/assets/asgc-company-profile-2026-v2.pdf",
     fileName: "ASGC-Company-Profile.pdf",
   },
   projects: {

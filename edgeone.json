@@ -312,12 +312,17 @@
     },
     {
       "source": "/assets/asgc-company-profile.pdf",
-      "destination": "/assets/asgc-company-profile-2026.pdf",
+      "destination": "/assets/asgc-company-profile-2026-v2.pdf",
       "statusCode": 301
     },
     {
       "source": "/assets/asgc-company-profile-web.pdf",
-      "destination": "/assets/asgc-company-profile-2026.pdf",
+      "destination": "/assets/asgc-company-profile-2026-v2.pdf",
+      "statusCode": 301
+    },
+    {
+      "source": "/assets/asgc-company-profile-2026.pdf",
+      "destination": "/assets/asgc-company-profile-2026-v2.pdf",
       "statusCode": 301
     },
     {

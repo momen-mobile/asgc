@@ -397,7 +397,7 @@ export function ProfilePageView({ locale }: { locale: Locale }) {
                     src={src}
                     alt={`${profile.title} — ${profile.pageLabel} ${index + 1}`}
                     width={1684}
-                    height={1191}
+                    height={1201}
                     sizes="(min-width: 1024px) 960px, 100vw"
                     loading={index < 2 ? "eager" : "lazy"}
                     className="block h-auto w-full bg-white"

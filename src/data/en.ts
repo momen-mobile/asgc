@@ -481,14 +481,14 @@ export const enContent: SiteContent = {
     copiedLabel: "Link copied",
     shareTitle: "ASGC — Company Profile",
     shareText: "ASGC company profile: engineering, contracting and supplies.",
-    fileMeta: "13 pages · PDF",
+    fileMeta: "17 pages · PDF",
     pageLabel: "Page",
     pages: Array.from(
-      { length: 13 },
+      { length: 17 },
       (_, i) => `/assets/profile/page-${String(i + 1).padStart(2, "0")}.jpg`
     ),
-    webFile: "/assets/asgc-company-profile-2026.pdf",
-    downloadFile: "/assets/asgc-company-profile-2026.pdf",
+    webFile: "/assets/asgc-company-profile-2026-v2.pdf",
+    downloadFile: "/assets/asgc-company-profile-2026-v2.pdf",
     fileName: "ASGC-Company-Profile.pdf",
   },
   projects: {

@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { CheckCircle2, Mail, MessageCircle, Phone, Send } from "lucide-react";
+import { telHref } from "@/data/site";
 import type { ContactFormContent } from "@/types/site";
 
 type Field = "name" | "phone" | "message";
@@ -18,14 +19,14 @@ type Field = "name" | "phone" | "message";
 export function ContactForm({
   content,
   email,
-  phone,
+  phones,
   whatsapp,
   callLabel,
   whatsappLabel,
 }: {
   content: ContactFormContent;
   email: string;
-  phone: string;
+  phones: string[];
   whatsapp: string;
   callLabel: string;
   whatsappLabel: string;
@@ -113,15 +114,15 @@ export function ContactForm({
             {content.orReach}
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
-            {phone && (
-              <a
-                href={`tel:${phone.replace(/\s+/g, "")}`}
-                className="btn btn-outline btn-sm"
-              >
+            {phones.map((phone) => (
+              <a key={phone} href={telHref(phone)} className="btn btn-outline btn-sm">
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>{callLabel}</span>
+                <bdi dir="ltr" className="text-xs font-semibold opacity-80">
+                  {phone}
+                </bdi>
               </a>
-            )}
+            ))}
             {whatsapp && (
               <a
                 href={`https://wa.me/${whatsapp}`}

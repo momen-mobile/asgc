@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { contactEmailHref, site } from "@/data/site";
+import { contactEmailHref, site, telHref } from "@/data/site";
 import type { SiteContent } from "@/types/site";
 
 export function Footer({ content }: { content: SiteContent }) {
@@ -87,17 +87,17 @@ export function Footer({ content }: { content: SiteContent }) {
                   </span>
                 </a>
               </li>
-              {contact.phone && (
-                <li>
+              {contact.phones.map((phone) => (
+                <li key={phone}>
                   <a
-                    href={`tel:${contact.phone.replace(/\s+/g, "")}`}
+                    href={telHref(phone)}
                     className="inline-flex items-start gap-2.5 text-ink-200 transition-colors hover:text-accent-400"
                   >
                     <Phone className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <bdi dir="ltr">{contact.phone}</bdi>
+                    <bdi dir="ltr">{phone}</bdi>
                   </a>
                 </li>
-              )}
+              ))}
               {contact.whatsapp && (
                 <li>
                   <a

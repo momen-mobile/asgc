@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, MessageCircle, Phone } from "lucide-react";
-import { contactEmailHref, site } from "@/data/site";
+import { contactEmailHref, site, telHref } from "@/data/site";
 import { DirectionalArrow } from "./ui";
 import type { SiteContent } from "@/types/site";
 
@@ -48,15 +48,15 @@ export function ContactBand({ content }: { content: SiteContent }) {
             </div>
 
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              {details.phone && (
-                <a
-                  href={`tel:${details.phone.replace(/\s+/g, "")}`}
-                  className="btn btn-on-dark"
-                >
+              {details.phones.map((phone) => (
+                <a key={phone} href={telHref(phone)} className="btn btn-on-dark">
                   <Phone className="h-4 w-4" aria-hidden="true" />
                   <span>{content.contact.callLabel}</span>
+                  <bdi dir="ltr" className="text-xs font-semibold opacity-80">
+                    {phone}
+                  </bdi>
                 </a>
-              )}
+              ))}
               {details.whatsapp && (
                 <a
                   href={`https://wa.me/${details.whatsapp}`}

@@ -12,7 +12,8 @@
 
 export interface ContactDetails {
   email: string;
-  phone: string;
+  /** International format, in the order they should be shown. First one is the primary. */
+  phones: string[];
   whatsapp: string;
   address: string;
 }
@@ -30,8 +31,11 @@ export const site: { url: string; contact: ContactDetails; links: ExternalLinks 
   contact: {
     /** Company inbox. */
     email: "Mazenfarag120@gmail.com",
-    /** International format. Empty = not shown. */
-    phone: "+201104825035",
+    /**
+     * International format, in the order they should be shown. First one is the
+     * primary number; every entry gets its own tel: link.
+     */
+    phones: ["+201104825035", "+201036141712"],
     /** Digits only, no plus sign. Empty = not shown. */
     whatsapp: "201104825035",
     /** Street, city, country on one line. Empty = not shown. */
@@ -49,3 +53,6 @@ export const site: { url: string; contact: ContactDetails; links: ExternalLinks 
 };
 
 export const contactEmailHref = `mailto:${site.contact.email}`;
+
+/** A phone number as a dialable tel: link. Keeps the plus, drops spaces and dashes. */
+export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;

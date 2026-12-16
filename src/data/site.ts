@@ -29,8 +29,8 @@ export const site: { url: string; contact: ContactDetails; links: ExternalLinks 
   /** Canonical origin of the live site, no trailing slash. */
   url: "https://asgc.edgeone.dev",
   contact: {
-    /** Company inbox. */
-    email: "Mazenfarag120@gmail.com",
+    /** Company inbox on the company domain. */
+    email: "info@asgc-construction.com",
     /**
      * International format, in the order they should be shown. First one is the
      * primary number; every entry gets its own tel: link.

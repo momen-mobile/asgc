@@ -12,9 +12,14 @@
 
 export interface ContactDetails {
   email: string;
-  /** International format, in the order they should be shown. First one is the primary. */
+  /** Numbers to call, international format, in the order they should be shown. */
   phones: string[];
-  whatsapp: string;
+  /**
+   * WhatsApp numbers: digits only, country code first, no plus sign. Each one
+   * gets its own wa.me link and is shown as its own line, so a visitor can tell
+   * the two WhatsApp lines from the number to call.
+   */
+  whatsappNumbers: string[];
   address: string;
 }
 
@@ -35,9 +40,9 @@ export const site: { url: string; contact: ContactDetails; links: ExternalLinks 
      * International format, in the order they should be shown. First one is the
      * primary number; every entry gets its own tel: link.
      */
-    phones: ["+201104825035", "+201036141712"],
-    /** Digits only, no plus sign. Empty = not shown. */
-    whatsapp: "201104825035",
+    phones: ["+201036141712"],
+    /** Digits only, no plus sign. Empty list = not shown. */
+    whatsappNumbers: ["201095322395", "201104825035"],
     /** Street, city, country on one line. Empty = not shown. */
     address: "",
   },
@@ -56,3 +61,9 @@ export const contactEmailHref = `mailto:${site.contact.email}`;
 
 /** A phone number as a dialable tel: link. Keeps the plus, drops spaces and dashes. */
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
+
+/** A WhatsApp number as a wa.me link: digits only, so the tap lands in the app. */
+export const waHref = (number: string) => `https://wa.me/${number.replace(/\D/g, "")}`;
+
+/** The same number as it is shown to a visitor: international form, one plus sign. */
+export const waDisplay = (number: string) => `+${number.replace(/\D/g, "")}`;

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { ExternalLink, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { contactEmailHref, site, telHref } from "@/data/site";
+import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
+import { WhatsAppGlyph } from "./WhatsAppGlyph";
+import { contactEmailHref, site, telHref, waDisplay, waHref } from "@/data/site";
 import type { SiteContent } from "@/types/site";
 
 export function Footer({ content }: { content: SiteContent }) {
@@ -98,19 +99,22 @@ export function Footer({ content }: { content: SiteContent }) {
                   </a>
                 </li>
               ))}
-              {contact.whatsapp && (
-                <li>
+              {contact.whatsappNumbers.map((number) => (
+                <li key={number}>
                   <a
-                    href={`https://wa.me/${contact.whatsapp}`}
+                    href={waHref(number)}
                     target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-start gap-2.5 text-ink-200 transition-colors hover:text-accent-400"
+                    rel="noreferrer noopener"
+                    className="inline-flex items-start gap-2.5 text-ink-200 transition-colors hover:text-[#25D366]"
                   >
-                    <MessageCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span>{content.contact.whatsappLabel}</span>
+                    <WhatsAppGlyph className="mt-0.5 h-4 w-4" />
+                    <span className="inline-flex items-baseline gap-2">
+                      <span>{content.contact.whatsappLabel}</span>
+                      <bdi dir="ltr" className="text-ink-300">{waDisplay(number)}</bdi>
+                    </span>
                   </a>
                 </li>
-              )}
+              ))}
               {contact.address && (
                 <li className="flex items-start gap-2.5 text-ink-300">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

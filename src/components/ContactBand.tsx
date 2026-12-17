@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Mail, MessageCircle, Phone } from "lucide-react";
-import { contactEmailHref, site, telHref } from "@/data/site";
+import { Mail, Phone } from "lucide-react";
+import { WhatsAppGlyph } from "./WhatsAppGlyph";
+import { contactEmailHref, site, telHref, waDisplay, waHref } from "@/data/site";
 import { DirectionalArrow } from "./ui";
 import type { SiteContent } from "@/types/site";
 
@@ -57,17 +58,21 @@ export function ContactBand({ content }: { content: SiteContent }) {
                   </bdi>
                 </a>
               ))}
-              {details.whatsapp && (
+              {details.whatsappNumbers.map((number) => (
                 <a
-                  href={`https://wa.me/${details.whatsapp}`}
+                  key={number}
+                  href={waHref(number)}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noreferrer noopener"
                   className="btn btn-on-dark"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                  <WhatsAppGlyph className="h-5 w-5" />
                   <span>{content.contact.whatsappLabel}</span>
+                  <bdi dir="ltr" className="text-xs font-semibold opacity-80">
+                    {waDisplay(number)}
+                  </bdi>
                 </a>
-              )}
+              ))}
               <Link href={`${basePath}/contact/`} className="btn btn-accent">
                 <span>{content.contact.band.cta}</span>
                 <DirectionalArrow dir={content.dir} />

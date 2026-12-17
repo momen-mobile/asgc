@@ -1,8 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { CheckCircle2, Mail, MessageCircle, Phone, Send } from "lucide-react";
-import { telHref } from "@/data/site";
+import { CheckCircle2, Mail, Phone, Send } from "lucide-react";
+import { telHref, waDisplay, waHref } from "@/data/site";
+import { WhatsAppGlyph } from "./WhatsAppGlyph";
 import type { ContactFormContent } from "@/types/site";
 
 type Field = "name" | "phone" | "message";
@@ -20,14 +21,14 @@ export function ContactForm({
   content,
   email,
   phones,
-  whatsapp,
+  whatsappNumbers,
   callLabel,
   whatsappLabel,
 }: {
   content: ContactFormContent;
   email: string;
   phones: string[];
-  whatsapp: string;
+  whatsappNumbers: string[];
   callLabel: string;
   whatsappLabel: string;
 }) {
@@ -123,17 +124,21 @@ export function ContactForm({
                 </bdi>
               </a>
             ))}
-            {whatsapp && (
+            {whatsappNumbers.map((number) => (
               <a
-                href={`https://wa.me/${whatsapp}`}
+                key={number}
+                href={waHref(number)}
                 target="_blank"
-                rel="noreferrer"
+                rel="noreferrer noopener"
                 className="btn btn-outline btn-sm"
               >
-                <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                <WhatsAppGlyph className="h-5 w-5" />
                 <span>{whatsappLabel}</span>
+                <bdi dir="ltr" className="text-xs font-semibold opacity-80">
+                  {waDisplay(number)}
+                </bdi>
               </a>
-            )}
+            ))}
           </div>
         </div>
 

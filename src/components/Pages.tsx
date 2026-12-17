@@ -7,12 +7,12 @@ import {
   ExternalLink,
   Mail,
   MapPin,
-  MessageCircle,
   Phone,
   ShieldCheck,
 } from "lucide-react";
 import { getSiteContent } from "@/data";
-import { contactEmailHref, site, telHref } from "@/data/site";
+import { contactEmailHref, site, telHref, waDisplay, waHref } from "@/data/site";
+import { WhatsAppGlyph } from "./WhatsAppGlyph";
 import type { Locale } from "@/types/site";
 import {
   AboutMethodologySection,
@@ -457,22 +457,23 @@ export function ContactPageView({ locale }: { locale: Locale }) {
                     </bdi>
                   </a>
                 ))}
-                {details.whatsapp && (
+                {details.whatsappNumbers.map((number) => (
                   <a
-                    href={`https://wa.me/${details.whatsapp}`}
+                    key={number}
+                    href={waHref(number)}
                     target="_blank"
-                    rel="noreferrer"
-                    className="btn btn-accent btn-lg flex-1 justify-between"
+                    rel="noreferrer noopener"
+                    className="btn btn-outline btn-lg flex-1 justify-between"
                   >
                     <span className="inline-flex items-center gap-2">
-                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <WhatsAppGlyph className="h-5 w-5" />
                       <span>{contact.whatsappLabel}</span>
                     </span>
                     <bdi dir="ltr" className="text-xs font-semibold opacity-80">
-                      {details.phones[0]}
+                      {waDisplay(number)}
                     </bdi>
                   </a>
-                )}
+                ))}
               </div>
 
               <dl className="mt-6 space-y-4 border-t border-ink-200 pt-6 text-sm dark:border-ink-800">
@@ -516,7 +517,7 @@ export function ContactPageView({ locale }: { locale: Locale }) {
                   content={contact.form}
                   email={details.email}
                   phones={details.phones}
-                  whatsapp={details.whatsapp}
+                  whatsappNumbers={details.whatsappNumbers}
                   callLabel={contact.callLabel}
                   whatsappLabel={contact.whatsappLabel}
                 />

@@ -33,7 +33,7 @@ export const enContent: SiteContent = {
     projects: {
       title: "Our work | ASGC",
       description:
-        "Site photographs from ASGC's work, grouped by trade: switchgear and control panels, mechanical and power works, drainage, landscaping and low current.",
+        "Site photographs from ASGC's work, grouped by trade: switchgear and control panels, mechanical and power works, drainage, chlorine pipeline rerouting, landscaping and low current.",
     },
     profile: {
       title: "Company profile | ASGC",
@@ -495,12 +495,12 @@ export const enContent: SiteContent = {
     eyebrow: "Projects",
     title: "Our projects",
     subtitle:
-      "Photographs from ASGC sites, grouped by discipline: switchgear and distribution, control panels, mechanical and power generation, drainage, landscaping and low-current systems.",
+      "Photographs from ASGC sites, grouped by discipline: switchgear and distribution, control panels, mechanical and power generation, drainage, chlorine pipeline rerouting, landscaping and low-current systems.",
     pageHeading: {
       eyebrow: "Work packages",
       title: "Our work in the field",
       subtitle:
-        "Six work packages, each with its full set of site photographs. Open one to see every frame.",
+        "Seven work packages, each with its full set of site photographs. Open one to see every frame.",
     },
     viewAllLabel: "All projects",
     viewProjectLabel: "View project",

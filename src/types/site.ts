@@ -150,7 +150,7 @@ export interface ProjectItem {
   image?: string;
   imageAlt?: string;
   gallery?: ProjectMedia[];
-  video?: {
+  videos?: {
     src: string;
     poster: string;
     /** Rendered size of the file, so the slot keeps its ratio before it loads. */
@@ -165,7 +165,7 @@ export interface ProjectItem {
     /** Short label for the badge on the package card. */
     chipLabel: string;
     facts: { label: string; value: string }[];
-  };
+  }[];
 }
 
 export interface ProjectsSectionContent {

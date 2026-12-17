@@ -42,6 +42,54 @@ export const imageWidths: Record<string, number[]> = {
     800,
     1440
   ],
+  "/assets/projects/chlorine-pipeline-rerouting/01.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/02.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/03.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/04.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/05.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/06.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/07.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/08.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/09.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/10.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/11.jpg": [
+    480,
+    800
+  ],
+  "/assets/projects/chlorine-pipeline-rerouting/12.jpg": [
+    480,
+    800
+  ],
   "/assets/projects/control-automation/01.jpg": [
     480,
     800
@@ -71,18 +119,6 @@ export const imageWidths: Record<string, number[]> = {
     800
   ],
   "/assets/projects/control-automation/08.jpg": [
-    480,
-    800
-  ],
-  "/assets/projects/control-automation/09.jpg": [
-    480,
-    800
-  ],
-  "/assets/projects/control-automation/10.jpg": [
-    480,
-    800
-  ],
-  "/assets/projects/control-automation/11.jpg": [
     480,
     800
   ],
@@ -194,18 +230,6 @@ export const imageWidths: Record<string, number[]> = {
     480,
     800
   ],
-  "/assets/projects/electrical-switchgear/13.jpg": [
-    480,
-    800
-  ],
-  "/assets/projects/electrical-switchgear/14.jpg": [
-    480,
-    800
-  ],
-  "/assets/projects/electrical-switchgear/15.jpg": [
-    480,
-    800
-  ],
   "/assets/projects/landscaping/01.jpg": [
     480,
     800
@@ -223,7 +247,8 @@ export const imageWidths: Record<string, number[]> = {
     800
   ],
   "/assets/projects/landscaping/05.jpg": [
-    480
+    480,
+    800
   ],
   "/assets/projects/landscaping/06.jpg": [
     480,
@@ -238,23 +263,18 @@ export const imageWidths: Record<string, number[]> = {
     800
   ],
   "/assets/projects/landscaping/09.jpg": [
-    480,
-    800
+    480
   ],
   "/assets/projects/landscaping/10.jpg": [
     480,
     800
   ],
   "/assets/projects/landscaping/11.jpg": [
-    480
+    480,
+    800
   ],
   "/assets/projects/landscaping/12.jpg": [
-    480,
-    800
-  ],
-  "/assets/projects/landscaping/13.jpg": [
-    480,
-    800
+    480
   ],
   "/assets/projects/low-current-ict/01.jpg": [
     480,
@@ -285,23 +305,24 @@ export const imageWidths: Record<string, number[]> = {
     800
   ],
   "/assets/projects/mechanical-power/04.jpg": [
-    480,
-    800
+    480
   ],
   "/assets/projects/mechanical-power/05.jpg": [
-    480,
-    800
+    480
   ],
   "/assets/projects/mechanical-power/06.jpg": [
-    480,
-    800
+    480
   ],
   "/assets/projects/mechanical-power/07.jpg": [
+    480
+  ],
+  "/assets/projects/mechanical-power/08.jpg": [
     480,
     800
   ],
-  "/assets/projects/mechanical-power/08.jpg": [
-    480
+  "/assets/projects/mechanical-power/09.jpg": [
+    480,
+    800
   ],
   "/assets/service-contracting.jpg": [
     480,

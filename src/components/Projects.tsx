@@ -49,10 +49,10 @@ export function ProjectsIndexPageView({ locale }: { locale: Locale }) {
                     <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-[#182E48] dark:bg-ink-950/90 dark:text-accent-300">
                       {project.category}
                     </span>
-                    {project.video && (
+                    {project.videos?.[0] && (
                       <span className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink-950/85 px-2.5 py-1 text-xs font-bold text-white">
                         <Play className="h-3 w-3" fill="currentColor" aria-hidden="true" />
-                        <span>{project.video.chipLabel}</span>
+                        <span>{project.videos[0].chipLabel}</span>
                       </span>
                     )}
                   </div>
@@ -137,7 +137,9 @@ export function ProjectDetailPageView({
 
       <section className="section-tight bg-white dark:bg-ink-950">
         <div className="container-page">
-          {project.video && <ProjectVideo video={project.video} />}
+          {project.videos?.map((video) => (
+            <ProjectVideo key={video.src} video={video} />
+          ))}
 
           <ProjectGallery
             photos={photos}

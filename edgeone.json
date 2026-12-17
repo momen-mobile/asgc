@@ -166,6 +166,11 @@
       "statusCode": 301
     },
     {
+      "source": "/projects/chlorine-pipeline-rerouting",
+      "destination": "/projects/chlorine-pipeline-rerouting/",
+      "statusCode": 301
+    },
+    {
       "source": "/en",
       "destination": "/en/",
       "statusCode": 301
@@ -258,6 +263,11 @@
     {
       "source": "/en/projects/low-current-ict",
       "destination": "/en/projects/low-current-ict/",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/projects/chlorine-pipeline-rerouting",
+      "destination": "/en/projects/chlorine-pipeline-rerouting/",
       "statusCode": 301
     },
     {

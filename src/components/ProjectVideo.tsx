@@ -4,7 +4,7 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { Play } from "lucide-react";
 import type { ProjectItem } from "@/types/site";
 
-type VideoContent = NonNullable<ProjectItem["video"]>;
+type VideoContent = NonNullable<ProjectItem["videos"]>[number];
 
 /**
  * Poster-first video slot.

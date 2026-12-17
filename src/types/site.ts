@@ -282,12 +282,15 @@ export interface ContactFormContent {
   namePlaceholder: string;
   phoneLabel: string;
   phonePlaceholder: string;
+  emailLabel: string;
+  emailOptional: string;
+  emailPlaceholder: string;
   messageLabel: string;
   messagePlaceholder: string;
   submit: string;
   note: string;
   requiredNote: string;
-  errors: { name: string; phone: string; message: string };
+  errors: { name: string; phone: string; email: string; message: string };
   sending: string;
   sentTitle: string;
   sentText: string;
@@ -303,6 +306,7 @@ export interface ContactFormContent {
   mailGreeting: string;
   mailName: string;
   mailPhone: string;
+  mailEmail: string;
   mailMessage: string;
 }
 

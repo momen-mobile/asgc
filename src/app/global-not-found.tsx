@@ -54,6 +54,9 @@ export default function GlobalNotFound() {
     root.lang = isEnglish ? "en" : "ar";
     root.dir = isEnglish ? "ltr" : "rtl";
     root.setAttribute("data-locale", isEnglish ? "en" : "ar");
+    document.title = isEnglish
+      ? "Page not found | ASGC"
+      : "الصفحة غير موجودة | ASGC";
 
     var stored = localStorage.getItem("asgc-theme");
     var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
@@ -68,7 +71,14 @@ export default function GlobalNotFound() {
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body className="bg-white text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-50">
-        <NotFoundView ar={arContent.notFound} en={enContent.notFound} />
+        <NotFoundView
+          ar={arContent.notFound}
+          en={enContent.notFound}
+          arNav={arContent.header.nav}
+          enNav={enContent.header.nav}
+          arContactLabel={arContent.contact.navLabel}
+          enContactLabel={enContent.contact.navLabel}
+        />
       </body>
     </html>
   );

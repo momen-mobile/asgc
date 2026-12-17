@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Home } from "lucide-react";
-import type { NotFoundContent } from "@/types/site";
+import type { NavItem, NotFoundContent } from "@/types/site";
 
 /**
  * Branded 404. The static export ships one 404.html for every unknown path, so
@@ -11,13 +11,18 @@ import type { NotFoundContent } from "@/types/site";
 function Block({
   content,
   locale,
+  nav,
+  contactLabel,
 }: {
   content: NotFoundContent;
   locale: "ar" | "en";
+  nav: NavItem[];
+  contactLabel: string;
 }) {
   const dir = locale === "en" ? "ltr" : "rtl";
   const Arrow = dir === "rtl" ? ArrowLeft : ArrowRight;
   const homeHref = locale === "en" ? "/en/" : "/";
+  const contactHref = locale === "en" ? "/en/contact/" : "/contact/";
 
   return (
     <div
@@ -26,7 +31,7 @@ function Block({
       className="notfound-locale min-h-screen flex-col bg-white text-ink-900 dark:bg-ink-950 dark:text-ink-50"
     >
       <header className="border-b border-ink-200 dark:border-ink-800">
-        <div className="container-page flex items-center justify-between gap-x-3 py-2.5 sm:py-3">
+        <div className="container-page flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 sm:py-3">
           <Link href={homeHref} className="flex shrink-0 items-center">
             <img
               src="/assets/asgc-lockup.png"
@@ -44,13 +49,38 @@ function Block({
               className="brand-lockup hidden dark:block"
             />
           </Link>
-          <Link
-            href={content.switchHref}
-            hrefLang={locale === "en" ? "ar" : "en"}
-            className="ms-auto text-sm font-semibold text-ink-600 transition-colors hover:text-accent-600 dark:text-ink-300 dark:hover:text-accent-400"
+          {/* Same five destinations as every other page, so a visitor who
+              mistyped a URL still sees the site, not a dead end. */}
+          <nav
+            aria-label={content.title}
+            className="order-last w-full lg:order-none lg:ms-4 lg:w-auto"
           >
-            {content.switchLabel}
-          </Link>
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold">
+              {nav.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="text-ink-600 transition-colors hover:text-accent-600 dark:text-ink-300 dark:hover:text-accent-400"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div className="ms-auto flex items-center gap-x-3">
+            <Link href={contactHref} className="btn btn-primary btn-sm hidden sm:inline-flex">
+              <span>{contactLabel}</span>
+              <Arrow className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href={content.switchHref}
+              hrefLang={locale === "en" ? "ar" : "en"}
+              className="text-sm font-semibold text-ink-600 transition-colors hover:text-accent-600 dark:text-ink-300 dark:hover:text-accent-400"
+            >
+              {content.switchLabel}
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -107,14 +137,32 @@ function Block({
 export function NotFoundView({
   ar,
   en,
+  arNav,
+  enNav,
+  arContactLabel,
+  enContactLabel,
 }: {
   ar: NotFoundContent;
   en: NotFoundContent;
+  arNav: NavItem[];
+  enNav: NavItem[];
+  arContactLabel: string;
+  enContactLabel: string;
 }) {
   return (
     <>
-      <Block content={ar} locale="ar" />
-      <Block content={en} locale="en" />
+      <Block
+        content={ar}
+        locale="ar"
+        nav={arNav}
+        contactLabel={arContactLabel}
+      />
+      <Block
+        content={en}
+        locale="en"
+        nav={enNav}
+        contactLabel={enContactLabel}
+      />
     </>
   );
 }

@@ -28,13 +28,18 @@ export function HeroSection({ content }: { content: SiteContent }) {
       <div className="container-page relative py-14 sm:py-20 lg:py-28">
         <div className="max-w-3xl">
           <span className="inline-flex items-center gap-2 rounded-full border border-accent-400/30 bg-ink-900/70 px-3.5 py-1.5 text-xs font-semibold text-accent-300 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent-400" aria-hidden="true" />
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-accent-400"
+              aria-hidden="true"
+            />
             <span>{hero.badge}</span>
           </span>
 
           <h1 className="display-1 mt-5 text-white">
             {hero.title}
-            <span className="mt-2 block text-accent-400">{hero.titleHighlight}</span>
+            <span className="mt-2 block text-accent-400">
+              {hero.titleHighlight}
+            </span>
           </h1>
 
           <p className="lede mt-5 max-w-2xl text-ink-200">{hero.subtitle}</p>
@@ -55,7 +60,10 @@ export function HeroSection({ content }: { content: SiteContent }) {
 
         <ul className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:mt-16 sm:grid-cols-4">
           {hero.statsStrip.map((stat) => (
-            <li key={stat.label} className="bg-ink-950/85 px-4 py-4 sm:px-6 sm:py-5">
+            <li
+              key={stat.label}
+              className="bg-ink-950/85 px-4 py-4 sm:px-6 sm:py-5"
+            >
               <p className="text-xl font-extrabold text-accent-400 sm:text-2xl">
                 <bdi dir="ltr">{stat.value}</bdi>
               </p>
@@ -90,10 +98,13 @@ export function AboutMethodologySection({ content }: { content: SiteContent }) {
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {about.steps.map((step, idx) => (
-            <Reveal key={step.number} delay={idx * 60}>
-              <article className="card card-hover group flex h-full flex-col overflow-hidden">
+        <Reveal className="mt-10">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {about.steps.map((step) => (
+              <article
+                key={step.number}
+                className="card card-hover group flex h-full flex-col overflow-hidden"
+              >
                 {step.image && (
                   <div className="relative aspect-[16/10] overflow-hidden bg-ink-100 dark:bg-ink-800">
                     <ResponsiveImage
@@ -121,9 +132,9 @@ export function AboutMethodologySection({ content }: { content: SiteContent }) {
                   <p className="prose-body mt-2">{step.description}</p>
                 </div>
               </article>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -143,7 +154,9 @@ export function PartnersSection({ content }: { content: SiteContent }) {
               {partners.title}
             </h2>
             {partners.subtitle && (
-              <p className="mt-2 text-ink-600 dark:text-ink-300">{partners.subtitle}</p>
+              <p className="mt-2 text-ink-600 dark:text-ink-300">
+                {partners.subtitle}
+              </p>
             )}
           </div>
         </Reveal>
@@ -171,7 +184,7 @@ export function MetricsSection({ content }: { content: SiteContent }) {
   const { metrics } = content;
 
   return (
-    <section className="relative isolate overflow-hidden bg-ink-900 py-16 text-white sm:py-20 lg:py-24 dark:bg-ink-950">
+    <section className="relative isolate overflow-hidden border-y border-white/10 bg-ink-900 py-14 text-white sm:py-16 dark:bg-ink-950">
       <ResponsiveImage
         src="/assets/metrics-solar.jpg"
         alt=""
@@ -180,37 +193,40 @@ export function MetricsSection({ content }: { content: SiteContent }) {
         sizes="(min-width: 1024px) 800px, 100vw"
         className="absolute inset-0 -z-10 h-full w-full object-cover opacity-20"
       />
-      <div className="absolute inset-0 -z-10 bg-ink-950/80" />
+      <div className="absolute inset-0 -z-10 bg-ink-950/85" />
 
       <div className="container-page relative">
         <Reveal>
-          <div className="max-w-2xl">
-            <span className="inline-flex items-center rounded-full border border-accent-500/30 bg-accent-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-300">
-              {metrics.eyebrow}
-            </span>
-            <h2 className="heading-section mt-4 text-white">{metrics.title}</h2>
-            <p className="mt-3 text-ink-300">{metrics.subtitle}</p>
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-10">
+            <div className="max-w-xl">
+              <span className="inline-flex items-center rounded-full border border-accent-500/30 bg-accent-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-accent-300">
+                {metrics.eyebrow}
+              </span>
+              <h2 className="heading-section mt-4 text-white">
+                {metrics.title}
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm leading-relaxed text-ink-300 sm:text-end">
+              {metrics.subtitle}
+            </p>
           </div>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {metrics.items.map((item, idx) => (
-            <Reveal key={item.number} delay={idx * 60}>
-              <div className="flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm sm:p-6">
-                <span className="font-mono text-xs font-bold text-accent-400">
-                  {item.number}
-                </span>
-                <p className="mt-3 text-3xl font-extrabold leading-none text-white sm:text-4xl">
+        <dl className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+          {metrics.items.map((item) => (
+            <div key={item.number} className="border-t border-white/15 pt-4">
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-base font-bold text-white">{item.label}</dt>
+                <span className="shrink-0 rounded-full border border-accent-400/40 px-2 py-0.5 font-mono text-[0.7rem] font-bold uppercase tracking-wide text-accent-300">
                   {item.value}
-                </p>
-                <h3 className="mt-3 text-base font-bold text-ink-100">{item.label}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-300">
-                  {item.description}
-                </p>
+                </span>
               </div>
-            </Reveal>
+              <dd className="mt-2 text-sm leading-relaxed text-ink-300">
+                {item.description}
+              </dd>
+            </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
@@ -243,17 +259,24 @@ export function ServicesSection({
               subtitle={services.subtitle}
               action={
                 showAllLink
-                  ? { label: services.viewAllLabel, href: `${basePath}/services/`, dir }
+                  ? {
+                      label: services.viewAllLabel,
+                      href: `${basePath}/services/`,
+                      dir,
+                    }
                   : undefined
               }
             />
           </Reveal>
         )}
 
-        <div className={`grid gap-6 md:grid-cols-2 lg:grid-cols-3 ${hideHeading ? "" : "mt-10"}`}>
-          {items.map((service, idx) => (
-            <Reveal key={service.slug} delay={idx * 60}>
-              <article className="card card-hover group flex h-full flex-col overflow-hidden">
+        <Reveal className={hideHeading ? "" : "mt-10"}>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {items.map((service) => (
+              <article
+                key={service.slug}
+                className="card card-hover group flex h-full flex-col overflow-hidden"
+              >
                 {service.image && (
                   <div className="relative aspect-[4/3] overflow-hidden bg-ink-100 dark:bg-ink-800">
                     <ResponsiveImage
@@ -275,14 +298,18 @@ export function ServicesSection({
                   </h3>
                   <p className="prose-body mt-2">{service.shortDescription}</p>
 
-                  <ul className="mt-4 space-y-2 border-t border-ink-100 pt-4 text-sm text-ink-600 dark:border-ink-800 dark:text-ink-300">
-                    {service.features.slice(0, 4).map((feat) => (
-                      <li key={feat} className="flex items-start gap-2">
-                        <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  {/* On the services index the same list is one tap away on the
+                      service page, so the card stays scannable on a phone. */}
+                  {!hideHeading && (
+                    <ul className="mt-4 space-y-2 border-t border-ink-100 pt-4 text-sm text-ink-600 dark:border-ink-800 dark:text-ink-300">
+                      {service.features.slice(0, 4).map((feat) => (
+                        <li key={feat} className="flex items-start gap-2">
+                          <span className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-accent-500" />
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
 
                   <Link
                     href={`${basePath}/services/${service.slug}/`}
@@ -293,9 +320,9 @@ export function ServicesSection({
                   </Link>
                 </div>
               </article>
-            </Reveal>
-          ))}
-        </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -327,16 +354,24 @@ export function ProjectsSection({
             subtitle={projects.subtitle}
             action={
               showAllLink
-                ? { label: projects.viewAllLabel, href: `${basePath}/projects/`, dir }
+                ? {
+                    label: projects.viewAllLabel,
+                    href: `${basePath}/projects/`,
+                    dir,
+                  }
                 : undefined
             }
           />
         </Reveal>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {displayed.map((project, idx) => (
-            <Reveal key={project.slug} delay={idx * 60}>
-              <article className="card card-hover group flex h-full flex-col overflow-hidden">
+        <Reveal className="mt-10">
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {displayed.map((project) => (
+              <Link
+                key={project.slug}
+                href={`${basePath}/projects/${project.slug}/`}
+                className="card card-hover group flex h-full flex-col overflow-hidden"
+              >
                 <div className="relative aspect-[4/3] overflow-hidden bg-ink-100 dark:bg-ink-800">
                   {project.image ? (
                     <ResponsiveImage
@@ -359,7 +394,9 @@ export function ProjectsSection({
                   <h3 className="heading-card text-ink-900 dark:text-white">
                     {project.title}
                   </h3>
-                  <p className="prose-body mt-2 line-clamp-3">{project.summary}</p>
+                  <p className="prose-body mt-2 line-clamp-3">
+                    {project.summary}
+                  </p>
 
                   <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-4 dark:border-ink-800">
                     <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-500 dark:text-ink-400">
@@ -367,13 +404,10 @@ export function ProjectsSection({
                       <bdi dir="ltr">{project.gallery?.length ?? 0}</bdi>
                       <span>{projects.photoCountLabel}</span>
                     </span>
-                    <Link
-                      href={`${basePath}/projects/${project.slug}/`}
-                      className="link-arrow"
-                    >
+                    <span className="link-arrow">
                       <span>{projects.viewProjectLabel}</span>
                       <DirectionalArrow dir={dir} />
-                    </Link>
+                    </span>
                   </div>
 
                   {project.location && (
@@ -383,10 +417,10 @@ export function ProjectsSection({
                     </p>
                   )}
                 </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+              </Link>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -404,7 +438,10 @@ export function InsightsSection({
   if (insights.items.length === 0) return null;
 
   return (
-    <section id="insights" className="section border-t border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-950">
+    <section
+      id="insights"
+      className="section border-t border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-950"
+    >
       <div className="container-page">
         <Reveal>
           <SectionHeading
@@ -413,7 +450,11 @@ export function InsightsSection({
             subtitle={insights.subtitle}
             action={
               showAllLink
-                ? { label: insights.viewAllLabel, href: `${basePath}/insights/`, dir }
+                ? {
+                    label: insights.viewAllLabel,
+                    href: `${basePath}/insights/`,
+                    dir,
+                  }
                 : undefined
             }
           />

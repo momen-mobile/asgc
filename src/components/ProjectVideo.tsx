@@ -46,12 +46,18 @@ export function ProjectVideo({ video }: { video: VideoContent }) {
 
     // Saved data or a 2G connection: keep the poster until the visitor asks.
     if (connection?.saveData) return;
-    if (connection?.effectiveType && /(^|-)2g$/.test(connection.effectiveType)) {
+    if (
+      connection?.effectiveType &&
+      /(^|-)2g$/.test(connection.effectiveType)
+    ) {
       return;
     }
 
     const withIdle = window as Window & {
-      requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number;
+      requestIdleCallback?: (
+        cb: () => void,
+        options?: { timeout: number },
+      ) => number;
       cancelIdleCallback?: (handle: number) => void;
     };
 
@@ -85,7 +91,7 @@ export function ProjectVideo({ video }: { video: VideoContent }) {
         observer.disconnect();
         attachWhenIdle();
       },
-      { rootMargin: "300px 0px" }
+      { rootMargin: "300px 0px" },
     );
     observer.observe(element);
 
@@ -114,8 +120,8 @@ export function ProjectVideo({ video }: { video: VideoContent }) {
 
   return (
     <figure className="mb-10 sm:mb-12 lg:mb-14">
-      <div className="grid gap-6 sm:gap-8 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:items-center lg:gap-12">
-        <div className="mx-auto w-full max-w-[340px] lg:mx-0 lg:max-w-none">
+      <div className="grid gap-6 sm:gap-8 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:items-center md:gap-8 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)] lg:gap-12">
+        <div className="mx-auto w-full max-w-[340px] md:mx-0 md:max-w-none">
           <div className="relative overflow-hidden rounded-2xl border border-ink-200 bg-ink-950 dark:border-ink-800">
             <video
               ref={videoRef}
@@ -137,7 +143,11 @@ export function ProjectVideo({ video }: { video: VideoContent }) {
               >
                 <span className="sr-only">{video.playLabel}</span>
                 <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-[#182E48] shadow-lg transition-transform duration-200 group-hover:scale-105">
-                  <Play className="ms-0.5 h-6 w-6" fill="currentColor" aria-hidden="true" />
+                  <Play
+                    className="ms-0.5 h-6 w-6"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  />
                 </span>
               </button>
             )}
@@ -145,7 +155,9 @@ export function ProjectVideo({ video }: { video: VideoContent }) {
         </div>
 
         <div className="min-w-0">
-          <h2 className="heading-section text-ink-900 dark:text-white">{video.title}</h2>
+          <h2 className="heading-section text-ink-900 dark:text-white">
+            {video.title}
+          </h2>
           <p id={descriptionId} className="prose-body mt-3 max-w-2xl">
             {video.description}
           </p>

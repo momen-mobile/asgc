@@ -268,7 +268,13 @@ export function ServiceDetailPageView({
               <h2 className="text-lg font-bold text-ink-900 dark:text-white">
                 {content.common.serviceScope}
               </h2>
-              <ul className="mt-4 space-y-3 text-ink-700 dark:text-ink-300">
+              <ul
+                className={`mt-4 text-ink-700 dark:text-ink-300 ${
+                  service.deliverables.length === 0
+                    ? "grid gap-x-8 gap-y-3 sm:grid-cols-2"
+                    : "space-y-3"
+                }`}
+              >
                 {service.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2.5">
                     <CheckCircle2

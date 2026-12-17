@@ -298,10 +298,8 @@
     line-height: 1.65;
   }
 
-  /* Arabic needs more leading than Latin at the same size. */
-  html[dir="rtl"] body {
-    line-height: 1.85;
-  }
+  /* Arabic leading, measure and tracking live in one block at the end of this
+     file, outside the cascade layers, so they beat the utility classes. */
 
   h1,
   h2,
@@ -309,15 +307,6 @@
   h4 {
     line-height: 1.25;
     text-wrap: balance;
-  }
-
-  /* Arabic is a connected script: negative tracking breaks the joins. */
-  html[dir="rtl"] h1,
-  html[dir="rtl"] h2,
-  html[dir="rtl"] h3,
-  html[dir="rtl"] h4,
-  html[dir="rtl"] .eyebrow {
-    letter-spacing: 0;
   }
 
   p {
@@ -958,4 +947,98 @@ html:not([data-locale="en"]) .notfound-locale[data-locale-block="ar"] {
 /* Anchored targets must clear the sticky header instead of hiding behind it. */
 [id] {
   scroll-margin-top: 8.5rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Arabic typography (RTL only). The type scale above is drawn for Latin; the
+   Arabic script needs different leading, a shorter measure and no tracking.
+   These rules sit outside the cascade layers on purpose: Tailwind's utilities
+   layer outranks @layer base and @layer components, so the same rules written
+   inside a layer would lose to classes like tracking-wider and max-w-3xl.
+   Nothing here changes a word of copy.
+   --------------------------------------------------------------------------- */
+html[dir="rtl"] {
+  /* Latin digits and Latin terms sit inside Arabic sentences throughout the
+     site (phone numbers, MEP, project names); lining figures keep them level. */
+  font-variant-numeric: lining-nums;
+  /* Arabic is not hyphenated. */
+  hyphens: none;
+}
+
+/* Arabic is a connected script: any positive tracking pulls the joins apart.
+   The footer headings, the project fact labels and the contact form label all
+   carried tracking-wider, which is what separated the letters there. */
+html[dir="rtl"] .eyebrow,
+html[dir="rtl"] .tracking-wide,
+html[dir="rtl"] .tracking-wider,
+html[dir="rtl"] .tracking-widest {
+  letter-spacing: 0;
+}
+
+/* Leading. Arabic stacks its ascenders above the line and its descenders well
+   below it, so at the same size it needs more room than Latin: 1.9 for running
+   text, and 1.4-1.55 for headings, where the Latin 1.2-1.35 lets a ج or a ح
+   close on the line above. */
+html[dir="rtl"] body {
+  line-height: 1.9;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  line-height: 1.45;
+}
+html[dir="rtl"] .display-1 {
+  line-height: 1.32;
+}
+html[dir="rtl"] .heading-page {
+  line-height: 1.42;
+}
+html[dir="rtl"] .heading-section {
+  line-height: 1.45;
+}
+html[dir="rtl"] .heading-card {
+  line-height: 1.55;
+}
+html[dir="rtl"] .lede {
+  line-height: 1.95;
+}
+html[dir="rtl"] .prose-body {
+  /* 15px Arabic reads small next to the 15px Latin it replaced. */
+  font-size: 1rem;
+  line-height: 1.95;
+  overflow-wrap: break-word;
+}
+
+/* Measure. Arabic words are shorter than Latin words, so a line of the same
+   width holds more of them and the eye has further to travel back to the
+   start; a shorter line reads better. 34rem at 18px is about 55 characters,
+   against roughly 70 in the 3xl box the lede used to fill. */
+html[dir="rtl"] .lede {
+  max-width: 34rem;
+}
+html[dir="rtl"] .prose-body {
+  max-width: 40rem;
+}
+
+/* Micro-labels. Latin has capitals to make a label read as a label; Arabic has
+   none, so at the same size the tracked 11px label is just small print. Lift
+   the smallest labels a step so they stay legible. */
+html[dir="rtl"] dt {
+  font-size: 0.78rem;
+}
+html[dir="rtl"] footer h2 {
+  font-size: 0.8rem;
+}
+
+/* The utility leading was picked for Latin: 1.625 and 1.375 stacks read
+   cramped in Arabic at small sizes, where the descenders need the room. */
+html[dir="rtl"] .leading-tight {
+  line-height: 1.45;
+}
+html[dir="rtl"] .leading-snug {
+  line-height: 1.55;
+}
+html[dir="rtl"] .leading-relaxed {
+  line-height: 1.8;
 }

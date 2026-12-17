@@ -54,9 +54,17 @@ export default function GlobalNotFound() {
     root.lang = isEnglish ? "en" : "ar";
     root.dir = isEnglish ? "ltr" : "rtl";
     root.setAttribute("data-locale", isEnglish ? "en" : "ar");
-    document.title = isEnglish
-      ? "Page not found | ASGC"
-      : "الصفحة غير موجودة | ASGC";
+    // The static <title> below is Arabic; this replaces it for English. Set
+    // after the parser has passed the title element, or it overwrites us.
+    var setTitle = function () {
+      document.title = isEnglish
+        ? "Page not found | ASGC"
+        : "الصفحة غير موجودة | ASGC";
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", setTitle);
+    }
+    setTitle();
 
     var stored = localStorage.getItem("asgc-theme");
     var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;

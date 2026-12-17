@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { arContent, enContent } from "@/data";
 import { NotFoundView } from "@/components/NotFoundView";
+import { NotFoundTitle } from "@/components/NotFoundTitle";
 
 export const metadata: Metadata = {
   title: "الصفحة غير موجودة | ASGC",
@@ -79,6 +80,7 @@ export default function GlobalNotFound() {
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
       <body className="bg-white text-ink-900 antialiased dark:bg-ink-950 dark:text-ink-50">
+        <NotFoundTitle />
         <NotFoundView
           ar={arContent.notFound}
           en={enContent.notFound}

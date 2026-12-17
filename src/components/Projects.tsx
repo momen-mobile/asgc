@@ -33,57 +33,105 @@ export function ProjectsIndexPageView({ locale }: { locale: Locale }) {
       <section className="section bg-white dark:bg-ink-950">
         <div className="container-page">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.items.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 50} className="h-full">
-                <Link
-                  id={project.slug}
-                  href={`${basePath}/projects/${project.slug}/`}
-                  className="card card-hover group flex h-full scroll-mt-28 flex-col overflow-hidden"
+            {projects.items.map((project, index) => {
+              // Three photographs of the work on every card: the cover, plus two
+              // more from the same package. A stranger scanning the index sees
+              // the range of the work without opening anything.
+              const extra = (project.gallery ?? []).slice(1, 3);
+              const remaining = photoCount(project) - 1 - extra.length;
+              return (
+                <Reveal
+                  key={project.slug}
+                  delay={index * 50}
+                  className="h-full"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-ink-100 dark:bg-ink-800">
-                    {project.image && (
-                      <ResponsiveImage
-                        src={project.image}
-                        alt={project.imageAlt ?? project.title}
-                        width={1440}
-                        height={1080}
-                        sizes={CARD_SIZES}
-                        loading={index < 3 ? "eager" : "lazy"}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                      />
-                    )}
-                    <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-[#182E48] dark:bg-ink-950/90 dark:text-accent-300">
-                      {project.category}
-                    </span>
-                    {project.videos?.[0] && (
-                      <span className="absolute end-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-ink-950/85 px-2.5 py-1 text-xs font-bold text-white">
-                        <Play className="h-3 w-3" fill="currentColor" aria-hidden="true" />
-                        <span>{project.videos[0].chipLabel}</span>
-                      </span>
-                    )}
-                  </div>
+                  <Link
+                    id={project.slug}
+                    href={`${basePath}/projects/${project.slug}/`}
+                    className="card card-hover group flex h-full scroll-mt-28 flex-col overflow-hidden"
+                  >
+                    <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink-100 dark:bg-ink-800">
+                      <div className="absolute inset-y-0 start-0 w-2/3 overflow-hidden">
+                        {project.image && (
+                          <ResponsiveImage
+                            src={project.image}
+                            alt={project.imageAlt ?? project.title}
+                            width={1440}
+                            height={1080}
+                            sizes={CARD_SIZES}
+                            loading={index < 3 ? "eager" : "lazy"}
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                          />
+                        )}
+                        <span className="absolute start-3 top-3 rounded-full bg-white/95 px-2.5 py-1 text-xs font-bold text-[#182E48] dark:bg-ink-950/90 dark:text-accent-300">
+                          {project.category}
+                        </span>
+                        {project.videos?.[0] && (
+                          <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-full bg-ink-950/85 px-2.5 py-1 text-xs font-bold text-white">
+                            <Play
+                              className="h-3 w-3"
+                              fill="currentColor"
+                              aria-hidden="true"
+                            />
+                            <span>{project.videos[0].chipLabel}</span>
+                          </span>
+                        )}
+                      </div>
 
-                  <div className="flex flex-1 flex-col p-5 sm:p-6">
-                    <h2 className="heading-card text-ink-900 dark:text-white">
-                      {project.title}
-                    </h2>
-                    <p className="prose-body mt-2 line-clamp-3">{project.summary}</p>
-
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-4 dark:border-ink-800">
-                      <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-500 dark:text-ink-400">
-                        <Images className="h-4 w-4" aria-hidden="true" />
-                        <bdi dir="ltr">{photoCount(project)}</bdi>
-                        <span>{projects.photoCountLabel}</span>
-                      </span>
-                      <span className="link-arrow">
-                        <span>{projects.viewGalleryLabel}</span>
-                        <DirectionalArrow dir={dir} />
-                      </span>
+                      {extra.length > 0 && (
+                        <div className="absolute inset-y-0 end-0 flex w-1/3 flex-col gap-px">
+                          {extra.map((photo, photoIndex) => (
+                            <div
+                              key={photo.src}
+                              className="relative min-h-0 flex-1 overflow-hidden bg-ink-100 dark:bg-ink-800"
+                            >
+                              <ResponsiveImage
+                                src={photo.src}
+                                alt=""
+                                width={photo.width}
+                                height={photo.height}
+                                sizes="(min-width: 1280px) 130px, (min-width: 768px) 17vw, 32vw"
+                                className="absolute inset-0 h-full w-full object-cover"
+                              />
+                              {photoIndex === extra.length - 1 &&
+                                remaining > 0 && (
+                                  <span
+                                    aria-hidden="true"
+                                    className="absolute inset-0 grid place-items-center bg-ink-950/55 text-sm font-bold text-white"
+                                  >
+                                    <bdi dir="ltr">+{remaining}</bdi>
+                                  </span>
+                                )}
+                            </div>
+                          ))}
+                        </div>
+                      )}
                     </div>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+
+                    <div className="flex flex-1 flex-col p-5 sm:p-6">
+                      <h2 className="heading-card text-ink-900 dark:text-white">
+                        {project.title}
+                      </h2>
+                      <p className="prose-body mt-2 line-clamp-3">
+                        {project.summary}
+                      </p>
+
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-ink-100 pt-4 dark:border-ink-800">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-ink-500 dark:text-ink-400">
+                          <Images className="h-4 w-4" aria-hidden="true" />
+                          <bdi dir="ltr">{photoCount(project)}</bdi>
+                          <span>{projects.photoCountLabel}</span>
+                        </span>
+                        <span className="link-arrow">
+                          <span>{projects.viewGalleryLabel}</span>
+                          <DirectionalArrow dir={dir} />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>

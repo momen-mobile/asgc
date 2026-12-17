@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { ResponsiveImage } from "./ResponsiveImage";
 import type { ProjectMedia } from "@/types/site";
@@ -132,7 +133,8 @@ export function ProjectGallery({
         ))}
       </div>
 
-      {active && openIndex !== null && (
+      {active && openIndex !== null &&
+        createPortal(
         <div
           ref={dialogRef}
           role="dialog"
@@ -201,7 +203,8 @@ export function ProjectGallery({
           <p className="px-4 pb-4 text-center text-xs text-ink-300 sm:px-6">
             {active.alt}
           </p>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

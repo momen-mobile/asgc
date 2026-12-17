@@ -7,6 +7,7 @@ import { ProjectGallery } from "./ProjectGallery";
 import { ProjectVideo } from "./ProjectVideo";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { Reveal } from "./Reveal";
+import { ProjectsAnchorScroll } from "./ProjectsAnchorScroll";
 import { BackArrow, DirectionalArrow, PageHeader } from "./ui";
 
 const CARD_SIZES = "(min-width: 1280px) 384px, (min-width: 768px) 50vw, 100vw";
@@ -22,6 +23,7 @@ export function ProjectsIndexPageView({ locale }: { locale: Locale }) {
 
   return (
     <>
+      <ProjectsAnchorScroll />
       <PageHeader
         eyebrow={projects.pageHeading.eyebrow}
         title={projects.pageHeading.title}
@@ -32,8 +34,12 @@ export function ProjectsIndexPageView({ locale }: { locale: Locale }) {
         <div className="container-page">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.items.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 50}>
-                <article className="card card-hover group flex h-full flex-col overflow-hidden">
+              <Reveal key={project.slug} delay={index * 50} className="h-full">
+                <Link
+                  id={project.slug}
+                  href={`${basePath}/projects/${project.slug}/`}
+                  className="card card-hover group flex h-full scroll-mt-28 flex-col overflow-hidden"
+                >
                   <div className="relative aspect-[4/3] overflow-hidden bg-ink-100 dark:bg-ink-800">
                     {project.image && (
                       <ResponsiveImage
@@ -69,16 +75,13 @@ export function ProjectsIndexPageView({ locale }: { locale: Locale }) {
                         <bdi dir="ltr">{photoCount(project)}</bdi>
                         <span>{projects.photoCountLabel}</span>
                       </span>
-                      <Link
-                        href={`${basePath}/projects/${project.slug}/`}
-                        className="link-arrow"
-                      >
+                      <span className="link-arrow">
                         <span>{projects.viewGalleryLabel}</span>
                         <DirectionalArrow dir={dir} />
-                      </Link>
+                      </span>
                     </div>
                   </div>
-                </article>
+                </Link>
               </Reveal>
             ))}
           </div>
@@ -110,7 +113,7 @@ export function ProjectDetailPageView({
         <div className="bg-engineering-grid pointer-events-none absolute inset-0 opacity-70" />
         <div className="container-page relative py-10 sm:py-14">
           <Link
-            href={`${basePath}/projects/`}
+            href={`${basePath}/projects/#${project.slug}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#182E48] transition-colors hover:text-accent-600 dark:text-accent-400"
           >
             <BackArrow dir={dir} />

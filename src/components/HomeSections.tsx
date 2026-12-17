@@ -78,7 +78,18 @@ export function HeroSection({ content }: { content: SiteContent }) {
   );
 }
 
-export function AboutMethodologySection({ content }: { content: SiteContent }) {
+export function AboutMethodologySection({
+  content,
+  variant = "cards",
+}: {
+  content: SiteContent;
+  /**
+   * "cards" is the home page's photographic grid. "list" is the same six steps
+   * as a numbered list, for the About page, which already carries the company
+   * story and does not need the home page's grid repeated below it.
+   */
+  variant?: "cards" | "list";
+}) {
   const { about, dir, locale } = content;
   const basePath = locale === "en" ? "/en" : "";
 
@@ -90,51 +101,78 @@ export function AboutMethodologySection({ content }: { content: SiteContent }) {
             eyebrow={about.eyebrow}
             title={about.title}
             subtitle={about.description}
-            action={{
-              label: about.ctaLabel,
-              href: about.ctaHref || `${basePath}/about/`,
-              dir,
-            }}
+            action={
+              variant === "list"
+                ? undefined
+                : {
+                    label: about.ctaLabel,
+                    href: about.ctaHref || `${basePath}/about/`,
+                    dir,
+                  }
+            }
           />
         </Reveal>
 
-        <Reveal className="mt-10">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {about.steps.map((step) => (
-              <article
-                key={step.number}
-                className="card card-hover group flex h-full flex-col overflow-hidden"
-              >
-                {step.image && (
-                  <div className="relative aspect-[16/10] overflow-hidden bg-ink-100 dark:bg-ink-800">
-                    <ResponsiveImage
-                      src={step.image}
-                      alt={step.title}
-                      width={1440}
-                      height={900}
-                      sizes={CARD_SIZES}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                )}
-                <div className="flex flex-1 flex-col p-5 sm:p-6">
-                  <div className="flex items-center justify-between gap-3">
+        {variant === "list" ? (
+          <Reveal className="mt-10">
+            <ol className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+              {about.steps.map((step) => (
+                <li
+                  key={step.number}
+                  className="border-t border-ink-200 pt-5 dark:border-ink-800"
+                >
+                  <div className="flex items-baseline gap-3">
                     <span className="font-mono text-sm font-bold text-ink-500 dark:text-ink-400">
                       {step.number}
                     </span>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-50 text-[#182E48] dark:bg-ink-800 dark:text-accent-400">
-                      <DynamicIcon name={step.icon} className="h-5 w-5" />
-                    </span>
+                    <h3 className="heading-card text-ink-900 dark:text-white">
+                      {step.title}
+                    </h3>
                   </div>
-                  <h3 className="heading-card mt-3 text-ink-900 dark:text-white">
-                    {step.title}
-                  </h3>
                   <p className="prose-body mt-2">{step.description}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </Reveal>
+                </li>
+              ))}
+            </ol>
+          </Reveal>
+        ) : (
+          <Reveal className="mt-10">
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {about.steps.map((step) => (
+                <article
+                  key={step.number}
+                  className="card card-hover group flex h-full flex-col overflow-hidden"
+                >
+                  {step.image && (
+                    <div className="relative aspect-[16/10] overflow-hidden bg-ink-100 dark:bg-ink-800">
+                      <ResponsiveImage
+                        src={step.image}
+                        alt={step.title}
+                        width={1440}
+                        height={900}
+                        sizes={CARD_SIZES}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  )}
+                  <div className="flex flex-1 flex-col p-5 sm:p-6">
+                    <div className="flex items-center justify-between gap-3">
+                      <span className="font-mono text-sm font-bold text-ink-500 dark:text-ink-400">
+                        {step.number}
+                      </span>
+                      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-accent-50 text-[#182E48] dark:bg-ink-800 dark:text-accent-400">
+                        <DynamicIcon name={step.icon} className="h-5 w-5" />
+                      </span>
+                    </div>
+                    <h3 className="heading-card mt-3 text-ink-900 dark:text-white">
+                      {step.title}
+                    </h3>
+                    <p className="prose-body mt-2">{step.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+        )}
       </div>
     </section>
   );

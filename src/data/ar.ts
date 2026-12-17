@@ -147,10 +147,10 @@ export const arContent: SiteContent = {
     titleHighlight: "متكاملة من التخطيط إلى التسليم",
     subtitle:
       "شركة متعددة التخصصات للمقاولات والتوريدات العامة، نقدم حلولاً متكاملة في الهندسة والمقاولات والتوريد. يتركّز تخصصنا الأساسي في الأعمال الميكانيكية والكهربائية والسباكة (MEP)، إلى جانب الطاقة الشمسية وتنسيق المواقع وتطويرها والمقاولات العامة.",
-    primaryCta: "خدماتنا",
-    primaryCtaHref: "/services",
-    secondaryCta: "تعرّف على منهجيتنا",
-    secondaryCtaHref: "/#methodology",
+    primaryCta: "شوف أعمالنا",
+    primaryCtaHref: "/projects",
+    secondaryCta: "خدماتنا",
+    secondaryCtaHref: "/services",
     statsStrip: [
       { label: "خدمات متكاملة", value: "07" },
       { label: "التخصص الأساسي", value: "MEP" },

@@ -149,14 +149,18 @@ const PACKAGES: PackageDef[] = [
     en: {
       title: "Electrical switchgear and distribution",
       category: "MEP · Electrical",
-      summary: "Low-voltage switchgear, air circuit breakers, busbars and distribution boards, assembled and installed on site.",
-      description: "Panels, breakers and busbar assemblies photographed through assembly, testing and installation: the working end of the electrical scope, from the incoming air circuit breakers down to the distribution boards.",
+      summary:
+        "Low-voltage switchgear, air circuit breakers, busbars and distribution boards, assembled and installed on site.",
+      description:
+        "Panels, breakers and busbar assemblies photographed through assembly, testing and installation: the working end of the electrical scope, from the incoming air circuit breakers down to the distribution boards.",
     },
     ar: {
       title: "لوحات التوزيع والجهد المنخفض",
       category: "الأعمال الكهروميكانيكية · كهرباء",
-      summary: "لوحات جهد منخفض وقواطع هوائية وقضبان نحاسية ولوحات توزيع، تُجمّع وتُركّب في الموقع.",
-      description: "لوحات وقواطع وتجميعات قضبان نحاسية مصوّرة أثناء التجميع والاختبار والتركيب: الجزء التنفيذي من نطاق الأعمال الكهربائية، من القواطع الهوائية الرئيسية حتى لوحات التوزيع.",
+      summary:
+        "لوحات جهد منخفض وقواطع هوائية وقضبان نحاسية ولوحات توزيع، تُجمّع وتُركّب في الموقع.",
+      description:
+        "لوحات وقواطع وتجميعات قضبان نحاسية مصوّرة أثناء التجميع والاختبار والتركيب: الجزء التنفيذي من نطاق الأعمال الكهربائية، من القواطع الهوائية الرئيسية حتى لوحات التوزيع.",
     },
   },
   {
@@ -224,14 +228,18 @@ const PACKAGES: PackageDef[] = [
     en: {
       title: "Control and automation panels",
       category: "MEP · Control",
-      summary: "Motor control centres, variable frequency drives, controllers and relay logic, wired, labelled and tested.",
-      description: "The inside of a control panel is where the wiring discipline shows. These panels carry motor control, drives and relay logic, wired in numbered ferrules and dressed bundles rather than left loose.",
+      summary:
+        "Motor control centres, variable frequency drives, controllers and relay logic, wired, labelled and tested.",
+      description:
+        "The inside of a control panel is where the wiring discipline shows. These panels carry motor control, drives and relay logic, wired in numbered ferrules and dressed bundles rather than left loose.",
     },
     ar: {
       title: "لوحات التحكم والأتمتة",
       category: "الأعمال الكهروميكانيكية · تحكم",
-      summary: "لوحات تحكم المحركات ومحوّلات التردد والمتحكمات ومنطق الريليهات، تُوصَّل وتُرقَّم وتُختبر.",
-      description: "داخل لوحة التحكم يظهر انتظام التوصيل. هذه اللوحات تضم تحكم المحركات ومحوّلات التردد ومنطق الريليهات، بتوصيلات مرقّمة وضفائر أسلاك مرتبة لا سائبة.",
+      summary:
+        "لوحات تحكم المحركات ومحوّلات التردد والمتحكمات ومنطق الريليهات، تُوصَّل وتُرقَّم وتُختبر.",
+      description:
+        "داخل لوحة التحكم يظهر انتظام التوصيل. هذه اللوحات تضم تحكم المحركات ومحوّلات التردد ومنطق الريليهات، بتوصيلات مرقّمة وضفائر أسلاك مرتبة لا سائبة.",
     },
   },
   {
@@ -333,7 +341,10 @@ const PACKAGES: PackageDef[] = [
           playLabel: "تشغيل مقطع صيانة مولد Carpella",
           facts: [
             { label: "نطاق العمل", value: "صيانة مولد Carpella" },
-            { label: "الموقع", value: "محطة معالجة مياه، المملكة العربية السعودية" },
+            {
+              label: "الموقع",
+              value: "محطة معالجة مياه، المملكة العربية السعودية",
+            },
             { label: "تاريخ التصوير", value: "25 أغسطس 2026" },
           ],
         },
@@ -372,14 +383,18 @@ const PACKAGES: PackageDef[] = [
     en: {
       title: "Mechanical works and power generation",
       category: "Mechanical · Power",
-      summary: "Generator sets, engines and plant-room installations, from assembly and alignment through to servicing.",
-      description: "Generator work, photographed where it happens: in the plant room, on the engine, with the parts laid out and the measuring tools in hand.",
+      summary:
+        "Generator sets, engines and plant-room installations, from assembly and alignment through to servicing.",
+      description:
+        "Generator work, photographed where it happens: in the plant room, on the engine, with the parts laid out and the measuring tools in hand.",
     },
     ar: {
       title: "الأعمال الميكانيكية وتوليد الطاقة",
       category: "ميكانيكا · طاقة",
-      summary: "مولدات ومحركات وتركيبات غرف المعدات، من التجميع وضبط المحاذاة حتى الصيانة.",
-      description: "أعمال المولدات مصوّرة في مكانها: داخل غرفة المحطات، على المحرك، والأجزاء مفكوكة وأدوات القياس في اليد.",
+      summary:
+        "مولدات ومحركات وتركيبات غرف المعدات، من التجميع وضبط المحاذاة حتى الصيانة.",
+      description:
+        "أعمال المولدات مصوّرة في مكانها: داخل غرفة المحطات، على المحرك، والأجزاء مفكوكة وأدوات القياس في اليد.",
     },
   },
   {
@@ -496,14 +511,18 @@ const PACKAGES: PackageDef[] = [
     en: {
       title: "Drainage and civil infrastructure",
       category: "Civil · Drainage",
-      summary: "Linear drainage channels, grating runs and buried pipework built around kerbs, roads and buildings.",
-      description: "Surface water work in sequence: excavation and membrane lining, formwork and grout, then the grating run bedded along the kerb. Photographed as built, not after the site was tidied.",
+      summary:
+        "Linear drainage channels, grating runs and buried pipework built around kerbs, roads and buildings.",
+      description:
+        "Surface water work in sequence: excavation and membrane lining, formwork and grout, then the grating run bedded along the kerb. Photographed as built, not after the site was tidied.",
     },
     ar: {
       title: "الصرف والبنية التحتية",
       category: "أعمال مدنية · صرف",
-      summary: "قنوات صرف خطية وامتدادات مشابك الصرف ومواسير مدفونة حول الأرصفة والطرق والمباني.",
-      description: "أعمال تصريف المياه السطحية بالتتابع: الحفر والتبطين بالغشاء، ثم الشدّات والمونة، ثم امتداد مشابك الصرف على الرصيف. مصوّرة كما نُفّذت، لا بعد ترتيب الموقع.",
+      summary:
+        "قنوات صرف خطية وامتدادات مشابك الصرف ومواسير مدفونة حول الأرصفة والطرق والمباني.",
+      description:
+        "أعمال تصريف المياه السطحية بالتتابع: الحفر والتبطين بالغشاء، ثم الشدّات والمونة، ثم امتداد مشابك الصرف على الرصيف. مصوّرة كما نُفّذت، لا بعد ترتيب الموقع.",
     },
   },
   {
@@ -511,6 +530,13 @@ const PACKAGES: PackageDef[] = [
     icon: "activity",
     accentColor: "from-ink-900 to-ink-950",
     photos: [
+      {
+        file: "09.jpg",
+        width: 1080,
+        height: 1440,
+        en: "Finished channel and grating running along the building edge",
+        ar: "قناة وشبك منتهيان بمحاذاة المبنى",
+      },
       {
         file: "01.jpg",
         width: 1440,
@@ -568,13 +594,6 @@ const PACKAGES: PackageDef[] = [
         ar: "قناة معزولة بطبقة بيتومينية قبل الردم",
       },
       {
-        file: "09.jpg",
-        width: 1080,
-        height: 1440,
-        en: "Finished channel and grating running along the building edge",
-        ar: "قناة وشبك منتهيان بمحاذاة المبنى",
-      },
-      {
         file: "10.jpg",
         width: 1080,
         height: 1440,
@@ -599,14 +618,18 @@ const PACKAGES: PackageDef[] = [
     en: {
       title: "Chlorine pipeline rerouting",
       category: "Pipelines · Infrastructure",
-      summary: "A chlorine line rerouted through a new cast concrete channel: excavation, pipe laying, formwork, waterproofing and grating.",
-      description: "The work ran along the edge of the plant, from the open trench and the new pipeline through the shuttered channel and the concrete pour to the membrane and the grating cover, with the crew on site through every stage.",
+      summary:
+        "A chlorine line rerouted through a new cast concrete channel: excavation, pipe laying, formwork, waterproofing and grating.",
+      description:
+        "The work ran along the edge of the plant, from the open trench and the new pipeline through the shuttered channel and the concrete pour to the membrane and the grating cover, with the crew on site through every stage.",
     },
     ar: {
       title: "تحويل مسار خط الكلور",
       category: "خطوط مواسير · بنية تحتية",
-      summary: "خط كلور جديد داخل قناة خرسانية مصبوبة: حفر، وتمديد مواسير، وشدّة خشبية، وعزل، وشبك معدني.",
-      description: "العمل جرى بمحاذاة المصنع: من الخندق المفتوح والخط الجديد، إلى القناة المسنّدة وصب الخرسانة، حتى العزل البيتوميني وغطاء الشبك، والفريق موجود في كل مرحلة.",
+      summary:
+        "خط كلور جديد داخل قناة خرسانية مصبوبة: حفر، وتمديد مواسير، وشدّة خشبية، وعزل، وشبك معدني.",
+      description:
+        "العمل جرى بمحاذاة المصنع: من الخندق المفتوح والخط الجديد، إلى القناة المسنّدة وصب الخرسانة، حتى العزل البيتوميني وغطاء الشبك، والفريق موجود في كل مرحلة.",
     },
   },
   {
@@ -710,10 +733,14 @@ const PACKAGES: PackageDef[] = [
           chipLabel: "Video",
           description:
             "A short clip from the garden job: the crew clearing the old planting off the pergola roof, with the ground below cleared with it.",
-          caption: "Pergola roof clearance during the garden works, filmed on site in December 2026.",
+          caption:
+            "Pergola roof clearance during the garden works, filmed on site in December 2026.",
           playLabel: "Play the pergola clearance clip",
           facts: [
-            { label: "Scope", value: "Clearing and replanting the pergola roof" },
+            {
+              label: "Scope",
+              value: "Clearing and replanting the pergola roof",
+            },
             { label: "Recorded", value: "10 December 2026" },
           ],
         },
@@ -722,7 +749,8 @@ const PACKAGES: PackageDef[] = [
           chipLabel: "فيديو",
           description:
             "مقطع قصير من أعمال الحديقة: الفريق ينظّف الزراعة القديمة من سطح البرجولا، والأرض تحته تُنظّف معه.",
-          caption: "تنظيف سطح البرجولا أثناء أعمال الحديقة، مصوّر في الموقع في ديسمبر 2026.",
+          caption:
+            "تنظيف سطح البرجولا أثناء أعمال الحديقة، مصوّر في الموقع في ديسمبر 2026.",
           playLabel: "تشغيل مقطع تنظيف البرجولا",
           facts: [
             { label: "نطاق العمل", value: "تنظيف وإعادة زراعة سطح البرجولا" },
@@ -734,14 +762,18 @@ const PACKAGES: PackageDef[] = [
     en: {
       title: "Landscaping and hardscape",
       category: "Landscaping",
-      summary: "Planting, turf, paving and garden lighting brought together into finished outdoor spaces.",
-      description: "Garden work from bare soil to the finished lawn: slab paths, pebble borders, planting beds and low bollard lighting, with the same crews finishing the paving and the planting.",
+      summary:
+        "Planting, turf, paving and garden lighting brought together into finished outdoor spaces.",
+      description:
+        "Garden work from bare soil to the finished lawn: slab paths, pebble borders, planting beds and low bollard lighting, with the same crews finishing the paving and the planting.",
     },
     ar: {
       title: "تنسيق الحدائق والأعمال الحجرية",
       category: "تنسيق حدائق",
-      summary: "زراعة ونجيل وأعمال بلاط وإضاءة حدائق، مجتمعة في مساحات خارجية مكتملة.",
-      description: "أعمال الحدائق من التربة العارية حتى المسطح الأخضر المنتهي: ممرات بلاط وحدود حصى وأحواض زراعة وإضاءة أرضية منخفضة، بنفس الفرق التي تُنهي أعمال البلاط والزراعة.",
+      summary:
+        "زراعة ونجيل وأعمال بلاط وإضاءة حدائق، مجتمعة في مساحات خارجية مكتملة.",
+      description:
+        "أعمال الحدائق من التربة العارية حتى المسطح الأخضر المنتهي: ممرات بلاط وحدود حصى وأحواض زراعة وإضاءة أرضية منخفضة، بنفس الفرق التي تُنهي أعمال البلاط والزراعة.",
     },
   },
   {
@@ -781,14 +813,17 @@ const PACKAGES: PackageDef[] = [
     en: {
       title: "Low-current and ICT systems",
       category: "Low current · ICT",
-      summary: "Structured cabling, network racks, telephone cabinets and equipment enclosures.",
-      description: "The low-current side of a building: racks, patch panels, fibre and the enclosures that hold standby batteries and control modules.",
+      summary:
+        "Structured cabling, network racks, telephone cabinets and equipment enclosures.",
+      description:
+        "The low-current side of a building: racks, patch panels, fibre and the enclosures that hold standby batteries and control modules.",
     },
     ar: {
       title: "التيار الخفيف وأنظمة الاتصالات",
       category: "تيار خفيف · اتصالات",
       summary: "تمديدات منظمة وأرفف شبكات وخزائن هاتف وصناديق تجهيزات.",
-      description: "الجانب الخاص بالتيار الخفيف في المبنى: الأرفف ولوحات التوصيل والألياف والصناديق التي تحتوي بطاريات احتياطية ووحدات تحكم.",
+      description:
+        "الجانب الخاص بالتيار الخفيف في المبنى: الأرفف ولوحات التوصيل والألياف والصناديق التي تحتوي بطاريات احتياطية ووحدات تحكم.",
     },
   },
 ];

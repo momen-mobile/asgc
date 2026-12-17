@@ -147,10 +147,10 @@ export const enContent: SiteContent = {
     titleHighlight: "and contracting, from planning to handover",
     subtitle:
       "ASGC is a multidisciplinary construction and general supplies company delivering integrated engineering, contracting and supply. Our core expertise lies in Mechanical, Electrical and Plumbing (MEP) works, alongside solar energy, landscaping, site development and general contracting.",
-    primaryCta: "Our services",
-    primaryCtaHref: "/en/services",
-    secondaryCta: "Our approach",
-    secondaryCtaHref: "/en/#methodology",
+    primaryCta: "See our work",
+    primaryCtaHref: "/en/projects",
+    secondaryCta: "Our services",
+    secondaryCtaHref: "/en/services",
     statsStrip: [
       { label: "Integrated services", value: "07" },
       { label: "Core expertise", value: "MEP" },

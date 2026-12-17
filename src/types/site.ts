@@ -288,6 +288,12 @@ export interface ContactFormContent {
   note: string;
   requiredNote: string;
   errors: { name: string; phone: string; message: string };
+  sending: string;
+  sentTitle: string;
+  sentText: string;
+  failedTitle: string;
+  failedText: string;
+  /** Kept for the mail fallback panel's wording. */
   successTitle: string;
   successText: string;
   openMail: string;

@@ -50,7 +50,8 @@ export const enContent: SiteContent = {
     navLabel: "Contact us",
     eyebrow: "Contact us",
     title: "Let's talk about your project",
-    subtitle: "Send us the scope and the site, and we will get back to you to discuss the details.",
+    subtitle:
+      "Send us the scope and the site, and we will get back to you to discuss the details.",
     emailLabel: "E-mail",
     emailNote: "Send the project details to this address.",
     emailCta: "Send an e-mail",
@@ -70,7 +71,14 @@ export const enContent: SiteContent = {
       messageLabel: "Message",
       messagePlaceholder: "Describe the project or your question.",
       submit: "Send the message",
-      note: "The message is not sent from the site. Pressing send opens your mail app with the message already written to the company inbox, and you send it from there.",
+      note: "The message goes to the company inbox straight from this page, and we reply on the number you leave.",
+      sending: "Sending…",
+      sentTitle: "Message received",
+      sentText:
+        "Thank you, your message reached us. We will reply on the number you left.",
+      failedTitle: "The message did not send",
+      failedText:
+        "We could not send your message from the site just now. Send it from your mail app, or write to us at",
       requiredNote: "All three fields are required.",
       errors: {
         name: "Enter your name (at least two letters).",
@@ -232,27 +240,33 @@ export const enContent: SiteContent = {
       values: [
         {
           title: "Quality & excellence",
-          description: "Consistent quality standards at every stage of the project.",
+          description:
+            "Consistent quality standards at every stage of the project.",
         },
         {
           title: "Integrity & transparency",
-          description: "Clear and straightforward dealing with clients, partners and suppliers.",
+          description:
+            "Clear and straightforward dealing with clients, partners and suppliers.",
         },
         {
           title: "Health, safety & environment",
-          description: "The safety of the team, the site and the environment comes first.",
+          description:
+            "The safety of the team, the site and the environment comes first.",
         },
         {
           title: "Professionalism & accountability",
-          description: "A clear commitment to our responsibilities on every project.",
+          description:
+            "A clear commitment to our responsibilities on every project.",
         },
         {
           title: "Innovation & sustainability",
-          description: "Practical solutions that respect sustainability and resource efficiency.",
+          description:
+            "Practical solutions that respect sustainability and resource efficiency.",
         },
         {
           title: "Client satisfaction",
-          description: "A final result that meets the client's requirements and expectations.",
+          description:
+            "A final result that meets the client's requirements and expectations.",
         },
       ],
       qhseTitle: "Quality, health & safety",
@@ -485,7 +499,7 @@ export const enContent: SiteContent = {
     pageLabel: "Page",
     pages: Array.from(
       { length: 17 },
-      (_, i) => `/assets/profile/page-${String(i + 1).padStart(2, "0")}.jpg`
+      (_, i) => `/assets/profile/page-${String(i + 1).padStart(2, "0")}.jpg`,
     ),
     webFile: "/assets/asgc-company-profile-2026-v2.pdf",
     downloadFile: "/assets/asgc-company-profile-2026-v2.pdf",
@@ -538,7 +552,8 @@ export const enContent: SiteContent = {
     quickLinksTitle: "Quick links",
     servicesTitle: "Our services",
     contactTitle: "Contact us",
-    copyright: "© 2026 ASGC Construction & General Supplies. All rights reserved.",
+    copyright:
+      "© 2026 ASGC Construction & General Supplies. All rights reserved.",
     legalLinks: [
       { label: "About", href: "/en/about" },
       { label: "Profile", href: "/en/profile" },

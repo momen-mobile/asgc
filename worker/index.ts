@@ -69,6 +69,13 @@ export default {
       });
     }
 
+    // Fail closed. A form that says "sent" when nothing was sent is worse than
+    // the mail app it replaced, so a missing binding is a visible failure.
+    if (!env.EMAIL || typeof env.EMAIL.send !== "function") {
+      console.error("contact: EMAIL binding is not configured");
+      return json({ ok: false, error: "not_configured" }, 503);
+    }
+
     const origin = request.headers.get("origin") || "";
     const host = request.headers.get("host") || "";
     const originHost = origin ? new URL(origin).host : "";
@@ -99,6 +106,7 @@ export default {
       return json({ ok: true, id: "accepted" });
 
     const name = clean(body.name, 80);
+    const email = clean(body.email, 120);
     const phone = clean(body.phone, 30);
     const message = clean(body.message, 4000);
     const digits = phone.replace(/\D/g, "");
@@ -108,6 +116,10 @@ export default {
     if (digits.length < 7 || digits.length > 15)
       return json({ ok: false, error: "phone" }, 422);
     if (message.length < 10) return json({ ok: false, error: "message" }, 422);
+
+    const replyTo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+      ? email
+      : undefined;
 
     const ip = request.headers.get("cf-connecting-ip") || "unknown";
     if (rateLimited(ip)) return json({ ok: false, error: "rate_limited" }, 429);
@@ -119,6 +131,7 @@ export default {
     const text = [
       `Name: ${name}`,
       `Phone: ${phone}`,
+      ...(replyTo ? [`Email: ${replyTo}`] : []),
       `Language: ${locale}`,
       "",
       message,
@@ -128,6 +141,7 @@ export default {
 <tr><td style="padding:4px 12px 4px 0;color:#666">Name</td><td>${safe(name)}</td></tr>
 <tr><td style="padding:4px 12px 4px 0;color:#666">Phone</td><td dir="ltr">${safe(phone)}</td></tr>
 <tr><td style="padding:4px 12px 4px 0;color:#666">Page language</td><td>${locale}</td></tr>
+${replyTo ? `<tr><td style="padding:4px 12px 4px 0;color:#666">Email</td><td dir="ltr">${safe(replyTo)}</td></tr>` : ""}
 </table>
 <p style="font:14px/1.6 system-ui;white-space:pre-wrap">${safe(message)}</p>`;
 
@@ -138,6 +152,7 @@ export default {
         subject,
         text,
         html,
+        ...(replyTo ? { replyTo } : {}),
       });
     } catch (error) {
       const code =

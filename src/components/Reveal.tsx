@@ -9,44 +9,36 @@ interface RevealProps {
 }
 
 /**
- * Fades a block in once, on first scroll into view. Reduced-motion users and
- * anything already on screen skip straight to the visible state.
+ * Fades a block in once, on first scroll into view.
+ *
+ * The server renders every block fully visible and the fade is applied only
+ * after the page has hydrated, so the content still reads with JavaScript off
+ * or while the script is loading. Only blocks that start below the fold are
+ * hidden, so nothing on screen can flash out and back in.
  */
 export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    // Reduced motion, or a browser without IntersectionObserver: stay visible.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof IntersectionObserver === "undefined") return;
 
-    if (prefersReducedMotion) {
-      setIsVisible(true);
-      return;
-    }
+    // Already on screen or just under it: show it, no fade.
+    if (el.getBoundingClientRect().top < window.innerHeight + 80) return;
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 80) {
-      setIsVisible(true);
-      return;
-    }
-
-    // Very old browsers: show the content rather than leave it invisible.
-    if (typeof IntersectionObserver === "undefined") {
-      setIsVisible(true);
-      return;
-    }
+    setHidden(true);
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setIsVisible(true);
-            observer.unobserve(entry.target);
+            setHidden(false);
+            observer.disconnect();
           }
         });
       },
@@ -67,7 +59,7 @@ export function Reveal({ children, className = "", delay = 0 }: RevealProps) {
       ref={ref}
       style={{ transitionDelay: `${cappedDelay}ms` }}
       className={`transition-[opacity,transform] duration-[420ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        isVisible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+        hidden ? "translate-y-3 opacity-0" : "translate-y-0 opacity-100"
       } ${className}`}
     >
       {children}

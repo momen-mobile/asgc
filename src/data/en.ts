@@ -68,9 +68,6 @@ export const enContent: SiteContent = {
       namePlaceholder: "Full name",
       phoneLabel: "Phone number",
       phonePlaceholder: "01012345678",
-      emailLabel: "Email",
-      emailOptional: "(optional)",
-      emailPlaceholder: "name@example.com",
       messageLabel: "Message",
       messagePlaceholder: "Describe the project or your question.",
       submit: "Send the message",
@@ -82,12 +79,11 @@ export const enContent: SiteContent = {
       failedTitle: "The message did not send",
       failedText:
         "We could not send your message from the site just now. Send it from your mail app, or write to us at",
-      requiredNote: "Name, phone and message are required.",
+      requiredNote: "All three fields are required.",
       errors: {
         name: "Enter your name (at least two letters).",
         phone: "Enter a valid phone number.",
         message: "Write at least 10 characters.",
-        email: "Check the email address, or leave it empty.",
       },
       successTitle: "Your message is ready in your mail app",
       successText: "If your mail app did not open, write to us at",
@@ -98,7 +94,6 @@ export const enContent: SiteContent = {
       mailGreeting: "Message from the ASGC website",
       mailName: "Name",
       mailPhone: "Phone",
-      mailEmail: "Email",
       mailMessage: "Message",
     },
     band: {

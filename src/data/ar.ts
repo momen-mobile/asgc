@@ -68,9 +68,6 @@ export const arContent: SiteContent = {
       namePlaceholder: "الاسم الكامل",
       phoneLabel: "رقم الهاتف",
       phonePlaceholder: "01012345678",
-      emailLabel: "البريد الإلكتروني",
-      emailOptional: "(اختياري)",
-      emailPlaceholder: "name@example.com",
       messageLabel: "الرسالة",
       messagePlaceholder: "اكتب تفاصيل المشروع أو الاستفسار.",
       submit: "إرسال الرسالة",
@@ -81,12 +78,11 @@ export const arContent: SiteContent = {
       failedTitle: "لم تُرسل الرسالة",
       failedText:
         "تعذّر إرسال الرسالة من الموقع في هذه اللحظة. أرسلها من برنامج البريد، أو اكتب لنا على",
-      requiredNote: "الاسم ورقم الهاتف والرسالة مطلوبة.",
+      requiredNote: "الحقول الثلاثة مطلوبة.",
       errors: {
         name: "اكتب اسمك (حرفان على الأقل).",
         phone: "اكتب رقم هاتف صحيح.",
         message: "اكتب رسالة من 10 أحرف على الأقل.",
-        email: "راجع البريد الإلكتروني، أو اتركه فارغًا.",
       },
       successTitle: "الرسالة جاهزة في برنامج البريد",
       successText: "لو لم يفتح برنامج البريد، أرسل لنا على",
@@ -97,7 +93,6 @@ export const arContent: SiteContent = {
       mailGreeting: "رسالة من موقع ASGC",
       mailName: "الاسم",
       mailPhone: "الهاتف",
-      mailEmail: "البريد الإلكتروني",
       mailMessage: "الرسالة",
     },
     band: {

@@ -50,8 +50,7 @@ export const arContent: SiteContent = {
     navLabel: "تواصل معنا",
     eyebrow: "تواصل معنا",
     title: "لنبدأ الحديث عن مشروعك",
-    subtitle:
-      "أرسل لنا نطاق العمل والموقع، وسنعاود التواصل معك لمناقشة التفاصيل.",
+    subtitle: "أرسل لنا نطاق العمل والموقع، وسنعاود التواصل معك لمناقشة التفاصيل.",
     emailLabel: "البريد الإلكتروني",
     emailNote: "أرسل تفاصيل المشروع على هذا العنوان.",
     emailCta: "أرسل بريدًا إلكترونيًا",
@@ -71,13 +70,7 @@ export const arContent: SiteContent = {
       messageLabel: "الرسالة",
       messagePlaceholder: "اكتب تفاصيل المشروع أو الاستفسار.",
       submit: "إرسال الرسالة",
-      note: "الرسالة تُرسل إلى بريد الشركة من الموقع مباشرة، ونعاود التواصل معك على الرقم الذي تكتبه.",
-      sending: "جارٍ الإرسال…",
-      sentTitle: "وصلت رسالتك",
-      sentText: "شكرًا، وصلتنا رسالتك. سنعاود التواصل معك على الرقم الذي كتبته.",
-      failedTitle: "لم تُرسل الرسالة",
-      failedText:
-        "تعذّر إرسال الرسالة من الموقع في هذه اللحظة. أرسلها من برنامج البريد، أو اكتب لنا على",
+      note: "الرسالة لا تُرسل من الموقع مباشرة: عند الضغط على إرسال يُفتح برنامج البريد على جهازك وفيه الرسالة جاهزة على بريد الشركة، ثم تضغط إرسال هناك.",
       requiredNote: "الحقول الثلاثة مطلوبة.",
       errors: {
         name: "اكتب اسمك (حرفان على الأقل).",
@@ -492,7 +485,7 @@ export const arContent: SiteContent = {
     pageLabel: "صفحة",
     pages: Array.from(
       { length: 17 },
-      (_, i) => `/assets/profile/page-${String(i + 1).padStart(2, "0")}.jpg`,
+      (_, i) => `/assets/profile/page-${String(i + 1).padStart(2, "0")}.jpg`
     ),
     webFile: "/assets/asgc-company-profile-2026-v2.pdf",
     downloadFile: "/assets/asgc-company-profile-2026-v2.pdf",

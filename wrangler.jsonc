@@ -1,25 +1,8 @@
 {
   "name": "asgc",
   "compatibility_date": "2026-04-03",
-  // The contact endpoint lives in the same Worker as the static export.
-  "main": "worker/index.ts",
-  // Sending is Cloudflare's own email binding, on the domain that already
-  // receives its mail through Cloudflare. Recipient and sender are fixed in
-  // worker/index.ts, and the allow-lists below make that binding unable to
-  // send as anyone else or anywhere else.
-  "send_email": [
-    {
-      "name": "EMAIL",
-      "allowed_sender_addresses": ["website@asgc-construction.com"],
-      "allowed_destination_addresses": ["info@asgc-construction.com"]
-    }
-  ],
   "assets": {
     "directory": "./out",
-    "binding": "ASSETS",
-    // Only the API route wakes the Worker; every other request is served as a
-    // static asset, exactly as it is today.
-    "run_worker_first": ["/api/*"],
     // Serve the exported 404.html for any unmatched path instead of an empty
     // body, which browsers show as their own dead-end error page.
     "not_found_handling": "404-page"

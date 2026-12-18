@@ -9,14 +9,13 @@ import type { ContactFormContent } from "@/types/site";
 type Field = "name" | "phone" | "message";
 
 /**
- * Contact form. It validates in place, then posts to /api/contact, which sends
- * the message to the company inbox from our own domain, so a visitor on a phone
- * with no mail app still reaches ASGC and still sees a confirmation. Nothing is
- * stored and no third party sees the message.
+ * Contact form with no backend: it validates in place, then opens the visitor's
+ * mail app with the message already written to the company inbox. Nothing is
+ * sent from the site, nothing is stored, and no third party is involved.
  *
- * If the send fails, or the endpoint is not configured, the form says so plainly
- * and falls back to the composed mailto plus the phone and WhatsApp links. It
- * never reports success for a message that did not send.
+ * The success panel keeps the composed mailto as a real link, so a visitor whose
+ * mail app did not open (or who has none) can still use it, or fall back to the
+ * phone and WhatsApp links shown there.
  */
 export function ContactForm({
   content,
@@ -40,9 +39,6 @@ export function ContactForm({
   });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [mailtoHref, setMailtoHref] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
-  // Honeypot: a person never sees this field, a form-filling bot fills it.
-  const [trap, setTrap] = useState("");
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
@@ -51,14 +47,25 @@ export function ContactForm({
     const next: Partial<Record<Field, string>> = {};
     if (values.name.trim().length < 2) next.name = content.errors.name;
     const digits = values.phone.replace(/\D/g, "");
-    if (digits.length < 7 || digits.length > 15)
-      next.phone = content.errors.phone;
-    if (values.message.trim().length < 10)
-      next.message = content.errors.message;
+    if (digits.length < 7 || digits.length > 15) next.phone = content.errors.phone;
+    if (values.message.trim().length < 10) next.message = content.errors.message;
     return next;
   };
 
-  const draftMailto = () => {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const next = validate();
+    setErrors(next);
+
+    const firstInvalid: Field | null =
+      next.name ? "name" : next.phone ? "phone" : next.message ? "message" : null;
+
+    if (firstInvalid) {
+      const refs = { name: nameRef, phone: phoneRef, message: messageRef };
+      refs[firstInvalid].current?.focus();
+      return;
+    }
+
     const body = [
       content.mailGreeting,
       "",
@@ -67,57 +74,18 @@ export function ContactForm({
       "",
       values.message.trim(),
     ].join("\n");
-    return `mailto:${email}?subject=${encodeURIComponent(
-      content.mailSubject,
+
+    const href = `mailto:${email}?subject=${encodeURIComponent(
+      content.mailSubject
     )}&body=${encodeURIComponent(body)}`;
+
+    setMailtoHref(href);
+    // Hand the draft to the mail app. If nothing handles mailto: the browser
+    // does nothing and the panel below offers the same draft plus the phone.
+    window.location.href = href;
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (status === "sending") return;
-
-    const next = validate();
-    setErrors(next);
-
-    const firstInvalid: Field | null = next.name
-      ? "name"
-      : next.phone
-        ? "phone"
-        : next.message
-          ? "message"
-          : null;
-
-    if (firstInvalid) {
-      const refs = { name: nameRef, phone: phoneRef, message: messageRef };
-      refs[firstInvalid].current?.focus();
-      return;
-    }
-
-    setStatus("sending");
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          name: values.name.trim(),
-          phone: values.phone.trim(),
-          message: values.message.trim(),
-          company: trap,
-          locale: document.documentElement.lang === "en" ? "en" : "ar",
-        }),
-      });
-      if (!response.ok) throw new Error(`send failed: ${response.status}`);
-      setStatus("sent");
-      return;
-    } catch {
-      // The visitor still needs a way through, so the mail app draft is offered
-      // with a plain statement that the message did not send.
-      setStatus("idle");
-      setMailtoHref(draftMailto());
-    }
-  };
-
-  if (status === "sent") {
+  if (mailtoHref) {
     return (
       <div className="card p-6 sm:p-8" role="status">
         <CheckCircle2
@@ -125,35 +93,10 @@ export function ContactForm({
           aria-hidden="true"
         />
         <h3 className="heading-card mt-3 text-ink-900 dark:text-white">
-          {content.sentTitle}
-        </h3>
-        <p className="prose-body mt-2">{content.sentText}</p>
-        <button
-          type="button"
-          onClick={() => {
-            setValues({ name: "", phone: "", message: "" });
-            setStatus("idle");
-          }}
-          className="btn btn-ghost btn-sm mt-6 px-0"
-        >
-          {content.again}
-        </button>
-      </div>
-    );
-  }
-
-  if (mailtoHref) {
-    return (
-      <div className="card p-6 sm:p-8" role="alert">
-        <Mail
-          className="h-8 w-8 text-ink-500 dark:text-ink-400"
-          aria-hidden="true"
-        />
-        <h3 className="heading-card mt-3 text-ink-900 dark:text-white">
-          {content.failedTitle}
+          {content.successTitle}
         </h3>
         <p className="prose-body mt-2">
-          {content.failedText}{" "}
+          {content.successText}{" "}
           <a
             href={`mailto:${email}`}
             className="font-semibold text-[#182E48] underline dark:text-accent-400"
@@ -173,11 +116,7 @@ export function ContactForm({
           </p>
           <div className="mt-3 flex flex-wrap gap-3">
             {phones.map((phone) => (
-              <a
-                key={phone}
-                href={telHref(phone)}
-                className="btn btn-outline btn-sm"
-              >
+              <a key={phone} href={telHref(phone)} className="btn btn-outline btn-sm">
                 <Phone className="h-4 w-4" aria-hidden="true" />
                 <span>{callLabel}</span>
                 <bdi dir="ltr" className="text-xs font-semibold opacity-80">
@@ -232,8 +171,7 @@ export function ContactForm({
             htmlFor="contact-name"
             className="text-sm font-semibold text-ink-800 dark:text-ink-100"
           >
-            {content.nameLabel}{" "}
-            <span className="text-red-600 dark:text-red-400">*</span>
+            {content.nameLabel} <span className="text-red-600 dark:text-red-400">*</span>
           </label>
           <input
             ref={nameRef}
@@ -264,8 +202,7 @@ export function ContactForm({
             htmlFor="contact-phone"
             className="text-sm font-semibold text-ink-800 dark:text-ink-100"
           >
-            {content.phoneLabel}{" "}
-            <span className="text-red-600 dark:text-red-400">*</span>
+            {content.phoneLabel} <span className="text-red-600 dark:text-red-400">*</span>
           </label>
           <input
             ref={phoneRef}
@@ -276,9 +213,7 @@ export function ContactForm({
             autoComplete="tel"
             dir="ltr"
             value={values.phone}
-            onChange={(e) =>
-              setValues((v) => ({ ...v, phone: e.target.value }))
-            }
+            onChange={(e) => setValues((v) => ({ ...v, phone: e.target.value }))}
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "contact-phone-error" : undefined}
             placeholder={content.phonePlaceholder}
@@ -301,8 +236,7 @@ export function ContactForm({
           htmlFor="contact-message"
           className="text-sm font-semibold text-ink-800 dark:text-ink-100"
         >
-          {content.messageLabel}{" "}
-          <span className="text-red-600 dark:text-red-400">*</span>
+          {content.messageLabel} <span className="text-red-600 dark:text-red-400">*</span>
         </label>
         <textarea
           ref={messageRef}
@@ -310,13 +244,9 @@ export function ContactForm({
           name="message"
           rows={5}
           value={values.message}
-          onChange={(e) =>
-            setValues((v) => ({ ...v, message: e.target.value }))
-          }
+          onChange={(e) => setValues((v) => ({ ...v, message: e.target.value }))}
           aria-invalid={Boolean(errors.message)}
-          aria-describedby={
-            errors.message ? "contact-message-error" : undefined
-          }
+          aria-describedby={errors.message ? "contact-message-error" : undefined}
           placeholder={content.messagePlaceholder}
           className={fieldClass("message")}
         />
@@ -331,41 +261,12 @@ export function ContactForm({
         )}
       </div>
 
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          left: "-9999px",
-          width: 1,
-          height: 1,
-          overflow: "hidden",
-        }}
-      >
-        <label htmlFor="contact-company">Company</label>
-        <input
-          id="contact-company"
-          name="company"
-          type="text"
-          tabIndex={-1}
-          autoComplete="off"
-          value={trap}
-          onChange={(event) => setTrap(event.target.value)}
-        />
-      </div>
-
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <button
-          type="submit"
-          className="btn btn-primary btn-lg"
-          disabled={status === "sending"}
-          aria-busy={status === "sending"}
-        >
+        <button type="submit" className="btn btn-primary btn-lg">
           <Send className="h-4 w-4" aria-hidden="true" />
-          <span>{status === "sending" ? content.sending : content.submit}</span>
+          <span>{content.submit}</span>
         </button>
-        <p className="text-xs text-ink-500 dark:text-ink-400">
-          {content.requiredNote}
-        </p>
+        <p className="text-xs text-ink-500 dark:text-ink-400">{content.requiredNote}</p>
       </div>
 
       <p className="mt-4 border-t border-ink-200 pt-4 text-xs leading-relaxed text-ink-500 dark:border-ink-800 dark:text-ink-400">

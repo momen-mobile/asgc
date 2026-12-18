@@ -160,10 +160,7 @@ ${replyTo ? `<tr><td style="padding:4px 12px 4px 0;color:#666">Email</td><td dir
           ? (error as { code?: string }).code
           : "";
       console.error("contact send failed", code);
-      // The code is a Cloudflare provisioning state, not a secret, and it is the
-      // one thing support needs to say what is missing. The visitor's page still
-      // shows its own plain message.
-      return json({ ok: false, error: "send_failed", code: code || "unknown" }, 502);
+      return json({ ok: false, error: "send_failed" }, 502);
     }
 
     return json({ ok: true });

@@ -6,7 +6,7 @@ import { telHref, waDisplay, waHref } from "@/data/site";
 import { WhatsAppGlyph } from "./WhatsAppGlyph";
 import type { ContactFormContent } from "@/types/site";
 
-type Field = "name" | "phone" | "message";
+type Field = "name" | "phone" | "email" | "message";
 
 /**
  * Contact form. It validates in place, then posts to /api/contact, which sends
@@ -36,6 +36,7 @@ export function ContactForm({
   const [values, setValues] = useState<Record<Field, string>>({
     name: "",
     phone: "",
+    email: "",
     message: "",
   });
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -45,6 +46,7 @@ export function ContactForm({
   const [trap, setTrap] = useState("");
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
+  const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
   const validate = () => {
@@ -55,6 +57,10 @@ export function ContactForm({
       next.phone = content.errors.phone;
     if (values.message.trim().length < 10)
       next.message = content.errors.message;
+    // Optional, but if it is filled it has to be an address we can reply to.
+    const address = values.email.trim();
+    if (address !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address))
+      next.email = content.errors.email;
     return next;
   };
 
@@ -64,6 +70,9 @@ export function ContactForm({
       "",
       `${content.mailName}: ${values.name.trim()}`,
       `${content.mailPhone}: ${values.phone.trim()}`,
+      ...(values.email.trim()
+        ? [`${content.mailEmail}: ${values.email.trim()}`]
+        : []),
       "",
       values.message.trim(),
     ].join("\n");
@@ -85,10 +94,17 @@ export function ContactForm({
         ? "phone"
         : next.message
           ? "message"
-          : null;
+          : next.email
+            ? "email"
+            : null;
 
     if (firstInvalid) {
-      const refs = { name: nameRef, phone: phoneRef, message: messageRef };
+      const refs = {
+        name: nameRef,
+        phone: phoneRef,
+        message: messageRef,
+        email: emailRef,
+      };
       refs[firstInvalid].current?.focus();
       return;
     }
@@ -102,6 +118,7 @@ export function ContactForm({
           name: values.name.trim(),
           phone: values.phone.trim(),
           message: values.message.trim(),
+          email: values.email.trim(),
           company: trap,
           locale: document.documentElement.lang === "en" ? "en" : "ar",
         }),
@@ -131,7 +148,7 @@ export function ContactForm({
         <button
           type="button"
           onClick={() => {
-            setValues({ name: "", phone: "", message: "" });
+            setValues({ name: "", phone: "", email: "", message: "" });
             setStatus("idle");
           }}
           className="btn btn-ghost btn-sm mt-6 px-0"
@@ -207,7 +224,7 @@ export function ContactForm({
           type="button"
           onClick={() => {
             setMailtoHref(null);
-            setValues({ name: "", phone: "", message: "" });
+            setValues({ name: "", phone: "", email: "", message: "" });
           }}
           className="btn btn-ghost btn-sm mt-6 px-0"
         >
@@ -294,6 +311,42 @@ export function ContactForm({
             </p>
           )}
         </div>
+      </div>
+
+      <div className="mt-5">
+        <label
+          htmlFor="contact-email"
+          className="text-sm font-semibold text-ink-800 dark:text-ink-100"
+        >
+          {content.emailLabel}{" "}
+          <span className="font-normal text-ink-500 dark:text-ink-400">
+            {content.emailOptional}
+          </span>
+        </label>
+        <input
+          ref={emailRef}
+          id="contact-email"
+          name="email"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          dir="ltr"
+          value={values.email}
+          onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={errors.email ? "contact-email-error" : undefined}
+          placeholder={content.emailPlaceholder}
+          className={fieldClass("email")}
+        />
+        {errors.email && (
+          <p
+            id="contact-email-error"
+            role="alert"
+            className="mt-1.5 text-sm font-medium text-red-600 dark:text-red-400"
+          >
+            {errors.email}
+          </p>
+        )}
       </div>
 
       <div className="mt-5">

@@ -384,9 +384,16 @@ export function ContactForm({
         )}
       </div>
 
-      {/* sr-only, not a big negative offset: an absolutely positioned element
-          at -9999px widens the page and breaks the layout on a phone. */}
-      <div aria-hidden="true" className="sr-only">
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: "-9999px",
+          width: 1,
+          height: 1,
+          overflow: "hidden",
+        }}
+      >
         <label htmlFor="contact-company">Company</label>
         <input
           id="contact-company"

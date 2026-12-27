@@ -42,7 +42,7 @@ export const site: { url: string; contact: ContactDetails; links: ExternalLinks 
      */
     phones: ["+201036141712"],
     /** Digits only, no plus sign. Empty list = not shown. */
-    whatsappNumbers: ["201095322395", "201104825035"],
+    whatsappNumbers: ["201104825035"],
     /** Street, city, country on one line. Empty = not shown. */
     address: "",
   },

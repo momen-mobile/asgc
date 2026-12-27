@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, Home } from "lucide-react";
 import { BrandLockup } from "./BrandLockup";
 import type { NavItem, NotFoundContent } from "@/types/site";
+import { localeHref, localeHome } from "@/lib/locale";
 
 /**
  * Branded 404. The static export ships one 404.html for every unknown path, so
@@ -22,8 +23,8 @@ function Block({
 }) {
   const dir = locale === "en" ? "ltr" : "rtl";
   const Arrow = dir === "rtl" ? ArrowLeft : ArrowRight;
-  const homeHref = locale === "en" ? "/en/" : "/";
-  const contactHref = locale === "en" ? "/en/contact/" : "/contact/";
+  const homeHref = localeHome(locale);
+  const contactHref = localeHref(locale, "/contact/");
 
   return (
     <div

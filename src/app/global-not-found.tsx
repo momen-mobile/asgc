@@ -3,6 +3,7 @@ import "./globals.css";
 import { arContent, enContent } from "@/data";
 import { NotFoundView } from "@/components/NotFoundView";
 import { NotFoundTitle } from "@/components/NotFoundTitle";
+import { localePrefix } from "@/lib/locale";
 
 export const metadata: Metadata = {
   title: "الصفحة غير موجودة | ASGC",
@@ -12,10 +13,10 @@ export const metadata: Metadata = {
 
 /** Every route the static export emits, both locales, with trailing slashes. */
 function knownRoutes(): string[] {
-  const routes = ["/", "/en/", "/contact/", "/en/contact/"];
+  const routes = ["/", "/ar/", "/contact/", "/ar/contact/"];
 
   for (const content of [arContent, enContent]) {
-    const base = content.locale === "en" ? "/en" : "";
+    const base = localePrefix(content.locale);
     routes.push(`${base}/about/`, `${base}/services/`, `${base}/projects/`, `${base}/profile/`);
     for (const service of content.services.items) {
       routes.push(`${base}/services/${service.slug}/`);
@@ -33,7 +34,7 @@ export default function GlobalNotFound() {
 
   // Runs in <head>, before the first paint: picks the language for the URL that
   // was requested, applies the stored theme, and normalises a capitalised path
-  // (/EN/About/ -> /en/about/) that a static host cannot redirect on its own.
+  // (/About/ -> /about/) that a static host cannot redirect on its own.
   const bootScript = `
 (function () {
   try {
@@ -50,7 +51,7 @@ export default function GlobalNotFound() {
       }
     }
 
-    var isEnglish = lower === "/en" || lower.indexOf("/en/") === 0;
+    var isEnglish = !(lower === "/ar" || lower.indexOf("/ar/") === 0);
     var root = document.documentElement;
     root.lang = isEnglish ? "en" : "ar";
     root.dir = isEnglish ? "ltr" : "rtl";

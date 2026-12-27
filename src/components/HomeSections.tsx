@@ -5,6 +5,7 @@ import { ResponsiveImage } from "./ResponsiveImage";
 import { Reveal } from "./Reveal";
 import { DirectionalArrow, SectionHeading } from "./ui";
 import type { SiteContent } from "@/types/site";
+import { localePrefix } from "@/lib/locale";
 
 const CARD_SIZES = "(min-width: 1280px) 384px, (min-width: 768px) 33vw, 100vw";
 
@@ -91,7 +92,7 @@ export function AboutMethodologySection({
   variant?: "cards" | "list";
 }) {
   const { about, dir, locale } = content;
-  const basePath = locale === "en" ? "/en" : "";
+  const basePath = localePrefix(locale);
 
   return (
     <section id="methodology" className="section bg-white dark:bg-ink-950">
@@ -282,7 +283,7 @@ export function ServicesSection({
   hideHeading?: boolean;
 }) {
   const { services, dir, locale } = content;
-  const basePath = locale === "en" ? "/en" : "";
+  const basePath = localePrefix(locale);
   const items = limit ? services.items.slice(0, limit) : services.items;
 
   return (
@@ -376,7 +377,7 @@ export function ProjectsSection({
   showAllLink?: boolean;
 }) {
   const { projects, dir, locale } = content;
-  const basePath = locale === "en" ? "/en" : "";
+  const basePath = localePrefix(locale);
   const displayed = limit ? projects.items.slice(0, limit) : projects.items;
 
   return (
@@ -472,7 +473,7 @@ export function InsightsSection({
   showAllLink?: boolean;
 }) {
   const { insights, dir, locale } = content;
-  const basePath = locale === "en" ? "/en" : "";
+  const basePath = localePrefix(locale);
   if (insights.items.length === 0) return null;
 
   return (

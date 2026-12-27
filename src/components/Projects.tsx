@@ -9,6 +9,7 @@ import { ResponsiveImage } from "./ResponsiveImage";
 import { Reveal } from "./Reveal";
 import { ProjectsAnchorScroll } from "./ProjectsAnchorScroll";
 import { BackArrow, DirectionalArrow, PageHeader } from "./ui";
+import { localePrefix } from "@/lib/locale";
 
 const CARD_SIZES = "(min-width: 1280px) 384px, (min-width: 768px) 50vw, 100vw";
 
@@ -19,7 +20,7 @@ function photoCount(project: ProjectItem) {
 export function ProjectsIndexPageView({ locale }: { locale: Locale }) {
   const content = getSiteContent(locale);
   const { projects, dir } = content;
-  const basePath = locale === "en" ? "/en" : "";
+  const basePath = localePrefix(locale);
 
   return (
     <>
@@ -151,7 +152,7 @@ export function ProjectDetailPageView({
   const project = projects.items.find((item) => item.slug === slug);
   if (!project) notFound();
 
-  const basePath = locale === "en" ? "/en" : "";
+  const basePath = localePrefix(locale);
   const others = projects.items.filter((item) => item.slug !== slug);
   const photos = project.gallery ?? [];
 

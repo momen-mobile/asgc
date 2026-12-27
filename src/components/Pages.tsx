@@ -33,6 +33,7 @@ import { ShareButton } from "./ShareButton";
 import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
 import { BackArrow, DirectionalArrow, PageHeader } from "./ui";
+import { localeHref, localePrefix } from "@/lib/locale";
 
 export function HomePageView({ locale }: { locale: Locale }) {
   const content = getSiteContent(locale);
@@ -196,7 +197,7 @@ export function ServiceDetailPageView({
   const service = content.services.items.find((item) => item.slug === slug);
   if (!service) notFound();
 
-  const basePath = locale === "en" ? "/en" : "";
+  const basePath = localePrefix(locale);
   const others = content.services.items
     .filter((item) => item.slug !== slug)
     .slice(0, 3);
@@ -378,7 +379,7 @@ export function ProfilePageView({ locale }: { locale: Locale }) {
                 copiedLabel={profile.copiedLabel}
                 title={profile.shareTitle}
                 text={profile.shareText}
-                url={locale === "en" ? "/en/profile/" : "/profile/"}
+                url={localeHref(locale, "/profile/")}
               />
 
               <a

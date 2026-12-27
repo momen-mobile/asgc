@@ -22,8 +22,8 @@ export function pageMetadata({
   description: string;
   ogImage?: string;
 }): Metadata {
-  const arPath = path === "" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}/`;
-  const enPath = arPath === "/" ? "/en/" : `/en${arPath}`;
+  const enPath = path === "" ? "/" : `/${path.replace(/^\/+|\/+$/g, "")}/`;
+  const arPath = enPath === "/" ? "/ar/" : `/ar${enPath}`;
   const canonical = `${site.url}${locale === "ar" ? arPath : enPath}`;
   const image = ogImage ?? `/assets/og/asgc-og-${locale}.jpg`;
   const absoluteImage = image.startsWith("http") ? image : `${site.url}${image}`;
@@ -36,7 +36,7 @@ export function pageMetadata({
       languages: {
         ar: `${site.url}${arPath}`,
         en: `${site.url}${enPath}`,
-        "x-default": `${site.url}${arPath}`,
+        "x-default": `${site.url}${enPath}`,
       },
     },
     openGraph: {

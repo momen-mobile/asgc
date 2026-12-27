@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { arContent, enContent } from "@/data";
 import { fileDates, newestContentDate } from "@/data/lastmod";
 import { site } from "@/data/site";
+import { localePrefix } from "@/lib/locale";
 import type { Locale, SiteContent } from "@/types/site";
 
 export const dynamic = "force-static";
@@ -32,7 +33,7 @@ type Entry = {
  * when its own page file, or the component that renders it, moves.
  */
 function filesFor(kind: Kind, locale: Locale): string[] {
-  const page = locale === "en" ? "src/app/en" : "src/app/(ar)";
+  const page = locale === "en" ? "src/app/(en)" : "src/app/(ar)/ar";
 
   switch (kind) {
     case "home":
@@ -70,7 +71,7 @@ function lastModifiedFor(kind: Kind, locale: Locale): Date {
 }
 
 function entriesFor(content: SiteContent): Entry[] {
-  const base = content.locale === "en" ? "/en" : "";
+  const base = localePrefix(content.locale);
   const entries: Entry[] = [
     { path: `${base}/`, kind: "home", priority: 1, changeFrequency: "weekly" },
     { path: `${base}/services/`, kind: "services", priority: 0.9, changeFrequency: "monthly" },
@@ -102,42 +103,47 @@ function entriesFor(content: SiteContent): Entry[] {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return entriesFor(arContent)
-    .map((entry) => {
-      const arPath = entry.path;
-      const enPath = entry.path === "/" ? "/en/" : `/en${entry.path}`;
+  const toUrl = (path: string) => `${site.url}${path}`;
+  const arabicOf = (enPath: string) => (enPath === "/" ? "/ar/" : `/ar${enPath}`);
+  const englishOf = (arPath: string) => (arPath === "/ar/" ? "/" : arPath.replace(/^\/ar/, ""));
 
-      return {
-        url: `${site.url}${arPath}`,
-        lastModified: lastModifiedFor(entry.kind, "ar"),
-        changeFrequency: entry.changeFrequency,
-        priority: entry.priority,
-        alternates: {
-          languages: {
-            ar: `${site.url}${arPath}`,
-            en: `${site.url}${enPath}`,
-            "x-default": `${site.url}${arPath}`,
-          },
+  const english = entriesFor(enContent).map((entry) => {
+    const enPath = entry.path;
+    const arPath = arabicOf(enPath);
+
+    return {
+      url: toUrl(enPath),
+      lastModified: lastModifiedFor(entry.kind, "en"),
+      changeFrequency: entry.changeFrequency,
+      priority: entry.priority,
+      alternates: {
+        languages: {
+          ar: toUrl(arPath),
+          en: toUrl(enPath),
+          "x-default": toUrl(enPath),
         },
-      };
-    })
-    .concat(
-      entriesFor(enContent).map((entry) => {
-        const enPath = entry.path;
-        const arPath = entry.path === "/en/" ? "/" : entry.path.replace(/^\/en/, "");
-        return {
-          url: `${site.url}${enPath}`,
-          lastModified: lastModifiedFor(entry.kind, "en"),
-          changeFrequency: entry.changeFrequency,
-          priority: entry.priority * 0.9,
-          alternates: {
-            languages: {
-              ar: `${site.url}${arPath}`,
-              en: `${site.url}${enPath}`,
-              "x-default": `${site.url}${arPath}`,
-            },
-          },
-        };
-      })
-    );
+      },
+    };
+  });
+
+  const arabic = entriesFor(arContent).map((entry) => {
+    const arPath = entry.path;
+    const enPath = englishOf(arPath);
+
+    return {
+      url: toUrl(arPath),
+      lastModified: lastModifiedFor(entry.kind, "ar"),
+      changeFrequency: entry.changeFrequency,
+      priority: entry.priority * 0.9,
+      alternates: {
+        languages: {
+          ar: toUrl(arPath),
+          en: toUrl(enPath),
+          "x-default": toUrl(enPath),
+        },
+      },
+    };
+  });
+
+  return [...english, ...arabic];
 }

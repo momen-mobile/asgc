@@ -32,7 +32,7 @@ export interface ExternalLinks {
 
 export const site: { url: string; contact: ContactDetails; links: ExternalLinks } = {
   /** Canonical origin of the live site, no trailing slash. */
-  url: "https://asgc.edgeone.dev",
+  url: "https://asgc-construction.com",
   contact: {
     /** Company inbox on the company domain. */
     email: "info@asgc-construction.com",

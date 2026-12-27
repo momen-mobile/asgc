@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Globe, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeProvider";
+import { BrandLockup } from "./BrandLockup";
 import { DirectionalArrow } from "./ui";
 import type { SiteContent } from "@/types/site";
 
@@ -79,19 +80,15 @@ export function Header({ content }: { content: SiteContent }) {
           {/* The supplied lockup is one piece: mark, wordmark, gold rule and the
               second line. Scaled as a whole and never re-typeset. Two files, one
               visible: navy on the white header, white and gold on the dark one. */}
-          <img
-            src="/assets/asgc-lockup.png"
+          <BrandLockup
+            tone="light"
             alt={content.brand.name}
-            width={1600}
-            height={598}
             className="brand-lockup block dark:hidden"
           />
-          <img
-            src="/assets/asgc-lockup-inverse.png"
+          <BrandLockup
+            tone="inverse"
             alt=""
-            width={1600}
-            height={598}
-            aria-hidden="true"
+            ariaHidden
             className="brand-lockup hidden dark:block"
           />
         </Link>

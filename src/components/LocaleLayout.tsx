@@ -9,16 +9,19 @@ import { ContactBand } from "./ContactBand";
 import { themeInitScript } from "@/lib/theme";
 
 /**
- * The two faces that paint above the fold, per locale: the heading weight and
- * the body weight of the subset that is actually used there. Latin-ext, 500
- * and 600 stay lazy; the browser fetches them only when a page needs them.
+ * The faces that paint above the fold, per locale: the heading weight and the
+ * body weight of the subset that is actually used there. Latin-ext, 500 and 600
+ * stay lazy; the browser fetches them only when a page needs them.
+ *
+ * Inter is one variable file for every weight, so English preloads a single
+ * file instead of two copies of it.
  */
 const aboveFoldFonts: Record<Locale, string[]> = {
   ar: [
     "/fonts/ibm-plex-sans-arabic-700-arabic.woff2",
     "/fonts/ibm-plex-sans-arabic-400-arabic.woff2",
   ],
-  en: ["/fonts/inter-700-latin.woff2", "/fonts/inter-400-latin.woff2"],
+  en: ["/fonts/inter-latin.woff2"],
 };
 
 

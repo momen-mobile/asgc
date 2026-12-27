@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppGlyph } from "./WhatsAppGlyph";
+import { localeHome, localePrefix } from "@/lib/locale";
 import { BrandLockup } from "./BrandLockup";
 import { contactEmailHref, site, telHref, waDisplay, waHref } from "@/data/site";
 import type { SiteContent } from "@/types/site";
 
 export function Footer({ content }: { content: SiteContent }) {
-  const basePath = content.locale === "en" ? "/en" : "";
+  const basePath = localePrefix(content.locale);
   const contact = site.contact;
 
   return (
@@ -16,7 +17,7 @@ export function Footer({ content }: { content: SiteContent }) {
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link prefetch={false}
-              href={content.locale === "en" ? "/en/" : "/"}
+              href={localeHome(content.locale)}
               className="inline-flex items-center rounded-lg"
             >
               {/* The footer is always dark, so it always takes the light lockup.

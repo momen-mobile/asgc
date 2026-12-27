@@ -7,6 +7,7 @@ import { WhatsAppGlyph } from "./WhatsAppGlyph";
 import { contactEmailHref, site, telHref, waDisplay, waHref } from "@/data/site";
 import { DirectionalArrow } from "./ui";
 import type { SiteContent } from "@/types/site";
+import { localePrefix } from "@/lib/locale";
 
 /**
  * The site-wide contact block above the footer. Hidden on the contact page
@@ -16,9 +17,9 @@ export function ContactBand({ content }: { content: SiteContent }) {
   const pathname = usePathname() || "";
   const normalized = pathname.replace(/\/+$/, "");
 
-  if (normalized === "/contact" || normalized === "/en/contact") return null;
+  const basePath = localePrefix(content.locale);
 
-  const basePath = content.locale === "en" ? "/en" : "";
+  if (normalized === `${basePath}/contact`) return null;
   const details = site.contact;
 
   return (

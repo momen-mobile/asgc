@@ -7,6 +7,7 @@ import { Globe, Menu, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeProvider";
 import { BrandLockup } from "./BrandLockup";
 import { DirectionalArrow } from "./ui";
+import { localeHome, localePrefix, switchedLocaleHref } from "@/lib/locale";
 import type { SiteContent } from "@/types/site";
 
 function normalize(pathname: string): string {
@@ -16,32 +17,20 @@ function normalize(pathname: string): string {
   return pathname;
 }
 
-function getSwitchedLocaleHref(pathname: string, currentLocale: "ar" | "en"): string {
-  const normalized = normalize(pathname);
-
-  if (currentLocale === "ar") {
-    return normalized === "/" ? "/en/" : `/en${normalized}/`;
-  }
-
-  if (normalized === "/en" || normalized === "") return "/";
-  const stripped = normalized.replace(/^\/en/, "");
-  return stripped === "" ? "/" : `${stripped}/`;
-}
-
 function isLinkActive(pathname: string, href: string): boolean {
   const path = normalize(pathname);
   const target = normalize(href);
-  if (target === "/" || target === "/en") return path === target;
+  if (target === "/" || target === "/ar") return path === target;
   return path === target || path.startsWith(`${target}/`);
 }
 
 export function Header({ content }: { content: SiteContent }) {
-  const pathname = usePathname() || (content.locale === "en" ? "/en/" : "/");
+  const pathname = usePathname() || localeHome(content.locale);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const switchHref = getSwitchedLocaleHref(pathname, content.locale);
-  const homeHref = content.locale === "en" ? "/en/" : "/";
-  const basePath = content.locale === "en" ? "/en" : "";
+  const switchHref = switchedLocaleHref(pathname, content.locale);
+  const homeHref = localeHome(content.locale);
+  const basePath = localePrefix(content.locale);
   const contactHref = `${basePath}/contact/`;
 
   // Close the drawer when the route changes, on Escape, and lock the page

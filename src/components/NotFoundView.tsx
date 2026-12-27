@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Home } from "lucide-react";
+import { BrandLockup } from "./BrandLockup";
 import type { NavItem, NotFoundContent } from "@/types/site";
 
 /**
@@ -33,19 +34,15 @@ function Block({
       <header className="border-b border-ink-200 dark:border-ink-800">
         <div className="container-page flex flex-wrap items-center gap-x-3 gap-y-2 py-2.5 sm:py-3">
           <Link href={homeHref} className="flex shrink-0 items-center">
-            <img
-              src="/assets/asgc-lockup.png"
+            <BrandLockup
+              tone="light"
               alt="ASGC"
-              width={1600}
-              height={598}
               className="brand-lockup block dark:hidden"
             />
-            <img
-              src="/assets/asgc-lockup-inverse.png"
+            <BrandLockup
+              tone="inverse"
               alt=""
-              width={1600}
-              height={598}
-              aria-hidden="true"
+              ariaHidden
               className="brand-lockup hidden dark:block"
             />
           </Link>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ExternalLink, Mail, MapPin, Phone } from "lucide-react";
 import { WhatsAppGlyph } from "./WhatsAppGlyph";
+import { BrandLockup } from "./BrandLockup";
 import { contactEmailHref, site, telHref, waDisplay, waHref } from "@/data/site";
 import type { SiteContent } from "@/types/site";
 
@@ -20,11 +21,9 @@ export function Footer({ content }: { content: SiteContent }) {
             >
               {/* The footer is always dark, so it always takes the light lockup.
                   The full four-element lockup, scaled as one piece. */}
-              <img
-                src="/assets/asgc-lockup-inverse.png"
+              <BrandLockup
+                tone="inverse"
                 alt={content.brand.name}
-                width={1600}
-                height={598}
                 className="brand-lockup-footer"
               />
             </Link>
